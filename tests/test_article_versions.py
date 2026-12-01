@@ -172,7 +172,7 @@ class ArticleVersionsTest(unittest.TestCase):
         require {json.dumps(str(PLUGIN))};
 
         ob_start();
-        HS_Article_Versions::render_media_button('content');
+        HS_Article_Versions::render_create_button($GLOBALS['posts'][77]);
         $editor_html = ob_get_clean();
         ob_start();
         HS_Article_Versions::render_versions_metabox($GLOBALS['posts'][77]);
@@ -443,7 +443,9 @@ class ArticleVersionsTest(unittest.TestCase):
     def test_editor_entrypoint_and_frontend_switcher_are_registered(self) -> None:
         result = self.run_plugin()
 
-        self.assertIn("media_buttons", result["actions"])
+        # The snapshot action lives in the «Версии статьи» panel, not in the media-button row.
+        self.assertNotIn("media_buttons", result["actions"])
+        self.assertIn("Создать новую версию", result["admin_html"])
         self.assertIn("admin_post_hs_create_article_version", result["actions"])
         self.assertIn("admin_post_hs_update_article_version", result["actions"])
         self.assertIn("admin_post_hs_delete_article_version", result["actions"])
@@ -570,6 +572,14 @@ class ArticleVersionsTest(unittest.TestCase):
         self.assertIn("Сохранить версию", selected["admin_html"])
         self.assertNotIn("Вторая версия", selected["admin_html"])
         self.assertNotIn("Редактировать", blocked["admin_html"])
+
+    def test_first_snapshot_is_created_from_the_versions_panel(self) -> None:
+        empty = self.run_plugin(versions=[])
+        protected = self.run_plugin(versions=[], post_password="secret")
+
+        self.assertIn("hs-article-versions__create", empty["admin_html"])
+        self.assertNotIn("рядом с «Добавить медиафайл»", empty["admin_html"])
+        self.assertNotIn("hs-article-versions__create", protected["admin_html"])
 
     def test_frontend_is_absent_until_an_editor_creates_a_snapshot(self) -> None:
         result = self.run_plugin(versions=[])

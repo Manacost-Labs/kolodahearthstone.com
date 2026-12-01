@@ -122,10 +122,23 @@ def report(**values):
     print(json.dumps(values, ensure_ascii=False), flush=True)
 
 
+# Manacost browser helpers the reused article-card tests import; taken when the
+# promoted commit has them, so older sources still archive.
+OPTIONAL_TEST_SUPPORT = ("tests/support",)
+
+
 def source_snapshot(repository, sha, data):
     paths = {p for entry in data["plugins"] for p in entry["paths"].values()}
     if any(entry["slug"] == "hs-article-cards" for entry in data["plugins"]):
         paths.update({"tests/article-cards/components.mjs", "tests/article-cards/inline-image.mjs"})
+        import subprocess
+
+        for extra in OPTIONAL_TEST_SUPPORT:
+            present = subprocess.run(
+                ["git", "cat-file", "-e", f"{sha}:{extra}"], cwd=repository, capture_output=True, timeout=30
+            )
+            if present.returncode == 0:
+                paths.add(extra)
     paths = sorted(paths)
     inputs = hashlib.sha256("\n".join(paths).encode()).hexdigest()[:12]
     destination = STATE / ("source-" + sha + "-" + inputs)

@@ -428,3 +428,52 @@ class SharedAutomationTest(unittest.TestCase):
                 self.assertEqual(
                     core.digest(original), json.loads(state.read_text())["demo"]
                 )
+
+
+class SourceSnapshotSupportTest(unittest.TestCase):
+    """Reused Manacost card tests import tests/support; it is archived when the source has it."""
+
+    def make_source(self, root, with_support):
+        import subprocess
+        repo = root / "source"
+        for name, body in {
+            "wordpress/mu-plugins/hs-article-cards.php": "<?php",
+            "tests/article-cards/components.mjs": "import '../support/editor-menus.mjs';",
+            "tests/article-cards/inline-image.mjs": "export {};",
+        }.items():
+            (repo / name).parent.mkdir(parents=True, exist_ok=True)
+            (repo / name).write_text(body)
+        if with_support:
+            (repo / "tests/support").mkdir(parents=True)
+            (repo / "tests/support/editor-menus.mjs").write_text("export {};")
+        for command in (["git", "init", "-q"], ["git", "add", "-A"],
+                        ["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "s"]):
+            subprocess.run(command, cwd=repo, check=True)
+        sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
+        return repo, sha
+
+    def snapshot(self, with_support):
+        data = {"plugins": [{"slug": "hs-article-cards", "kind": "mu",
+                             "paths": {"wordpress/mu-plugins/hs-article-cards.php": "wordpress/mu-plugins/hs-article-cards.php"}}]}
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            repo, sha = self.make_source(root, with_support)
+            state = root / "state"
+            state.mkdir()
+            original = sync.STATE
+            sync.STATE = state
+            try:
+                destination = sync.source_snapshot(repo, sha, data)
+                return sorted(p.relative_to(destination).as_posix() for p in destination.rglob("*") if p.is_file())
+            finally:
+                sync.STATE = original
+
+    def test_support_helpers_are_archived_with_the_card_tests(self):
+        self.assertIn("tests/support/editor-menus.mjs", self.snapshot(True))
+
+    def test_sources_without_helpers_still_archive(self):
+        self.assertEqual(
+            ["tests/article-cards/components.mjs", "tests/article-cards/inline-image.mjs",
+             "wordpress/mu-plugins/hs-article-cards.php"],
+            self.snapshot(False),
+        )

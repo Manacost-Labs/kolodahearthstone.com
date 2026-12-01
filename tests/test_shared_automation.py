@@ -315,20 +315,21 @@ class SharedAutomationTest(unittest.TestCase):
     def test_registered_fleet_is_explicit_and_contains_requested_common_plugins(self):
         data = core.policy(Path(__file__).resolve().parents[1])
         slugs = {x["slug"] for x in data["plugins"]}
-        self.assertEqual(16, len(slugs))
+        self.assertEqual(15, len(slugs))
         self.assertTrue(
             {
                 "wordfence",
                 "redis-cache",
                 "classic-editor",
                 "cyr2lat",
-                "shortcodes-ultimate",
                 "tinymce-advanced",
                 "hs-article-cards",
             }
             <= slugs
         )
-        self.assertFalse({"td-composer", "wp-rocket", "blocksy-companion"} & slugs)
+        # Manacost replaced Shortcodes Ultimate with manacost-shortcodes (hs-manacost.ru #327):
+        # its source tree is gone, so syncing it would fail every cycle. Koloda keeps its copy.
+        self.assertFalse({"td-composer", "wp-rocket", "blocksy-companion", "shortcodes-ultimate"} & slugs)
 
     def test_tooltip_runtime_dictionaries_are_preserved_not_reported_as_drift(self):
         # The plugin's own cron rewrites these four files; an update must keep them.

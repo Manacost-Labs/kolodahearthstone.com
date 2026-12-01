@@ -85,10 +85,10 @@
       }
     },
     "wordfence": {
-      "version": "9.0.1",
+      "version": "9.1.1",
       "source_repository": "Manacost-Labs/hs-manacost.ru",
-      "source_commit": "f65294f91590e4481fd570508af4b5a6082e958a",
-      "tree_sha256": "25fc3bf020e827b54ed284841dc3ad8c5690f52afe0dad482364c21f1c2c06c4",
+      "source_commit": "686ce11aae09027442b0aace98d24a668add6000",
+      "tree_sha256": "b48fd7d6c1c1c583c22292eb4fbe2e84bfa8df8e7788cb64a3b8ed6ad4f7bca4",
       "source_files": {
         "wordpress/plugins/wordfence": "wordpress/plugins/wordfence"
       }

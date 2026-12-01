@@ -6,8 +6,8 @@
     "hs-tooltip": {
       "version": "1.1.15",
       "source_repository": "Manacost-Labs/hs-manacost.ru",
-      "source_commit": "13872df20a4197af2c76882455230fb5ac7ef312",
-      "tree_sha256": "3da815ad1435b5b345974c5b5a17d6dda16f012810a1e6ee817b96cdbe361757",
+      "source_commit": "4c37223568267b0d2d33d37b6d6664eb2e1f9198",
+      "tree_sha256": "5ad878a5d25fef983d14d3e97934934440df1faf9dd7bf94381249c11e43950e",
       "source_files": {
         "wordpress/plugins/hs-tooltip": "wordpress/plugins/hs-tooltip"
       }

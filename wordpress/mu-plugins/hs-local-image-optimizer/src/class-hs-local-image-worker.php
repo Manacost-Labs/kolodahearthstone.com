@@ -23,13 +23,15 @@ final class HS_Local_Image_Worker {
 	 * @param int    $timeout_seconds Wall-clock limit of one encoder process.
 	 * @param int    $concurrency     Encoder processes allowed to run at once.
 	 * @param int    $niceness        CPU priority reduction applied to encoders.
+	 * @param string $identify_binary ImageMagick identify, used to tell real transparency from an opaque alpha channel.
 	 */
 	public function __construct(
 		private readonly string $cwebp_binary = '/usr/bin/cwebp',
 		private readonly string $avifenc_binary = '/usr/bin/avifenc',
 		private readonly int $timeout_seconds = 180,
 		private readonly int $concurrency = 4,
-		private readonly int $niceness = 10
+		private readonly int $niceness = 10,
+		private readonly string $identify_binary = '/usr/bin/identify'
 	) {
 	}
 
@@ -260,7 +262,23 @@ final class HS_Local_Image_Worker {
 	}
 
 	/**
-	 * Detect transparency in a PNG file without decoding its pixels.
+	 * Whether every pixel is fully opaque. Unknown (no identify, error) counts as
+	 * transparent, which keeps the lossless profile.
+	 *
+	 * @param string $source PNG path.
+	 */
+	private function alpha_is_opaque( string $source ): bool {
+		if ( ! is_executable( $this->identify_binary ) ) {
+			return false;
+		}
+		$result = HS_Local_Image_Process_Runner::run( array( $this->identify_binary, '-format', '%[opaque]', $source . '[0]' ), 60, $this->niceness );
+
+		return 0 === $result['exit_code'] && 'true' === strtolower( trim( $result['stdout'] ) );
+	}
+
+	/**
+	 * Whether a PNG has visible transparency (color type with alpha or a tRNS chunk,
+	 * and at least one pixel that is not fully opaque).
 	 *
 	 * @param string $source PNG path.
 	 */
@@ -279,7 +297,8 @@ final class HS_Local_Image_Worker {
 
 			$color_type = ord( $header[25] );
 			if ( 4 === $color_type || 6 === $color_type ) {
-				return true;
+				// Many screenshots carry an alpha channel that is opaque everywhere.
+				return ! $this->alpha_is_opaque( $source );
 			}
 
 			// Indexed and grayscale PNG files can carry transparency in a
@@ -295,7 +314,7 @@ final class HS_Local_Image_Worker {
 				$unpacked = unpack( 'Nlength', $length_bytes );
 				$length   = is_array( $unpacked ) ? (int) $unpacked['length'] : 0;
 				if ( 'tRNS' === $type ) {
-					return true;
+					return ! $this->alpha_is_opaque( $source );
 				}
 				if ( 'IDAT' === $type || 'IEND' === $type || $length > 16777216 ) {
 					break;

@@ -16,7 +16,7 @@ if ( ! is_dir( $hs_local_image_optimizer_src ) ) {
 	$hs_local_image_optimizer_src = dirname( __DIR__ ) . '/src/';
 }
 $hs_local_image_optimizer_files = array(
-	'ProfileSelector.php',
+	'class-hs-local-image-profile-selector.php',
 	'AttachmentFiles.php',
 	'CandidatePublisher.php',
 	'class-hs-local-image-encoder-command.php',

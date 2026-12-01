@@ -59,7 +59,9 @@ final class Provider {
 			return self::invalid();
 		}
 		$body         = array(
-			'model'         => 'claude-opus-5-5',
+			'model'         => 'claude-sonnet-5-5',
+			// If a safety classifier declines, the API reruns the same request on a fallback model.
+			'fallbacks'     => 'default',
 			'max_tokens'    => 16000,
 			'output_config' => array(
 				'effort' => 'low',
@@ -90,6 +92,7 @@ final class Provider {
 				'headers'             => array(
 					'Authorization'     => 'Bearer ' . self::key(),
 					'anthropic-version' => '2023-06-01',
+					'anthropic-beta'    => 'server-side-fallback-2026-07-01',
 					'Content-Type'      => 'application/json',
 				),
 				'body'                => $encoded_body,
@@ -139,7 +142,8 @@ final class Provider {
 	}
 
 	/**
-	 * Parse complete text blocks, excluding internal thinking.
+	 * Parse complete text blocks, excluding internal thinking. Text written before a
+	 * `fallback` block belongs to the model that declined, so only the final model's text counts.
 	 *
 	 * @param string $body Provider body.
 	 * @return array<string,mixed>|\WP_Error
@@ -151,6 +155,10 @@ final class Provider {
 		}
 		$text = '';
 		foreach ( $decoded['content'] as $block ) {
+			if ( is_array( $block ) && 'fallback' === ( $block['type'] ?? '' ) ) {
+				$text = '';
+				continue;
+			}
 			if ( is_array( $block ) && 'text' === ( $block['type'] ?? '' ) && is_string( $block['text'] ?? null ) ) {
 				$text .= $block['text'];
 			}

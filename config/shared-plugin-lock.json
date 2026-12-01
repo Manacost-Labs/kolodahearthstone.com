@@ -41,30 +41,12 @@
     "hs-editor-ai": {
       "version": "1.1.1",
       "source_repository": "Manacost-Labs/hs-manacost.ru",
-      "source_commit": "e0589c18f9f9bfdf1c3364a09af15511844d189e",
-      "source_path": "wordpress/mu-plugins/hs-editor-ai.php + wordpress/mu-plugins/hs-editor-ai",
-      "tree_sha256": "64a285ef906e84355a7205f7d46768251c891710937e6bc2c8f00dbb4b8f9856",
-      "source_files": [
-        "hs-editor-ai/admin.css",
-        "hs-editor-ai/admin.js",
-        "hs-editor-ai/class-admin.php",
-        "hs-editor-ai/class-catalog.php",
-        "hs-editor-ai/class-content.php",
-        "hs-editor-ai/class-jobs.php",
-        "hs-editor-ai/class-prompts.php",
-        "hs-editor-ai/class-provider.php",
-        "hs-editor-ai/editor-team/README.md",
-        "hs-editor-ai/editor-team/style.md",
-        "hs-editor-ai/editor-team/voice.md",
-        "hs-editor-ai.php"
-      ],
-      "entrypoints": [
-        "hs-editor-ai.php"
-      ],
-      "consumers": [
-        "Manacost-Labs/hs-manacost.ru",
-        "Manacost-Labs/kolodahearthstone.com"
-      ]
+      "source_commit": "4c37223568267b0d2d33d37b6d6664eb2e1f9198",
+      "tree_sha256": "b7f92d4954a53270b4660ed14459fec0632d0a5e3b3d015c35e0de78bb00c379",
+      "source_files": {
+        "wordpress/plugins/hs-editor-ai/hs-editor-ai.php": "wordpress/mu-plugins/hs-editor-ai.php",
+        "wordpress/plugins/hs-editor-ai/hs-editor-ai": "wordpress/mu-plugins/hs-editor-ai"
+      }
     },
     "classic-editor": {
       "version": "1.6.7",

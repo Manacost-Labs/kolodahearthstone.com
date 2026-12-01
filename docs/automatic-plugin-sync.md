@@ -6,6 +6,11 @@ Shortcodes Ultimate left it on 2026-12-01: Manacost replaced it with
 `manacost-shortcodes` (hs-manacost.ru #327), so its source tree no longer exists;
 Koloda keeps its installed copy unmanaged until a separate admission review.
 New packages and commercial/theme plugins require a separate admission review.
+An entry may list `tests` (Koloda path → Manacost path, both under `tests/`):
+those source-owned tests are imported in the same PR as the plugin, so a
+behaviour change and its test land together. They are never installed on the
+site and are not part of the plugin digest. `hs-article-versions` uses this
+since 2026-12-01, after its Koloda test copy fell behind hs-manacost.ru #326.
 Site adapters, runtime settings, licenses, credentials, databases, queues and
 media are never imported from Manacost.
 

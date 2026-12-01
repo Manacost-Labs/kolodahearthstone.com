@@ -39,6 +39,33 @@ def safe_path(value):
     return path
 
 
+TEST_PATH = re.compile(r"tests/[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:py|mjs)")
+
+
+def test_paths(entry):
+    """Source-owned tests imported with the plugin (consumer path -> source path).
+
+    They travel in the same PR as the plugin, so a behaviour change and its test land
+    together; they are never installed on the live site and are not in the plugin digest.
+    """
+    tests = entry.get("tests", {})
+    for target, source in tests.items():
+        for value in (target, source):
+            if not TEST_PATH.fullmatch(value) or ".." in PurePosixPath(value).parts:
+                raise ValueError("Test path outside tests/")
+    return tests
+
+
+def test_files(source, entry):
+    output = {}
+    for target, origin in test_paths(entry).items():
+        path = source / origin
+        if not path.is_file() or path.is_symlink():
+            raise ValueError(f"Missing source test for {entry['slug']}")
+        output[target] = path.read_bytes()
+    return output
+
+
 def policy(root):
     data = json.loads((root / "config/shared-plugin-sync.json").read_text())
     seen = set()
@@ -68,6 +95,7 @@ def policy(root):
                 f"wordpress/mu-plugins/{entry['slug']}.php",
             ):
                 raise ValueError("MU destination escapes its own package")
+        test_paths(entry)
     return data
 
 
@@ -124,6 +152,7 @@ def import_plugin(source, target, entry, source_sha):
     previous = files(target, entry["paths"])
     if previous == incoming:
         return False
+    tests = test_files(source, entry)
     # Validate all source content before deleting any owned destination.
     for name in entry["paths"]:
         destination = target / name
@@ -131,7 +160,7 @@ def import_plugin(source, target, entry, source_sha):
             shutil.rmtree(destination)
         elif destination.exists():
             destination.unlink()
-    for name, content in incoming.items():
+    for name, content in {**incoming, **tests}.items():
         destination = target / name
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(content)
@@ -198,7 +227,7 @@ def stage_import(root, entry, incoming):
     ]
     for offset in range(0, len(tracked), 128):
         run(["git", "add", "-u", "--", *tracked[offset : offset + 128]], cwd=root)
-    names = sorted(incoming)
+    names = sorted([*incoming, *test_paths(entry)])
     for offset in range(0, len(names), 128):
         run(["git", "add", "-f", "--", *names[offset : offset + 128]], cwd=root)
     indexed = {}

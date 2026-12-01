@@ -1640,7 +1640,9 @@ function hs_smart_tooltip_get_bgs_client_catalog_url(): string
         $best = [];
         $bundle = hs_smart_tooltip_get_bgs_dictionary();
         foreach (($bundle['by_id'] ?? []) as $id => $entry) {
-            if (!is_string($id) || $id === '' || !is_array($entry)) {
+            // PHP turns dbf keys of new cards ("135876") into integers.
+            $id = (string) $id;
+            if ($id === '' || !is_array($entry)) {
                 continue;
             }
             $name = isset($entry['name']) && is_string($entry['name']) ? $entry['name'] : '';
@@ -1710,7 +1712,9 @@ function hs_smart_tooltip_get_bgs_search_catalog(): array
 
     $best = [];
     foreach ($by_id as $id => $entry) {
-        if (!is_string($id) || $id === '' || !is_array($entry)) {
+        // PHP turns dbf keys of new cards ("135876") into integers.
+        $id = (string) $id;
+        if ($id === '' || !is_array($entry)) {
             continue;
         }
         $name = isset($entry['name']) && is_string($entry['name']) ? $entry['name'] : '';
@@ -1920,6 +1924,48 @@ function hs_smart_tooltip_render_bgs_search_box(WP_Post $post): void
 }
 
 /**
+ * Carry editor overrides from the previous BG dictionary into a fresh build.
+ *
+ * 1. Images replaced with files from this site's media library are kept:
+ *    HSJSON and Koloda sometimes ship poor renders of new cards (e.g.
+ *    horizontally squeezed 256x388 PNGs).
+ * 2. Keys of the previous dictionary are never dropped: published posts reference
+ *    them. Sources prune cards («Темные дары!» left HSJSON with 37.2) and Koloda
+ *    may switch a «blizzard:<dbf>» card to a string ID later, while posts keep
+ *    [hs_bg id="<old id>"].
+ *
+ * @param array<string|int,array<string,mixed>> $by_id Freshly built BG dictionary.
+ * @return array<string|int,array<string,mixed>>
+ */
+function hs_smart_tooltip_preserve_bgs_overrides(array $by_id): array
+{
+    // Read the file directly: the cached getter would keep the old dictionary for the rest of the request.
+    $path = plugin_dir_path(__FILE__) . 'hs_bgs_dictionary.json';
+    $raw = is_readable($path) ? file_get_contents($path) : false;
+    $data = $raw !== false ? json_decode($raw, true) : null;
+    $previous = is_array($data) && isset($data['by_id']) && is_array($data['by_id']) ? $data['by_id'] : [];
+    foreach ($previous as $id => $entry) {
+        if (!isset($by_id[$id]) && is_array($entry)) {
+            $by_id[$id] = $entry;
+        }
+    }
+    $uploads = wp_get_upload_dir();
+    $base = isset($uploads['baseurl']) && is_string($uploads['baseurl'])
+        ? trailingslashit(set_url_scheme($uploads['baseurl'], 'https'))
+        : '';
+    if ($base === '') {
+        return $by_id;
+    }
+    foreach ($by_id as $id => $entry) {
+        $img = $previous[$id]['img'] ?? '';
+        if (is_array($entry) && is_string($img) && str_starts_with(set_url_scheme($img, 'https'), $base)) {
+            $by_id[$id]['img'] = $img;
+        }
+    }
+    return $by_id;
+}
+
+/**
  * Rebuild hs_bgs_dictionary.json from HearthstoneJSON API.
  *
  * @return array{ok: bool, count: int, message: string}
@@ -1991,6 +2037,7 @@ function hs_smart_tooltip_rebuild_bgs_dictionary(): array
     if (is_wp_error($by_id)) {
         return ['ok' => false, 'count' => 0, 'message' => 'Koloda: ' . $by_id->get_error_code()];
     }
+    $by_id = hs_smart_tooltip_preserve_bgs_overrides($by_id);
     $path = plugin_dir_path(__FILE__) . 'hs_bgs_dictionary.json';
     $payload = wp_json_encode(['by_id' => $by_id], JSON_UNESCAPED_UNICODE);
     if ($payload === false) {

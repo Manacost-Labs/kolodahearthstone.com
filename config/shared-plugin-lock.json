@@ -109,6 +109,11 @@
       "source_repository": "Manacost-Labs/hs-manacost.ru",
       "source_commit": "4c37223568267b0d2d33d37b6d6664eb2e1f9198",
       "tree_sha256": "638c120f9d717ea3150f43006460ee7a40400afc54ac119b11de0d9b9f7c2cc9"
+    },
+    "hs-article-versions": {
+      "source_repository": "Manacost-Labs/hs-manacost.ru",
+      "source_commit": "6a784173c31195fff9c0d9208997590f04db2f26",
+      "tree_sha256": "30f087e896532ddfb0d5c06df093e887b00d5201dadcf697d8ce0fda7dee6730"
     }
   }
 }

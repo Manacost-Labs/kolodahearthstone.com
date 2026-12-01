@@ -36,7 +36,6 @@ final class HS_Article_Versions {
 
 	/** Registers the scoped editor, frontend, and read-only REST entrypoints. */
 	public static function boot(): void {
-		add_action( 'media_buttons', array( __CLASS__, 'render_media_button' ), 20, 1 );
 		add_action( 'add_meta_boxes_post', array( __CLASS__, 'register_versions_metabox' ) );
 		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'handle_create_version' ) );
 		add_action( 'admin_post_' . self::UPDATE_ACTION, array( __CLASS__, 'handle_update_version' ) );
@@ -51,31 +50,22 @@ final class HS_Article_Versions {
 	}
 
 	/**
-	 * Renders an intentional snapshot action beside Classic Editor's Add Media button.
+	 * Renders the intentional snapshot action inside the «Версии статьи» panel.
 	 *
-	 * @param string $editor_id Current editor identifier.
+	 * @param WP_Post $post Article loaded by the native post editor.
 	 */
-	public static function render_media_button( string $editor_id = 'content' ): void {
-		global $post;
-
-		if (
-			'content' !== $editor_id ||
-			! $post instanceof WP_Post ||
-			'post' !== $post->post_type ||
-			'publish' !== $post->post_status ||
-			'' !== $post->post_password ||
-			! current_user_can( 'edit_post', $post->ID )
-		) {
+	public static function render_create_button( WP_Post $post ): void {
+		if ( ! self::can_manage_versions( $post ) ) {
 			return;
 		}
 
 		$url = admin_url( 'admin-post.php?action=' . self::ACTION . '&post_id=' . absint( $post->ID ) );
 		$url = wp_nonce_url( $url, self::nonce_action( $post->ID ) );
 
-		echo '<a class="button hs-article-versions__create" href="' . esc_url( $url ) . '" ';
+		echo '<p><a class="button hs-article-versions__create" href="' . esc_url( $url ) . '" ';
 		echo 'onclick="return window.confirm(\'Сначала сохраните черновик, если есть несохранённые изменения. Создать снимок текущей версии статьи?\');">';
 		echo esc_html__( 'Создать новую версию', 'manacost' );
-		echo '</a>';
+		echo '</a></p>';
 	}
 
 	/** Registers the version-management panel on the native post editor. */
@@ -103,7 +93,8 @@ final class HS_Article_Versions {
 
 		$versions = self::get_versions( $post->ID );
 		if ( array() === $versions ) {
-			echo '<p>' . esc_html__( 'Снимков пока нет. Сначала сохраните статью, затем нажмите «Создать новую версию» рядом с «Добавить медиафайл».', 'manacost' ) . '</p>';
+			echo '<p>' . esc_html__( 'Снимков пока нет.', 'manacost' ) . '</p>';
+			self::render_create_button( $post );
 			return;
 		}
 
@@ -116,7 +107,7 @@ final class HS_Article_Versions {
 		$active_number = self::get_active_version_number( $post->ID, $versions );
 
 		echo '<div class="hs-article-versions-admin" data-hs-article-version-endpoint="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
-		echo '<p class="description">' . esc_html__( 'Оригинальная запись WordPress никогда не изменяется и не удаляется этим плагином. Здесь можно редактировать, сделать актуальным или удалить только сохранённый снимок.', 'manacost' ) . '</p>';
+		self::render_create_button( $post );
 		echo '<ol class="hs-article-versions-admin__list">';
 		foreach ( $versions as $index => $snapshot ) {
 			$number    = $index + 1;

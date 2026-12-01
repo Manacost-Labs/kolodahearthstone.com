@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HS Media Upload Accelerator
  * Description: Keeps editor preview sizes synchronous and creates layout sizes after the upload response.
- * Version: 2.1.0
+ * Version: 2.2.0
  * Author: Manacost
  *
  * @package Manacost
@@ -28,6 +28,15 @@ final class HS_Media_Upload_Accelerator {
 	 *
 	 * @var string[]
 	 */
+	/**
+	 * Longest edge the browser keeps before sending a JPEG/PNG. Site layouts show
+	 * at most ~1600 px; a 4000 px phone photo of ~5 MB leaves the editor as ~1-1.5 MB.
+	 */
+	private const CLIENT_MAX_EDGE = 2560;
+
+	/** Upload field set when the browser shrank a JPEG that carried an EXIF rotation. */
+	private const ORIENTED_FIELD = 'hs_browser_oriented';
+
 	private const IMMEDIATE_SIZES = array(
 		'thumbnail',
 		'medium',
@@ -55,11 +64,197 @@ final class HS_Media_Upload_Accelerator {
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_ready_selection' ) );
 		add_filter( 'intermediate_image_sizes_advanced', array( __CLASS__, 'filter_sizes' ), 20, 3 );
 		add_filter( 'big_image_size_threshold', '__return_false', 20 );
+		add_filter( 'plupload_default_settings', array( __CLASS__, 'client_resize' ) );
+		add_filter( 'plupload_init', array( __CLASS__, 'client_resize' ) );
+		add_action( 'wp_enqueue_media', array( __CLASS__, 'enqueue_client_resize' ) );
+		add_filter( 'wp_handle_upload', array( __CLASS__, 'clear_applied_orientation' ), 5, 2 );
 		add_filter( 'wp_generate_attachment_metadata', array( __CLASS__, 'queue_after_metadata' ), 100, 3 );
 		add_filter( 'hs_local_image_optimizer_should_queue', array( __CLASS__, 'filter_local_optimizer_queue' ), 10, 4 );
 		add_action( 'shutdown', array( __CLASS__, 'flush_pending_queue' ), 10 );
 		add_action( self::HOOK, array( __CLASS__, 'generate_deferred_subsizes' ), 10, 2 );
 		add_action( 'plugins_loaded', array( __CLASS__, 'prune_upload_hooks' ), PHP_INT_MAX );
+	}
+
+	/**
+	 * Shrink oversized photos in the browser before upload (plupload `resize`).
+	 *
+	 * Upload time is mostly transfer, so this is the largest saving for phone and
+	 * camera photos. Only JPEG photos larger than CLIENT_MAX_EDGE are scaled to fit
+	 * (quality 90, headers kept); smaller ones and every PNG are sent byte for byte
+	 * (no `quality`, which would make plupload re-encode every image). The per-file
+	 * switch lives in enqueue_client_resize().
+	 *
+	 * @param mixed $settings Plupload settings.
+	 * @return mixed
+	 */
+	public static function client_resize( $settings ) {
+		if ( ! is_array( $settings ) || isset( $settings['resize'] ) ) {
+			return $settings;
+		}
+		$settings['resize'] = array(
+			'width'            => self::CLIENT_MAX_EDGE,
+			'height'           => self::CLIENT_MAX_EDGE,
+			'preserve_headers' => true,
+		);
+
+		return $settings;
+	}
+
+	/**
+	 * Per-file guard for the browser resize, on every screen with the media modal.
+	 *
+	 * Browsers apply EXIF rotation when they decode the photo, so a shrunk JPEG has
+	 * upright pixels but still carries the camera's rotation tag, and WordPress would
+	 * turn it a second time. The script reads each JPEG's size and rotation from its
+	 * header (first 512 KB, no decoding), flags shrunk rotated photos for
+	 * clear_applied_orientation(), and sends a JPEG untouched when its header was not
+	 * read in time.
+	 */
+	public static function enqueue_client_resize(): void {
+		$script = <<<'JS'
+(function () {
+	if (!window.wp || !wp.Uploader) return;
+	var limit = %d, field = %s, init = wp.Uploader.prototype.init;
+	function jpegInfo(view) {
+		if (view.getUint16(0) !== 0xFFD8) return false;
+		var info = { orientation: 1 }, at = 2;
+		while (at + 4 <= view.byteLength) {
+			var marker = view.getUint16(at), size = view.getUint16(at + 2);
+			if ((marker & 0xFF00) !== 0xFF00 || size < 2) return false;
+			if (marker === 0xFFE1 && view.getUint32(at + 4) === 0x45786966) {
+				var tiff = at + 10, little = view.getUint16(tiff) === 0x4949, ifd = tiff + view.getUint32(tiff + 4, little);
+				for (var i = 0, n = view.getUint16(ifd, little); i < n; i++) {
+					if (view.getUint16(ifd + 2 + i * 12, little) === 0x0112) info.orientation = view.getUint16(ifd + 2 + i * 12 + 8, little);
+				}
+			}
+			if (marker >= 0xFFC0 && marker <= 0xFFCF && [0xFFC4, 0xFFC8, 0xFFCC].indexOf(marker) < 0) {
+				info.height = view.getUint16(at + 5); info.width = view.getUint16(at + 7);
+				return info;
+			}
+			at += 2 + size;
+		}
+		return false;
+	}
+	wp.Uploader.prototype.init = function () {
+		init.apply(this, arguments);
+		var up = this.uploader, known = {}, waiting = false;
+		if (!up || !up.settings || !up.settings.resize) return;
+		function settle(id, info) {
+			if (known[id] !== null) return;
+			known[id] = info;
+			// A JPEG held back in BeforeUpload is released once its header is known.
+			if (waiting === id) { waiting = false; up.stop(); up.start(); }
+		}
+		up.bind('FilesAdded', function (up, files) {
+			files.forEach(function (file) {
+				var blob = file.getNative && file.getNative();
+				if (!blob || blob.type !== 'image/jpeg') return;
+				known[file.id] = null;
+				setTimeout(function () { settle(file.id, false); }, 1500);
+				if (!blob.slice || !blob.slice(0, 1).arrayBuffer) { settle(file.id, false); return; }
+				blob.slice(0, 524288).arrayBuffer().then(function (buffer) {
+					var info = false;
+					try { info = jpegInfo(new DataView(buffer)); } catch (e) {}
+					settle(file.id, info);
+				}, function () { settle(file.id, false); });
+			});
+		}, null, 100);
+		up.bind('BeforeUpload', function (up, file) {
+			var info = known[file.id], params = up.settings.multipart_params || (up.settings.multipart_params = {});
+			if (info === null) { waiting = file.id; return false; }
+			delete params[field];
+			// Only photos (JPEG) shrink; PNG graphics and a JPEG whose header could not be read go untouched.
+			up.settings.resize.enabled = info !== undefined && info !== false;
+			if (info && info.orientation > 1 && Math.max(info.width, info.height) > limit) params[field] = '1';
+		}, null, 100);
+	};
+})();
+JS;
+		wp_add_inline_script( 'wp-plupload', sprintf( $script, self::CLIENT_MAX_EDGE, wp_json_encode( self::ORIENTED_FIELD ) ) );
+	}
+
+	/**
+	 * Reset the EXIF rotation of a JPEG the browser already turned upright.
+	 *
+	 * Only one value in the file changes (no re-encoding), and only for uploads the
+	 * script flagged, so camera files sent untouched keep the rotation WordPress applies.
+	 *
+	 * @param mixed  $upload  Uploaded file data.
+	 * @param string $context Upload context.
+	 * @return mixed
+	 */
+	public static function clear_applied_orientation( $upload, $context = 'upload' ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Core verified the upload nonce before handling the file.
+		$flag = isset( $_POST[ self::ORIENTED_FIELD ] ) ? sanitize_key( wp_unslash( $_POST[ self::ORIENTED_FIELD ] ) ) : '';
+		if ( 'upload' !== $context || '1' !== $flag || ! is_array( $upload ) || 'image/jpeg' !== ( $upload['type'] ?? '' ) || ! is_string( $upload['file'] ?? null ) ) {
+			return $upload;
+		}
+		self::write_orientation( $upload['file'], 1 );
+
+		return $upload;
+	}
+
+	/**
+	 * One unsigned integer from a header, or -1 when the bytes are missing.
+	 *
+	 * @param string $format unpack() format of a single value.
+	 * @param string $bytes  Bytes to read.
+	 */
+	private static function read_int( string $format, string $bytes ): int {
+		$value = unpack( $format, $bytes );
+
+		return is_array( $value ) && isset( $value[1] ) ? (int) $value[1] : -1;
+	}
+
+	/**
+	 * Set the EXIF Orientation of a JPEG in place.
+	 *
+	 * @param string $file  JPEG path.
+	 * @param int    $value New orientation (1-8).
+	 * @return bool Whether a tag was rewritten.
+	 */
+	public static function write_orientation( string $file, int $value ): bool {
+		// phpcs:disable WordPress.WP.AlternativeFunctions -- In-place two-byte write; WP_Filesystem cannot seek.
+		$handle = fopen( $file, 'r+b' );
+		if ( false === $handle ) {
+			return false;
+		}
+		try {
+			$head = (string) fread( $handle, 131072 );
+			if ( ! str_starts_with( $head, "\xFF\xD8" ) ) {
+				return false;
+			}
+			$at     = 2;
+			$length = strlen( $head );
+			while ( $at + 4 <= $length ) {
+				$marker = self::read_int( 'n', substr( $head, $at, 2 ) );
+				$size   = self::read_int( 'n', substr( $head, $at + 2, 2 ) );
+				if ( 0xFF00 !== ( $marker & 0xFF00 ) || $size < 2 || 0xFFDA === $marker ) {
+					return false;
+				}
+				if ( 0xFFE1 === $marker && "Exif\0\0" === substr( $head, $at + 4, 6 ) ) {
+					$tiff   = $at + 10;
+					$little = 'II' === substr( $head, $tiff, 2 );
+					$short  = $little ? 'v' : 'n';
+					$ifd    = $tiff + self::read_int( $little ? 'V' : 'N', substr( $head, $tiff + 4, 4 ) );
+					$count  = self::read_int( $short, substr( $head, $ifd, 2 ) );
+					for ( $i = 0; $i < $count; $i++ ) {
+						$entry = $ifd + 2 + $i * 12;
+						if ( 0x0112 === self::read_int( $short, substr( $head, $entry, 2 ) ) ) {
+							fseek( $handle, $entry + 8 );
+							fwrite( $handle, pack( $short, $value ) );
+							return true;
+						}
+					}
+					return false;
+				}
+				$at += 2 + $size;
+			}
+			return false;
+		} finally {
+			fclose( $handle );
+		}
+		// phpcs:enable WordPress.WP.AlternativeFunctions
 	}
 
 	/**

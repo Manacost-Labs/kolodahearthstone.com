@@ -1120,9 +1120,6 @@ function hs_smart_tooltip_render_toggle_box(WP_Post $post): void
     wp_nonce_field('hs_tooltip_toggle', 'hs_tooltip_toggle_nonce');
     echo '<label><input type="checkbox" name="hs_tooltips_enabled" value="1"' . checked($checked, true, false) . '> ' .
         esc_html__('Включить подсказки карт для этой записи', 'hs-smart-tooltip') . '</label>';
-    echo '<p style="margin-top:6px; color:#666;">' .
-        esc_html__('Отключите, если не хотите показывать тултипы карт в этой записи.', 'hs-smart-tooltip') .
-        '</p>';
 }
 
 function hs_smart_tooltip_render_search_box(WP_Post $post): void
@@ -1133,9 +1130,6 @@ function hs_smart_tooltip_render_search_box(WP_Post $post): void
     echo '<div id="hs-tooltip-search-results" style="margin-top:8px; max-height:180px; overflow:auto;"></div>';
     echo '<button type="button" class="button button-primary" id="hs-tooltip-insert" style="margin-top:8px;">' .
         esc_html__('Вставить шорткод', 'hs-smart-tooltip') . '</button>';
-    echo '<p style="margin-top:6px; color:#666;">' .
-        esc_html__('Выберите карту и нажмите кнопку: выделенный текст обернется в шорткод, либо будет использовано имя карты.', 'hs-smart-tooltip') .
-        '</p>';
 }
 
 function hs_smart_tooltip_save_post(int $post_id): void
@@ -1923,8 +1917,6 @@ function hs_smart_tooltip_render_bgs_search_box(WP_Post $post): void
     echo '<div id="hs-tooltip-bgs-results" style="margin-top:8px; max-height:220px; overflow:auto;"></div>';
     echo '<button type="button" class="button button-primary" id="hs-tooltip-bgs-insert" style="margin-top:8px;">' .
         esc_html__('Вставить шорткод BG', 'hs-smart-tooltip') . '</button>';
-    echo '<p style="margin-top:6px; color:#666;">' .
-        esc_html__('Вставит [hs_bg id="..."] с выделенным текстом или именем карты.', 'hs-smart-tooltip') . '</p>';
 }
 
 /**

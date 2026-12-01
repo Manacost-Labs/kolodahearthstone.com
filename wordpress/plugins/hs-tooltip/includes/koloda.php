@@ -214,7 +214,7 @@ function hs_smart_tooltip_add_koloda_cards( array $dictionary ) {
  * Normalize a Battlegrounds minion or spell using the existing BG schema.
  *
  * @param array<string,mixed> $row Provider card.
- * @return array{id:string,dbf:string,entry:array{img:string,rarity:string,name:string,type:string,techLevel:int}}|WP_Error
+ * @return array{id:string,dbf:string,entry:array{img:string,rarity:string,name:string,type:string,techLevel:int}}|null|WP_Error
  */
 function hs_smart_tooltip_koloda_bgs_entry( array $row ) {
 	$id    = $row['card_id'] ?? null;
@@ -223,7 +223,21 @@ function hs_smart_tooltip_koloda_bgs_entry( array $row ) {
 	$dbf   = $row['dbf'] ?? null;
 	$image = $row['images']['card'] ?? null;
 	$tech  = $row['tavern_tier'] ?? 0;
-	if ( ! is_string( $id ) || ! preg_match( '/^[A-Za-z][A-Za-z0-9_]{1,119}$/D', $id )
+	// New cards arrive as «blizzard:<dbf>» until Koloda assigns a string ID.
+	// Their dictionary key is the dbf, so posts use [hs_bg id="<dbf>"].
+	// Unrevealed rows without a card type are skipped like in the main catalog.
+	$dbf_key = false;
+	if ( is_string( $id ) && preg_match( '/^blizzard:([0-9]+)$/D', $id, $matches ) ) {
+		if ( null === $type ) {
+			return null;
+		}
+		if ( ! is_int( $dbf ) || (string) $dbf !== $matches[1] ) {
+			return new WP_Error( 'tooltip_koloda_bg_card' );
+		}
+		$id      = (string) $dbf;
+		$dbf_key = true;
+	}
+	if ( ! is_string( $id ) || ! ( $dbf_key || preg_match( '/^[A-Za-z][A-Za-z0-9_]{1,119}$/D', $id ) )
 		|| ! is_string( $name ) || trim( $name ) === '' || strlen( $name ) > 512
 		|| ! in_array( $type, array( 'minion', 'spell' ), true )
 		|| ! is_int( $dbf ) || $dbf < 1 || ! is_int( $tech ) || $tech < 0 || $tech > 7
@@ -264,9 +278,11 @@ function hs_smart_tooltip_add_koloda_bgs_cards( array $by_id ) {
 	if ( is_wp_error( $catalog ) ) {
 		return $catalog;
 	}
-	foreach ( $catalog as $id => $card ) {
-		if ( ! isset( $by_id[ $id ] ) ) {
-			$by_id[ $id ] = $card['entry'];
+	foreach ( $catalog as $card ) {
+		// The normalized ID: the card's string ID, or the dbf for «blizzard:<dbf>».
+		$key = $card['id'];
+		if ( ! isset( $by_id[ $key ] ) ) {
+			$by_id[ $key ] = $card['entry'];
 		}
 	}
 	return $by_id;

@@ -92,13 +92,6 @@
       }
     },
     {
-      "slug": "shortcodes-ultimate",
-      "kind": "plugin",
-      "paths": {
-        "wordpress/plugins/shortcodes-ultimate": "wordpress/plugins/shortcodes-ultimate"
-      }
-    },
-    {
       "slug": "tinymce-advanced",
       "kind": "plugin",
       "paths": {

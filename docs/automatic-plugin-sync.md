@@ -2,6 +2,9 @@
 
 The owner authorized both first-party and the six common vendor plugins on
 2026-10-15. `config/shared-plugin-sync.json` is the explicit 15-component fleet.
+Shortcodes Ultimate left it on 2026-12-01: Manacost replaced it with
+`manacost-shortcodes` (hs-manacost.ru #327), so its source tree no longer exists;
+Koloda keeps its installed copy unmanaged until a separate admission review.
 New packages and commercial/theme plugins require a separate admission review.
 Site adapters, runtime settings, licenses, credentials, databases, queues and
 media are never imported from Manacost.

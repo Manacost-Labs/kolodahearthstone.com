@@ -68,6 +68,9 @@
       "kind": "mu",
       "paths": {
         "wordpress/mu-plugins/hs-article-versions.php": "wordpress/mu-plugins/hs-article-versions.php"
+      },
+      "tests": {
+        "tests/test_article_versions.py": "tests/test_article_versions.py"
       }
     },
     {

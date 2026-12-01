@@ -312,6 +312,50 @@ class SharedAutomationTest(unittest.TestCase):
             self.assertEqual(record["source_commit"], "a" * 40)
             self.assertEqual(record["tree_sha256"], core.digest(core.files(target, entry["paths"])))
 
+    def test_source_tests_travel_with_the_plugin_but_not_into_its_digest(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source, target = root / "source", root / "target"
+            (target / "config").mkdir(parents=True)
+            (target / "config/shared-plugin-lock.json").write_text('{"plugins": {}}')
+            (target / "tests").mkdir()
+            (target / "tests/test_demo.py").write_text("old expectations")
+            loader = "wordpress/mu-plugins/demo.php"
+            (source / loader).parent.mkdir(parents=True)
+            (source / loader).write_text("<?php // demo v2")
+            (source / "tests").mkdir()
+            (source / "tests/test_demo.py").write_text("new expectations")
+            entry = {
+                "slug": "demo",
+                "kind": "mu",
+                "paths": {loader: loader},
+                "tests": {"tests/test_demo.py": "tests/test_demo.py"},
+            }
+            self.assertTrue(core.import_plugin(source, target, entry, "a" * 40))
+            self.assertEqual("new expectations", (target / "tests/test_demo.py").read_text())
+            record = json.loads((target / "config/shared-plugin-lock.json").read_text())["mu_plugins"]["demo"]
+            self.assertEqual(record["tree_sha256"], core.digest(core.files(target, entry["paths"])))
+
+            (source / "tests/test_demo.py").unlink()
+            (source / loader).write_text("<?php // demo v3")
+            with self.assertRaises(ValueError):
+                core.import_plugin(source, target, entry, "b" * 40)
+            self.assertEqual("<?php // demo v2", (target / loader).read_text())
+
+    def test_policy_admits_only_tests_paths_for_source_tests(self):
+        for bad in ("wordpress/mu-plugins/demo.php", "tests/../ops/x.py", "/tests/x.py", "tests/x.sh"):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):
+                    core.test_paths({"slug": "demo", "tests": {"tests/test_demo.py": bad}})
+        self.assertEqual({}, core.test_paths({"slug": "demo"}))
+
+    def test_source_snapshot_includes_source_tests(self):
+        data = {"plugins": [{"slug": "demo", "kind": "mu", "paths": {"a": "wordpress/mu-plugins/demo.php"},
+                             "tests": {"tests/test_demo.py": "tests/test_demo.py"}}]}
+        with patch.object(sync, "source_archive") as archive, patch.object(sync, "STATE", Path("/nonexistent")):
+            sync.source_snapshot(Path("/nonexistent"), "a" * 40, data)
+        self.assertIn("tests/test_demo.py", archive.call_args.args[3])
+
     def test_registered_fleet_is_explicit_and_contains_requested_common_plugins(self):
         data = core.policy(Path(__file__).resolve().parents[1])
         slugs = {x["slug"] for x in data["plugins"]}

@@ -129,6 +129,7 @@ OPTIONAL_TEST_SUPPORT = ("tests/support",)
 
 def source_snapshot(repository, sha, data):
     paths = {p for entry in data["plugins"] for p in entry["paths"].values()}
+    paths.update(p for entry in data["plugins"] for p in entry.get("tests", {}).values())
     if any(entry["slug"] == "hs-article-cards" for entry in data["plugins"]):
         paths.update({"tests/article-cards/components.mjs", "tests/article-cards/inline-image.mjs"})
         import subprocess

@@ -4,10 +4,10 @@
   "hash_algorithm": "sha256(path\\0sha256(file)\\0 for sorted files)",
   "plugins": {
     "hs-tooltip": {
-      "version": "1.1.15",
+      "version": "1.1.16",
       "source_repository": "Manacost-Labs/hs-manacost.ru",
-      "source_commit": "a41c11bcf6ea9d6e3f9f86083684bf598c343f44",
-      "tree_sha256": "88d32333204c3d606822bbb54a4ecd55b517d09b1955cada1cde56df38cd03f2",
+      "source_commit": "9ec5e9e30c277d25073827116efb734fe1f69061",
+      "tree_sha256": "3362f0c7016a5ea57e2af96f4c53663b7399e43d762501024a4be44c72af6169",
       "source_files": {
         "wordpress/plugins/hs-tooltip": "wordpress/plugins/hs-tooltip"
       }

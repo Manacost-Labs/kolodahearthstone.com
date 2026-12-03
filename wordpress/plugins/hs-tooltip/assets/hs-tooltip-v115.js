@@ -173,23 +173,40 @@
     }
   }
 
+  // Last pointer position: the card is re-placed when its image grows the box after loading.
+  var lastPointer = null;
+
+  /**
+   * Places the card next to the pointer, flipped to the other side when it does not fit and
+   * clamped to the window, so it never leaves the screen (short laptop windows, browser zoom).
+   * Must run while the box is displayed: a hidden box measures 0×0.
+   */
   function updatePosition(event) {
     if (!tooltip) {
       return;
     }
+    lastPointer = { clientX: event.clientX, clientY: event.clientY };
     var rect = tooltip.getBoundingClientRect();
+    var maxX = window.innerWidth - rect.width;
+    var maxY = window.innerHeight - rect.height;
     var x = event.clientX + offset;
     var y = event.clientY + offset;
 
-    if (x + rect.width > window.innerWidth) {
+    if (x > maxX) {
       x = event.clientX - rect.width - offset;
     }
-    if (y + rect.height > window.innerHeight) {
+    if (y > maxY) {
       y = event.clientY - rect.height - offset;
     }
 
-    tooltip.style.left = Math.max(0, x) + 'px';
-    tooltip.style.top = Math.max(0, y) + 'px';
+    tooltip.style.left = Math.max(0, Math.min(x, maxX)) + 'px';
+    tooltip.style.top = Math.max(0, Math.min(y, maxY)) + 'px';
+  }
+
+  function reposition() {
+    if (lastPointer && activeTarget) {
+      updatePosition(lastPointer);
+    }
   }
 
   function showTooltip(target, event) {
@@ -219,6 +236,7 @@
       tooltipImg.onload = function () {
         loadedUrls[imageUrl] = true;
         setLoading(false);
+        reposition();
         debugLog('[hs-tooltip] image loaded');
       };
       tooltipImg.onerror = function () {
@@ -248,13 +266,13 @@
       }
     }
 
-    updatePosition(event);
     tooltip.classList.add('is-visible');
     tooltip.style.display = 'block';
     tooltip.style.visibility = 'visible';
     if (tooltipImg) {
       tooltipImg.style.display = 'block';
     }
+    updatePosition(event);
     if (typeof window !== 'undefined' && window.HS_TOOLTIP_DEBUG) {
       tooltip.style.outline = '2px solid #ff00ff';
       tooltip.style.backgroundColor = 'rgba(0,0,0,0.9)';

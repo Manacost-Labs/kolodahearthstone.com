@@ -804,6 +804,9 @@ class Controller_AJAX {
 				$send = true;
 			}
 			else if ($maybe2FAInGracePeriod && !Controller_Users::shared()->has_2fa_active($user)) {
+				if (empty($url)) {
+					$userUrl .= '#top#manage';
+				}
 				$subject = sprintf(/* translators: site url */ __('2FA will soon be required on %s', 'wordfence'), home_url());
 				$requiredDate = Controller_Time::format_local_time('F j, Y g:i A', $maybe2FARequiredAt);
 				

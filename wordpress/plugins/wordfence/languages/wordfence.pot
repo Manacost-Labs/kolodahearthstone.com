@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Wordfence Security 9.1.1\n"
+"Project-Id-Version: Wordfence Security 9.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/src\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-10T18:28:48+00:00\n"
+"POT-Creation-Date: 2026-12-02T16:15:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wordfence\n"
@@ -719,7 +719,7 @@ msgstr ""
 #: lib/wfCentralAPI.php:912
 #: lib/wfJavascriptBridge.php:762
 #: lib/wfVersionCheckController.php:45
-#: lib/wordfenceClass.php:9079
+#: lib/wordfenceClass.php:9229
 #: modules/login-security/classes/controller/javascript.php:237
 #: views/common/page-help.php:2
 #: views/common/page-title.php:29
@@ -971,7 +971,7 @@ msgstr ""
 #: lib/email_unlockRequest.php:14
 #: lib/wfJavascriptBridge.php:611
 #: lib/wfVersionCheckController.php:46
-#: lib/wordfenceClass.php:6447
+#: lib/wordfenceClass.php:6558
 #: modules/login-security/classes/controller/javascript.php:135
 #: modules/login-security/classes/controller/wordfencels.php:1042
 #: modules/login-security/classes/controller/wordfencels.php:1086
@@ -1124,7 +1124,7 @@ msgid "Live Updates Paused &mdash; Click inside window to resume"
 msgstr ""
 
 #: lib/menu_dashboard.php:17
-#: lib/wordfenceClass.php:6724
+#: lib/wordfenceClass.php:6835
 msgid "Wordfence Dashboard"
 msgstr ""
 
@@ -1133,7 +1133,7 @@ msgid "Learn more<span class=\"wf-hidden-xs\"> about the Dashboard</span>"
 msgstr ""
 
 #: lib/menu_dashboard.php:41
-#: lib/wordfenceClass.php:6739
+#: lib/wordfenceClass.php:6850
 msgid "Tools"
 msgstr ""
 
@@ -1145,7 +1145,7 @@ msgstr ""
 #: lib/menu_firewall_waf.php:51
 #: lib/menu_scanner.php:47
 #: lib/menu_support.php:18
-#: lib/wordfenceClass.php:6755
+#: lib/wordfenceClass.php:6866
 msgid "Help"
 msgstr ""
 
@@ -1178,7 +1178,7 @@ msgstr ""
 #: lib/menu_firewall_waf_options.php:14
 #: lib/menu_tools_auditlog.php:172
 #: lib/wfJavascriptBridge.php:467
-#: lib/wordfenceClass.php:6728
+#: lib/wordfenceClass.php:6839
 #: models/page/wfPage.php:105
 msgid "Firewall"
 msgstr ""
@@ -1192,7 +1192,7 @@ msgstr ""
 #: lib/menu_firewall_blocking_options.php:23
 #: lib/menu_firewall_waf.php:36
 #: lib/wfJavascriptBridge.php:240
-#: lib/wordfenceClass.php:6730
+#: lib/wordfenceClass.php:6841
 #: models/page/wfPage.php:109
 msgid "Blocking"
 msgstr ""
@@ -1260,14 +1260,14 @@ msgid "An error occurred while retrieving your license information from the Word
 msgstr ""
 
 #: lib/menu_install.php:36
-#: lib/wordfenceClass.php:6766
+#: lib/wordfenceClass.php:6877
 #: modules/login-security/classes/controller/wordfencels.php:613
 msgid "Install Wordfence"
 msgstr ""
 
 #: lib/menu_options.php:21
 #: lib/menu_options.php:88
-#: lib/wordfenceClass.php:6750
+#: lib/wordfenceClass.php:6861
 msgid "All Options"
 msgstr ""
 
@@ -1317,7 +1317,7 @@ msgstr ""
 #: lib/menu_scanner.php:24
 #: lib/menu_scanner_options.php:25
 #: lib/wfJavascriptBridge.php:887
-#: lib/wordfenceClass.php:6735
+#: lib/wordfenceClass.php:6846
 #: models/page/wfPage.php:113
 msgid "Scan"
 msgstr ""
@@ -1399,7 +1399,7 @@ msgstr ""
 #: lib/menu_support.php:54
 #: lib/menu_tools_auditlog.php:97
 #: lib/wfJavascriptBridge.php:1087
-#: lib/wordfenceClass.php:6773
+#: lib/wordfenceClass.php:6884
 msgid "Upgrade to Premium"
 msgstr ""
 
@@ -1460,15 +1460,15 @@ msgstr ""
 #: lib/menu_tools_twoFactor.php:23
 #: models/page/wfPage.php:117
 #: modules/login-security/classes/controller/javascript.php:66
-#: modules/login-security/classes/controller/wordfencels.php:1763
 #: modules/login-security/classes/controller/wordfencels.php:1764
-#: modules/login-security/classes/controller/wordfencels.php:1824
+#: modules/login-security/classes/controller/wordfencels.php:1765
+#: modules/login-security/classes/controller/wordfencels.php:1825
 msgid "Two-Factor Authentication"
 msgstr ""
 
 #: lib/menu_tools.php:17
 #: lib/wfJavascriptBridge.php:638
-#: lib/wordfenceClass.php:6741
+#: lib/wordfenceClass.php:6852
 #: models/page/wfPage.php:119
 msgid "Live Traffic"
 msgstr ""
@@ -1478,7 +1478,7 @@ msgstr ""
 #: lib/menu_tools_auditlog.php:16
 #: lib/menu_tools_auditlog.php:22
 #: lib/wfJavascriptBridge.php:200
-#: lib/wordfenceClass.php:6744
+#: lib/wordfenceClass.php:6855
 msgid "Audit Log"
 msgstr ""
 
@@ -1708,8 +1708,8 @@ msgid "Configured but not valid"
 msgstr ""
 
 #: lib/menu_tools_diagnostic.php:154
+#: lib/wfConfig.php:1448
 #: lib/wfJavascriptBridge.php:1057
-#: lib/wfJavascriptBridge.php:2012
 #: modules/login-security/classes/controller/javascript.php:233
 #: views/diagnostics/text.php:124
 msgid "Trusted Proxies"
@@ -2042,7 +2042,7 @@ msgid "New Issues (%d total)"
 msgstr ""
 
 #: lib/menu_tools_diagnostic.php:740
-#: lib/wordfenceClass.php:4014
+#: lib/wordfenceClass.php:4020
 #: views/diagnostics/text.php:591
 msgid "No New Issues"
 msgstr ""
@@ -2062,7 +2062,7 @@ msgstr ""
 #: lib/menu_wordfence_central.php:39
 #: lib/menu_wordfence_central.php:52
 #: lib/wfJavascriptBridge.php:1158
-#: lib/wordfenceClass.php:6760
+#: lib/wordfenceClass.php:6871
 #: views/diagnostics/text.php:628
 msgid "Wordfence Central"
 msgstr ""
@@ -2074,7 +2074,7 @@ msgstr ""
 
 #: lib/menu_tools_diagnostic.php:838
 #: lib/sysinfo.php:11
-#: lib/wordfenceClass.php:4048
+#: lib/wordfenceClass.php:4054
 #: views/diagnostics/text.php:663
 msgid "Unable to output phpinfo content because it is disabled"
 msgstr ""
@@ -2241,7 +2241,7 @@ msgstr ""
 #: lib/rest-api/wfRESTConfigController.php:256
 #: lib/rest-api/wfRESTConfigController.php:264
 #: lib/rest-api/wfRESTConfigController.php:304
-#: lib/wordfenceClass.php:4611
+#: lib/wordfenceClass.php:4617
 #: modules/login-security/classes/controller/ajax.php:696
 #: modules/login-security/classes/controller/ajax.php:704
 msgid "Errors occurred while saving the configuration."
@@ -2250,7 +2250,7 @@ msgstr ""
 #. translators: Error message.
 #: lib/rest-api/wfRESTConfigController.php:243
 #: lib/rest-api/wfRESTConfigController.php:288
-#: lib/wordfenceClass.php:4597
+#: lib/wordfenceClass.php:4603
 #: modules/login-security/classes/controller/ajax.php:683
 #, php-format
 msgid "An error occurred while saving the configuration: %s"
@@ -2259,7 +2259,7 @@ msgstr ""
 #. translators: Error message.
 #: lib/rest-api/wfRESTConfigController.php:251
 #: lib/rest-api/wfRESTConfigController.php:299
-#: lib/wordfenceClass.php:4606
+#: lib/wordfenceClass.php:4612
 #: modules/login-security/classes/controller/ajax.php:691
 #, php-format
 msgid "Errors occurred while saving the configuration: %s"
@@ -2386,41 +2386,41 @@ msgid "Wordfence activity for %1$s on %2$s"
 msgstr ""
 
 #: lib/wfActivityReport.php:586
-#: lib/wordfenceClass.php:8403
+#: lib/wordfenceClass.php:8530
 msgid "Blocked because the IP is blocklisted"
 msgstr ""
 
 #. translators: Reason for firewall action.
 #: lib/wfActivityReport.php:589
-#: lib/wordfenceClass.php:8406
+#: lib/wordfenceClass.php:8533
 #, php-format
 msgid "Blocked for %s"
 msgstr ""
 
 #. translators: 1. Reason for firewall action. 2. Input parameter. 2. Input parameter value.
 #: lib/wfActivityReport.php:601
-#: lib/wordfenceClass.php:8420
+#: lib/wordfenceClass.php:8547
 #, php-format
 msgid "Blocked for %1$s in query string: %2$s = %3$s"
 msgstr ""
 
 #. translators: 1. Reason for firewall action. 2. Input parameter. 2. Input parameter value.
 #: lib/wfActivityReport.php:604
-#: lib/wordfenceClass.php:8425
+#: lib/wordfenceClass.php:8552
 #, php-format
 msgid "Blocked for %1$s in POST body: %2$s = %3$s"
 msgstr ""
 
 #. translators: 1. Reason for firewall action. 2. Input parameter. 2. Input parameter value.
 #: lib/wfActivityReport.php:607
-#: lib/wordfenceClass.php:8430
+#: lib/wordfenceClass.php:8557
 #, php-format
 msgid "Blocked for %1$s in cookie: %2$s = %3$s"
 msgstr ""
 
 #. translators: 1. Reason for firewall action. 2. Input parameter. 2. Input parameter value.
 #: lib/wfActivityReport.php:610
-#: lib/wordfenceClass.php:8435
+#: lib/wordfenceClass.php:8562
 #, php-format
 msgid "Blocked for %1$s in file: %2$s = %3$s"
 msgstr ""
@@ -2454,9 +2454,9 @@ msgstr ""
 #: lib/wfCentralAPI.php:910
 #: lib/wfJavascriptBridge.php:366
 #: lib/wfSupportController.php:464
-#: lib/wordfenceClass.php:6412
-#: lib/wordfenceClass.php:6448
-#: lib/wordfenceClass.php:9077
+#: lib/wordfenceClass.php:6523
+#: lib/wordfenceClass.php:6559
+#: lib/wordfenceClass.php:9227
 #: modules/login-security/classes/model/notice.php:41
 msgid "Dismiss"
 msgstr ""
@@ -3696,48 +3696,48 @@ msgid "wfConfig::set() got an array as second param with key: %1$s and value: %2
 msgstr ""
 
 #. translators: Key in key-value store.
-#: lib/wfConfig.php:747
+#: lib/wfConfig.php:749
 #, php-format
 msgid "Error reassembling value for %s"
 msgstr ""
 
 #. translators: 1. Key in key-value store. 2. MySQL error number. 3. MySQL error message.
-#: lib/wfConfig.php:843
-#: lib/wfConfig.php:852
-#: lib/wfConfig.php:859
-#: lib/wfConfig.php:869
-#: lib/wfConfig.php:876
+#: lib/wfConfig.php:845
+#: lib/wfConfig.php:854
+#: lib/wfConfig.php:861
+#: lib/wfConfig.php:871
+#: lib/wfConfig.php:878
 #, php-format
 msgid "Error writing value chunk for %1$s (MySQLi error: [%2$s] %3$s)"
 msgstr ""
 
 #. translators: Key in key-value store.
-#: lib/wfConfig.php:888
+#: lib/wfConfig.php:890
 #, php-format
 msgid "Error writing value header for %s"
 msgstr ""
 
 #. translators: 1. Key in key-value store. 2. MySQL error number. 3. MySQL error message.
-#: lib/wfConfig.php:901
-#: lib/wfConfig.php:912
-#: lib/wfConfig.php:922
+#: lib/wfConfig.php:903
+#: lib/wfConfig.php:914
+#: lib/wfConfig.php:924
 #, php-format
 msgid "Error writing value for %1$s (MySQLi error: [%2$s] %3$s)"
 msgstr ""
 
 #. translators: 1. Key in key-value store. 2. MySQL error number. 3. MySQL error message.
-#: lib/wfConfig.php:929
+#: lib/wfConfig.php:931
 #, php-format
 msgid "Error finishing writing value for %1$s (MySQLi error: [%2$s] %3$s)"
 msgstr ""
 
 #. translators: Support URL.
-#: lib/wfConfig.php:1148
+#: lib/wfConfig.php:1150
 msgid "Wordfence Upgrade not run. Please modify your .htaccess"
 msgstr ""
 
 #. translators: Support URL.
-#: lib/wfConfig.php:1148
+#: lib/wfConfig.php:1150
 #, php-format
 msgid ""
 "To preserve the integrity of your website we are not running Wordfence auto-update.\n"
@@ -3750,98 +3750,788 @@ msgid ""
 ""
 msgstr ""
 
-#: lib/wfConfig.php:1271
+#: lib/wfConfig.php:1273
 msgid "Unable to save the .htaccess file needed to disable script execution in the uploads directory. Please check your permissions on that directory."
 msgstr ""
 
-#: lib/wfConfig.php:1308
+#: lib/wfConfig.php:1310
 msgid "Unable to remove code execution protections applied to the .htaccess file in the uploads directory. Please check your permissions on that file."
 msgstr ""
 
-#: lib/wfConfig.php:1423
+#: lib/wfConfig.php:1440
+#: lib/wfJavascriptBridge.php:569
+msgid "License Key"
+msgstr ""
+
+#: lib/wfConfig.php:1441
+msgid "Display All Options menu item"
+msgstr ""
+
+#: lib/wfConfig.php:1442
+msgid "Display Blocking menu item"
+msgstr ""
+
+#: lib/wfConfig.php:1443
+msgid "Display Live Traffic menu item"
+msgstr ""
+
+#: lib/wfConfig.php:1444
+msgid "Display Audit Log menu item"
+msgstr ""
+
+#: lib/wfConfig.php:1445
+#: lib/wfJavascriptBridge.php:1085
+msgid "Update Wordfence automatically when a new version is released?"
+msgstr ""
+
+#: lib/wfConfig.php:1446
+#: lib/wfJavascriptBridge.php:1151
+msgid "Where to email alerts"
+msgstr ""
+
+#: lib/wfConfig.php:1447
+#: lib/wfJavascriptBridge.php:519
+msgid "How does Wordfence get IPs"
+msgstr ""
+
+#: lib/wfConfig.php:1449
+#: lib/wfJavascriptBridge.php:657
+msgid "Look up visitor IP locations via Wordfence servers"
+msgstr ""
+
+#: lib/wfConfig.php:1450
+#: lib/wfJavascriptBridge.php:508
+msgid "Hide WordPress version"
+msgstr ""
+
+#: lib/wfConfig.php:1451
+#: lib/wfJavascriptBridge.php:355
+msgid "Disable Code Execution for Uploads directory"
+msgstr ""
+
+#: lib/wfConfig.php:1452
+#: lib/wfJavascriptBridge.php:780
+msgid "Pause live updates when window loses focus"
+msgstr ""
+
+#: lib/wfConfig.php:1453
+#: lib/wfJavascriptBridge.php:1084
+msgid "Update interval in seconds"
+msgstr ""
+
+#: lib/wfConfig.php:1454
+#: lib/wfJavascriptBridge.php:256
+msgid "Bypass the LiteSpeed \"noabort\" check"
+msgstr ""
+
+#: lib/wfConfig.php:1455
+#: lib/wfJavascriptBridge.php:337
+msgid "Delete Wordfence tables and data on deactivation"
+msgstr ""
+
+#: lib/wfConfig.php:1456
+#: lib/wfJavascriptBridge.php:1083
+msgid "Updates Needed (Plugin, Theme, or Core)"
+msgstr ""
+
+#: lib/wfConfig.php:1457
+#: lib/wfJavascriptBridge.php:924
+msgid "Security Alerts"
+msgstr ""
+
+#: lib/wfConfig.php:1458
+#: lib/wfJavascriptBridge.php:824
+msgid "Promotions"
+msgstr ""
+
+#: lib/wfConfig.php:1459
+#: lib/wfJavascriptBridge.php:247
+msgid "Blog Highlights"
+msgstr ""
+
+#: lib/wfConfig.php:1460
+#: lib/wfJavascriptBridge.php:823
+msgid "Product Updates"
+msgstr ""
+
+#: lib/wfConfig.php:1461
+#: lib/wfJavascriptBridge.php:910
+msgid "Scan Status"
+msgstr ""
+
+#: lib/wfConfig.php:1462
+#: lib/wfJavascriptBridge.php:398
+msgid "Email me when Wordfence is automatically updated"
+msgstr ""
+
+#: lib/wfConfig.php:1463
+#: lib/wfJavascriptBridge.php:397
+msgid "Email me if Wordfence is deactivated"
+msgstr ""
+
+#: lib/wfConfig.php:1464
+#: lib/wfJavascriptBridge.php:396
+msgid "Email me if the Wordfence Web Application Firewall is turned off"
+msgstr ""
+
+#: lib/wfConfig.php:1465
+msgid "Alert me with scan results of this severity level or greater"
+msgstr ""
+
+#: lib/wfConfig.php:1466
+#: lib/wfJavascriptBridge.php:118
+msgid "Alert when an IP address is blocked"
+msgstr ""
+
+#: lib/wfConfig.php:1467
+#: lib/wfJavascriptBridge.php:120
+msgid "Alert when someone is locked out from login"
+msgstr ""
+
+#: lib/wfConfig.php:1468
+#: lib/wfJavascriptBridge.php:121
+msgid "Alert when the \"lost password\" form is used for a valid user"
+msgstr ""
+
+#: lib/wfConfig.php:1469
+#: lib/wfJavascriptBridge.php:115
+msgid "Alert me when someone with administrator access signs in"
+msgstr ""
+
+#: lib/wfConfig.php:1470
+#: lib/wfJavascriptBridge.php:747
+msgid "Only alert me when that administrator signs in from a new device"
+msgstr ""
+
+#: lib/wfConfig.php:1471
+#: lib/wfJavascriptBridge.php:114
+msgid "Alert me when a non-admin user signs in"
+msgstr ""
+
+#: lib/wfConfig.php:1472
+#: lib/wfJavascriptBridge.php:748
+msgid "Only alert me when that user signs in from a new device"
+msgstr ""
+
+#: lib/wfConfig.php:1473
+#: lib/wfJavascriptBridge.php:116
+msgid "Alert me when there's a large increase in attacks detected on my site"
+msgstr ""
+
+#: lib/wfConfig.php:1474
+#: lib/wfJavascriptBridge.php:555
+msgid "Number of attacks before sending an alert"
+msgstr ""
+
+#: lib/wfConfig.php:1475
+#: lib/wfJavascriptBridge.php:556
+msgid "Attack counting window (minutes)"
+msgstr ""
+
+#: lib/wfConfig.php:1476
+#: lib/wfJavascriptBridge.php:683
+msgid "Maximum email alerts to send per hour"
+msgstr ""
+
+#: lib/wfConfig.php:1477
+#: lib/wfJavascriptBridge.php:405
+msgid "Enable email summary"
+msgstr ""
+
+#: lib/wfConfig.php:1478
+#: lib/wfJavascriptBridge.php:629
+msgid "List of directories to exclude from recently modified file list"
+msgstr ""
+
+#: lib/wfConfig.php:1479
+#: lib/wfJavascriptBridge.php:399
+msgid "Enable activity report widget on the WordPress dashboard"
+msgstr ""
+
+#: lib/wfConfig.php:1480
+#: lib/wfJavascriptBridge.php:25
+msgid "Enable security news on the WordPress dashboard"
+msgstr ""
+
+#: lib/wfConfig.php:1481
+#: lib/wfJavascriptBridge.php:27
+msgid "WordPress security news layout"
+msgstr ""
+
+#: lib/wfConfig.php:1482
+#: lib/wfJavascriptBridge.php:26
+msgid "Enable security news on the Wordfence dashboard"
+msgstr ""
+
+#: lib/wfConfig.php:1483
+#: lib/wfJavascriptBridge.php:28
+msgid "Wordfence security news layout"
+msgstr ""
+
+#: lib/wfConfig.php:1485
+#: lib/wfJavascriptBridge.php:1150
+msgid "Web Application Firewall Status"
+msgstr ""
+
+#: lib/wfConfig.php:1486
+msgid "Web Application Firewall Protection Level"
+msgstr ""
+
+#: lib/wfConfig.php:1487
+#: lib/wfJavascriptBridge.php:834
+msgid "Real-Time IP Blocklist"
+msgstr ""
+
+#: lib/wfConfig.php:1488
+#: lib/wfJavascriptBridge.php:331
+msgid "Delay IP and Country blocking until after WordPress and plugins have loaded (only process firewall rules early)"
+msgstr ""
+
+#: lib/wfConfig.php:1489
+#: lib/wfJavascriptBridge.php:133
+msgid "Allowlisted IP addresses that bypass all rules"
+msgstr ""
+
+#: lib/wfConfig.php:1490
+#: lib/wfJavascriptBridge.php:135
+msgid "Allowlisted services"
+msgstr ""
+
+#: lib/wfConfig.php:1491
+#: lib/wfJavascriptBridge.php:563
+msgid "Immediately block IPs that access these URLs"
+msgstr ""
+
+#: lib/wfConfig.php:1492
+#: lib/wfJavascriptBridge.php:554
+msgid "Ignored IP addresses for Wordfence Web Application Firewall alerting"
+msgstr ""
+
+#: lib/wfConfig.php:1493
+msgid "Web Application Firewall Rules"
+msgstr ""
+
+#: lib/wfConfig.php:1494
+#: lib/wfDiagnostic.php:1386
+#: lib/wfJavascriptBridge.php:401
+msgid "Enable brute force protection"
+msgstr ""
+
+#: lib/wfConfig.php:1495
+#: lib/wfDiagnostic.php:1387
+#: lib/wfJavascriptBridge.php:645
+msgid "Lock out after how many login failures"
+msgstr ""
+
+#: lib/wfConfig.php:1496
+#: lib/wfDiagnostic.php:1388
+#: lib/wfJavascriptBridge.php:644
+msgid "Lock out after how many forgot password attempts"
+msgstr ""
+
+#: lib/wfConfig.php:1497
+#: lib/wfDiagnostic.php:1389
+#: lib/wfJavascriptBridge.php:303
+msgid "Count failures over what time period"
+msgstr ""
+
+#: lib/wfConfig.php:1498
+#: lib/wfDiagnostic.php:1390
+#: lib/wfJavascriptBridge.php:148
+msgid "Amount of time a user is locked out"
+msgstr ""
+
+#: lib/wfConfig.php:1499
+#: lib/wfDiagnostic.php:1391
+#: lib/wfJavascriptBridge.php:564
+msgid "Immediately lock out invalid usernames"
+msgstr ""
+
+#: lib/wfConfig.php:1500
+#: lib/wfDiagnostic.php:1392
+#: lib/wfJavascriptBridge.php:562
+msgid "Immediately block the IP of users who try to sign in as these usernames"
+msgstr ""
+
+#: lib/wfConfig.php:1501
+#: lib/wfDiagnostic.php:1394
+#: lib/wfJavascriptBridge.php:413
+msgid "Enforce strong passwords"
+msgstr ""
+
+#: lib/wfConfig.php:1502
+#: lib/wfDiagnostic.php:1393
+#: lib/wfJavascriptBridge.php:789
+msgid "Prevent the use of passwords leaked in data breaches"
+msgstr ""
+
+#: lib/wfConfig.php:1503
+#: lib/wfDiagnostic.php:1395
+#: lib/wfJavascriptBridge.php:371
+msgid "Don't let WordPress reveal valid users in login errors"
+msgstr ""
+
+#: lib/wfConfig.php:1504
+msgid "Prevent users registering \"admin\" username if it doesn't exist"
+msgstr ""
+
+#: lib/wfConfig.php:1505
+msgid "Prevent discovery of usernames through \"/?author=N\" scans, the oEmbed API, the WordPress REST API, and WordPress XML Sitemaps"
+msgstr ""
+
+#: lib/wfConfig.php:1506
+#: lib/wfDiagnostic.php:1398
+#: lib/wfJavascriptBridge.php:358
+msgid "Disable WordPress application passwords"
+msgstr ""
+
+#: lib/wfConfig.php:1507
+#: lib/wfDiagnostic.php:1399
+#: lib/wfJavascriptBridge.php:221
+msgid "Block IPs who send POST requests with blank User-Agent and Referer"
+msgstr ""
+
+#: lib/wfConfig.php:1508
+#: lib/wfDiagnostic.php:1400
+msgid "Custom text shown on block pages"
+msgstr ""
+
+#: lib/wfConfig.php:1509
+#: lib/wfDiagnostic.php:1401
+#: lib/wfJavascriptBridge.php:271
+msgid "Check password strength on profile update"
+msgstr ""
+
+#. translators: 1. PHP ini setting. 2. Support URL.
+#: lib/wfConfig.php:1510
+#: lib/wfDiagnostic.php:1402
+#: lib/wfJavascriptBridge.php:779
+msgid "Participate in the Real-Time Wordfence Security Network"
+msgstr ""
+
+#: lib/wfConfig.php:1511
+#: lib/wfDiagnostic.php:1405
+#: lib/wfJavascriptBridge.php:408
+msgid "Enable Rate Limiting and Advanced Blocking"
+msgstr ""
+
+#: lib/wfConfig.php:1512
+#: lib/wfDiagnostic.php:1406
+#: lib/wfJavascriptBridge.php:522
+msgid "How should we treat Google's crawlers"
+msgstr ""
+
+#: lib/wfConfig.php:1513
+#: lib/wfDiagnostic.php:1408
+#: lib/wfJavascriptBridge.php:529
+msgid "If anyone's requests exceed"
+msgstr ""
+
+#: lib/wfConfig.php:1514
+#: lib/wfDiagnostic.php:1411
+#: lib/wfJavascriptBridge.php:530
+msgid "If a crawler's page views exceed"
+msgstr ""
+
+#: lib/wfConfig.php:1515
+#: lib/wfDiagnostic.php:1414
+#: lib/wfJavascriptBridge.php:531
+msgid "If a crawler's pages not found (404s) exceed"
+msgstr ""
+
+#: lib/wfConfig.php:1516
+#: lib/wfDiagnostic.php:1417
+#: lib/wfJavascriptBridge.php:532
+msgid "If a human's page views exceed"
+msgstr ""
+
+#: lib/wfConfig.php:1517
+#: lib/wfDiagnostic.php:1420
+#: lib/wfJavascriptBridge.php:533
+msgid "If a human's pages not found (404s) exceed"
+msgstr ""
+
+#: lib/wfConfig.php:1518
+#: lib/wfDiagnostic.php:1423
+#: lib/wfJavascriptBridge.php:520
+msgid "How long is an IP address blocked when it breaks a rule"
+msgstr ""
+
+#: lib/wfConfig.php:1519
+#: lib/wfDiagnostic.php:1424
+#: lib/wfJavascriptBridge.php:132
+msgid "Allowlisted 404 URLs"
+msgstr ""
+
+#: lib/wfConfig.php:1520
+msgid "Web Application Firewall Allowlisted URLs"
+msgstr ""
+
+#: lib/wfConfig.php:1521
+msgid "Monitor background requests from an administrator's web browser for false positives (Front-end Website)"
+msgstr ""
+
+#: lib/wfConfig.php:1522
+msgid "Monitor background requests from an administrator's web browser for false positives (Admin Panel)"
+msgstr ""
+
+#: lib/wfConfig.php:1523
+msgid "What to do when we block someone visiting from a blocked country"
+msgstr ""
+
+#: lib/wfConfig.php:1524
+msgid "URL to redirect blocked countries to"
+msgstr ""
+
+#: lib/wfConfig.php:1525
+#: lib/wfDiagnostic.php:1430
+#: lib/wfJavascriptBridge.php:226
+msgid "Block countries even if they are logged in"
+msgstr ""
+
+#: lib/wfConfig.php:1526
+msgid "If user from a blocked country hits the relative URL ____ then redirect that user to ____ and set a cookie that will bypass all country blocking"
+msgstr ""
+
+#: lib/wfConfig.php:1527
+msgid "If user who is allowed to access the site views the relative URL ____ then set a cookie that will bypass country blocking in future in case that user hits the site from a blocked country"
+msgstr ""
+
+#: lib/wfConfig.php:1528
+#: lib/wfJavascriptBridge.php:915
+msgid "Schedule Wordfence Scans"
+msgstr ""
+
+#: lib/wfConfig.php:1529
+#: lib/wfDiagnostic.php:1344
+#: lib/wfJavascriptBridge.php:912
+msgid "Scan Type"
+msgstr ""
+
+#: lib/wfConfig.php:1530
+#: lib/wfDiagnostic.php:1345
+#: lib/wfJavascriptBridge.php:270
+msgid "Check if this website is on a domain blocklist"
+msgstr ""
+
+#: lib/wfConfig.php:1531
+msgid "Check if this website is being &quot;Spamvertised&quot;"
+msgstr ""
+
+#: lib/wfConfig.php:1532
+#: lib/wfDiagnostic.php:1347
+#: lib/wfJavascriptBridge.php:268
+msgid "Check if this website IP is generating spam"
+msgstr ""
+
+#: lib/wfConfig.php:1533
+#: lib/wfDiagnostic.php:1348
+#: lib/wfJavascriptBridge.php:893
+msgid "Scan for misconfigured How does Wordfence get IPs"
+msgstr ""
+
+#: lib/wfConfig.php:1534
+#: lib/wfDiagnostic.php:1349
+#: lib/wfJavascriptBridge.php:895
+msgid "Scan for publicly accessible configuration, backup, or log files"
+msgstr ""
+
+#: lib/wfConfig.php:1535
+#: lib/wfDiagnostic.php:1350
+#: lib/wfJavascriptBridge.php:896
+msgid "Scan for publicly accessible quarantined files"
+msgstr ""
+
+#: lib/wfConfig.php:1536
+#: lib/wfDiagnostic.php:1351
+#: lib/wfJavascriptBridge.php:889
+msgid "Scan core files against repository versions for changes"
+msgstr ""
+
+#: lib/wfConfig.php:1537
+#: lib/wfDiagnostic.php:1352
+#: lib/wfJavascriptBridge.php:902
+msgid "Scan theme files against repository versions for changes"
+msgstr ""
+
+#: lib/wfConfig.php:1538
+#: lib/wfDiagnostic.php:1353
+#: lib/wfJavascriptBridge.php:900
+msgid "Scan plugin files against repository versions for changes"
+msgstr ""
+
+#: lib/wfConfig.php:1539
+#: lib/wfDiagnostic.php:1354
+#: lib/wfJavascriptBridge.php:904
+msgid "Scan wp-admin and wp-includes for files not bundled with WordPress"
+msgstr ""
+
+#: lib/wfConfig.php:1540
+#: lib/wfDiagnostic.php:1355
+#: lib/wfJavascriptBridge.php:897
+msgid "Scan for signatures of known malicious files"
+msgstr ""
+
+#: lib/wfConfig.php:1541
+#: lib/wfDiagnostic.php:1356
+#: lib/wfJavascriptBridge.php:890
+msgid "Scan file contents for backdoors, trojans and suspicious code"
+msgstr ""
+
+#: lib/wfConfig.php:1542
+#: lib/wfDiagnostic.php:1357
+#: lib/wfJavascriptBridge.php:891
+msgid "Scan file contents for malicious URLs"
+msgstr ""
+
+#: lib/wfConfig.php:1543
+#: lib/wfDiagnostic.php:1358
+#: lib/wfJavascriptBridge.php:901
+msgid "Scan posts for known dangerous URLs and suspicious content"
+msgstr ""
+
+#: lib/wfConfig.php:1544
+#: lib/wfDiagnostic.php:1359
+#: lib/wfJavascriptBridge.php:888
+msgid "Scan comments for known dangerous URLs and suspicious content"
+msgstr ""
+
+#: lib/wfConfig.php:1545
+#: lib/wfDiagnostic.php:1360
+#: lib/wfJavascriptBridge.php:903
+msgid "Scan WordPress core, plugin, and theme options for known dangerous URLs and suspicious content"
+msgstr ""
+
+#: lib/wfConfig.php:1546
+#: lib/wfDiagnostic.php:1361
+#: lib/wfJavascriptBridge.php:894
+msgid "Scan for out of date, abandoned, and vulnerable plugins, themes, and WordPress versions"
+msgstr ""
+
+#: lib/wfConfig.php:1547
+#: lib/wfDiagnostic.php:1362
+#: lib/wfJavascriptBridge.php:898
+msgid "Scan for suspicious admin users created outside of WordPress"
+msgstr ""
+
+#: lib/wfConfig.php:1548
+#: lib/wfDiagnostic.php:1363
+#: lib/wfJavascriptBridge.php:273
+msgid "Check the strength of passwords"
+msgstr ""
+
+#: lib/wfConfig.php:1549
+#: lib/wfDiagnostic.php:1364
+#: lib/wfJavascriptBridge.php:692
+msgid "Monitor disk space"
+msgstr ""
+
+#: lib/wfConfig.php:1550
+#: lib/wfDiagnostic.php:1365
+#: lib/wfJavascriptBridge.php:693
+msgid "Monitor Web Application Firewall status"
+msgstr ""
+
+#: lib/wfConfig.php:1551
+#: lib/wfDiagnostic.php:1366
+#: lib/wfJavascriptBridge.php:892
+msgid "Scan files outside your WordPress installation"
+msgstr ""
+
+#: lib/wfConfig.php:1552
+#: lib/wfDiagnostic.php:1367
+#: lib/wfJavascriptBridge.php:899
+msgid "Scan images, binary, and other files as if they were executable"
+msgstr ""
+
+#: lib/wfConfig.php:1553
+#: lib/wfDiagnostic.php:1368
+#: lib/wfJavascriptBridge.php:1091
+msgid "Use low resource scanning (reduces server load by lengthening the scan duration)"
+msgstr ""
+
+#: lib/wfConfig.php:1554
+#: lib/wfDiagnostic.php:1369
+#: lib/wfJavascriptBridge.php:570
+msgid "Limit the number of issues sent in the scan results email"
+msgstr ""
+
+#: lib/wfConfig.php:1555
+#: lib/wfDiagnostic.php:1370
+#: lib/wfJavascriptBridge.php:1046
+msgid "Time limit that a scan can run in seconds"
+msgstr ""
+
+#: lib/wfConfig.php:1556
+#: lib/wfDiagnostic.php:1371
+#: lib/wfJavascriptBridge.php:521
+msgid "How much memory should Wordfence request when scanning"
+msgstr ""
+
+#: lib/wfConfig.php:1557
+#: lib/wfJavascriptBridge.php:684
+msgid "Maximum execution time for each scan stage"
+msgstr ""
+
+#: lib/wfConfig.php:1558
+msgid "Exclude files from scan that match these wildcard patterns"
+msgstr ""
+
+#: lib/wfConfig.php:1559
+msgid "Additional scan signatures"
+msgstr ""
+
+#. translators: 2FA backup codes.
+#: lib/wfConfig.php:1560
+#: lib/wfDiagnostic.php:1375
+#: lib/wfJavascriptBridge.php:1095
+msgid "Use only IPv4 to start scans"
+msgstr ""
+
+#: lib/wfConfig.php:1561
+#: lib/wfDiagnostic.php:1376
+#: lib/wfJavascriptBridge.php:685
+msgid "Maximum number of attempts to resume each scan stage"
+msgstr ""
+
+#: lib/wfConfig.php:1562
+msgid "Traffic logging mode (Live Traffic)"
+msgstr ""
+
+#: lib/wfConfig.php:1563
+#: lib/wfJavascriptBridge.php:372
+msgid "Don't log signed-in users with publishing access"
+msgstr ""
+
+#: lib/wfConfig.php:1564
+#: lib/wfJavascriptBridge.php:637
+msgid "List of comma separated usernames to ignore"
+msgstr ""
+
+#: lib/wfConfig.php:1565
+#: lib/wfJavascriptBridge.php:636
+msgid "List of comma separated IP addresses to ignore"
+msgstr ""
+
+#: lib/wfConfig.php:1566
+#: lib/wfJavascriptBridge.php:250
+msgid "Browser user-agent to ignore"
+msgstr ""
+
+#: lib/wfConfig.php:1567
+#: lib/wfJavascriptBridge.php:147
+msgid "Amount of Live Traffic data to store (number of rows)"
+msgstr ""
+
+#: lib/wfConfig.php:1568
+msgid "Maximum days to keep Live Traffic data"
+msgstr ""
+
+#: lib/wfConfig.php:1569
+#: lib/wfJavascriptBridge.php:202
+msgid "Audit Log logging mode"
+msgstr ""
+
+#: lib/wfConfig.php:1570
+#: lib/wfJavascriptBridge.php:444
+msgid "Export this site's Wordfence options for import on another site"
+msgstr ""
+
+#: lib/wfConfig.php:1571
+#: lib/wfJavascriptBridge.php:576
+msgid "Import Wordfence options from another site using a token"
+msgstr ""
+
+#. translators: Configuration option name.
+#: lib/wfConfig.php:1628
+#, php-format
+msgid "Please select a value for \"%s\"."
+msgstr ""
+
+#: lib/wfConfig.php:1640
 msgid "Select a valid security news layout."
 msgstr ""
 
-#: lib/wfConfig.php:1434
+#: lib/wfConfig.php:1651
 #: modules/login-security/classes/controller/settings.php:315
 msgid "The grace period end time must be in the future."
 msgstr ""
 
-#: lib/wfConfig.php:1443
+#: lib/wfConfig.php:1660
 msgid "Unknown firewall mode."
 msgstr ""
 
-#: lib/wfConfig.php:1456
+#: lib/wfConfig.php:1673
 msgid "The attack alert threshold must be a positive whole number within the supported range."
 msgstr ""
 
-#: lib/wfConfig.php:1457
+#: lib/wfConfig.php:1674
 msgid "The attack alert interval must be a whole number of seconds of at least 600 (10 minutes) within the supported range."
 msgstr ""
 
-#: lib/wfConfig.php:1474
+#: lib/wfConfig.php:1691
 msgid "The following emails are invalid: "
 msgstr ""
 
 #. translators: Regular expression.
-#: lib/wfConfig.php:1488
+#: lib/wfConfig.php:1705
 #, php-format
 msgid "\"%s\" is not a valid regular expression."
 msgstr ""
 
-#: lib/wfConfig.php:1508
+#: lib/wfConfig.php:1725
 msgid "Please make sure you separate your IP addresses with commas or newlines. The following allowlisted IP addresses are invalid: "
 msgstr ""
 
-#: lib/wfConfig.php:1528
+#: lib/wfConfig.php:1745
 msgid "The following users you selected to ignore in live traffic reports are not valid on this system: "
 msgstr ""
 
-#: lib/wfConfig.php:1546
+#: lib/wfConfig.php:1763
 msgid "The following IPs you selected to ignore in live traffic reports are not valid: "
 msgstr ""
 
-#: lib/wfConfig.php:1564
+#: lib/wfConfig.php:1781
 msgid "The following IPs/ranges you selected to trust as proxies are not valid: "
 msgstr ""
 
-#: lib/wfConfig.php:1578
+#: lib/wfConfig.php:1795
 msgid "The selected trusted proxy preset is not valid: "
 msgstr ""
 
-#: lib/wfConfig.php:1589
+#: lib/wfConfig.php:1806
 msgid "An empty license key was entered."
 msgstr ""
 
-#: lib/wfConfig.php:1592
-#: lib/wordfenceClass.php:4469
+#: lib/wfConfig.php:1809
+#: lib/wordfenceClass.php:4475
 msgid "The license key entered is not in a valid format. It must contain only numbers and the letters A-F."
 msgstr ""
 
-#: lib/wfConfig.php:1604
+#: lib/wfConfig.php:1821
 msgid "A wildcard cannot be used to exclude all files from the scan."
 msgstr ""
 
 #. translators: attempt count
-#: lib/wfConfig.php:1615
+#: lib/wfConfig.php:1832
 #, php-format
 msgid "Invalid number of scan resume attempts specified: %d"
 msgstr ""
 
-#: lib/wfConfig.php:2212
-#: lib/wfConfig.php:2234
+#: lib/wfConfig.php:2429
+#: lib/wfConfig.php:2451
 msgid "The Wordfence server's response did not contain the expected elements."
 msgstr ""
 
-#: lib/wfConfig.php:2216
+#: lib/wfConfig.php:2433
 msgid "Your options have been saved, but you left your license key blank, so we tried to get you a free license key from the Wordfence servers. There was a problem fetching the free key: "
 msgstr ""
 
-#: lib/wfConfig.php:2238
+#: lib/wfConfig.php:2455
 msgid "Your options have been saved. However we noticed you changed your license key, and we tried to verify it with the Wordfence servers but received an error: "
 msgstr ""
 
-#: lib/wfConfig.php:2287
+#: lib/wfConfig.php:2504
 msgid "Your options have been saved. However we tried to verify your license key with the Wordfence servers and received an error: "
 msgstr ""
 
@@ -4731,7 +5421,7 @@ msgstr ""
 
 #: lib/wfDiagnostic.php:1284
 #: lib/wfJavascriptBridge.php:702
-#: lib/wordfenceClass.php:4315
+#: lib/wordfenceClass.php:4321
 msgid "Never"
 msgstr ""
 
@@ -4869,171 +5559,9 @@ msgstr ""
 msgid "Scanner"
 msgstr ""
 
-#: lib/wfDiagnostic.php:1344
-#: lib/wfJavascriptBridge.php:912
-#: lib/wfJavascriptBridge.php:2093
-msgid "Scan Type"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1345
-#: lib/wfJavascriptBridge.php:270
-#: lib/wfJavascriptBridge.php:2094
-msgid "Check if this website is on a domain blocklist"
-msgstr ""
-
 #: lib/wfDiagnostic.php:1346
 #: lib/wfJavascriptBridge.php:269
 msgid "Check if this website is being \"Spamvertised\""
-msgstr ""
-
-#: lib/wfDiagnostic.php:1347
-#: lib/wfJavascriptBridge.php:268
-#: lib/wfJavascriptBridge.php:2096
-msgid "Check if this website IP is generating spam"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1348
-#: lib/wfJavascriptBridge.php:893
-#: lib/wfJavascriptBridge.php:2097
-msgid "Scan for misconfigured How does Wordfence get IPs"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1349
-#: lib/wfJavascriptBridge.php:895
-#: lib/wfJavascriptBridge.php:2098
-msgid "Scan for publicly accessible configuration, backup, or log files"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1350
-#: lib/wfJavascriptBridge.php:896
-#: lib/wfJavascriptBridge.php:2099
-msgid "Scan for publicly accessible quarantined files"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1351
-#: lib/wfJavascriptBridge.php:889
-#: lib/wfJavascriptBridge.php:2100
-msgid "Scan core files against repository versions for changes"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1352
-#: lib/wfJavascriptBridge.php:902
-#: lib/wfJavascriptBridge.php:2101
-msgid "Scan theme files against repository versions for changes"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1353
-#: lib/wfJavascriptBridge.php:900
-#: lib/wfJavascriptBridge.php:2102
-msgid "Scan plugin files against repository versions for changes"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1354
-#: lib/wfJavascriptBridge.php:904
-#: lib/wfJavascriptBridge.php:2103
-msgid "Scan wp-admin and wp-includes for files not bundled with WordPress"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1355
-#: lib/wfJavascriptBridge.php:897
-#: lib/wfJavascriptBridge.php:2104
-msgid "Scan for signatures of known malicious files"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1356
-#: lib/wfJavascriptBridge.php:890
-#: lib/wfJavascriptBridge.php:2105
-msgid "Scan file contents for backdoors, trojans and suspicious code"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1357
-#: lib/wfJavascriptBridge.php:891
-#: lib/wfJavascriptBridge.php:2106
-msgid "Scan file contents for malicious URLs"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1358
-#: lib/wfJavascriptBridge.php:901
-#: lib/wfJavascriptBridge.php:2107
-msgid "Scan posts for known dangerous URLs and suspicious content"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1359
-#: lib/wfJavascriptBridge.php:888
-#: lib/wfJavascriptBridge.php:2108
-msgid "Scan comments for known dangerous URLs and suspicious content"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1360
-#: lib/wfJavascriptBridge.php:903
-#: lib/wfJavascriptBridge.php:2109
-msgid "Scan WordPress core, plugin, and theme options for known dangerous URLs and suspicious content"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1361
-#: lib/wfJavascriptBridge.php:894
-#: lib/wfJavascriptBridge.php:2110
-msgid "Scan for out of date, abandoned, and vulnerable plugins, themes, and WordPress versions"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1362
-#: lib/wfJavascriptBridge.php:898
-#: lib/wfJavascriptBridge.php:2111
-msgid "Scan for suspicious admin users created outside of WordPress"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1363
-#: lib/wfJavascriptBridge.php:273
-#: lib/wfJavascriptBridge.php:2112
-msgid "Check the strength of passwords"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1364
-#: lib/wfJavascriptBridge.php:692
-#: lib/wfJavascriptBridge.php:2113
-msgid "Monitor disk space"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1365
-#: lib/wfJavascriptBridge.php:693
-#: lib/wfJavascriptBridge.php:2114
-msgid "Monitor Web Application Firewall status"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1366
-#: lib/wfJavascriptBridge.php:892
-#: lib/wfJavascriptBridge.php:2115
-msgid "Scan files outside your WordPress installation"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1367
-#: lib/wfJavascriptBridge.php:899
-#: lib/wfJavascriptBridge.php:2116
-msgid "Scan images, binary, and other files as if they were executable"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1368
-#: lib/wfJavascriptBridge.php:1091
-#: lib/wfJavascriptBridge.php:2117
-msgid "Use low resource scanning (reduces server load by lengthening the scan duration)"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1369
-#: lib/wfJavascriptBridge.php:570
-#: lib/wfJavascriptBridge.php:2118
-msgid "Limit the number of issues sent in the scan results email"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1370
-#: lib/wfJavascriptBridge.php:1046
-#: lib/wfJavascriptBridge.php:2119
-msgid "Time limit that a scan can run in seconds"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1371
-#: lib/wfJavascriptBridge.php:521
-#: lib/wfJavascriptBridge.php:2120
-msgid "How much memory should Wordfence request when scanning"
 msgstr ""
 
 #: lib/wfDiagnostic.php:1372
@@ -5059,19 +5587,6 @@ msgstr ""
 #: lib/wfDiagnostic.php:1374
 #: lib/wfJavascriptBridge.php:110
 msgid "Additional scan signatures (one per line)"
-msgstr ""
-
-#. translators: 2FA backup codes.
-#: lib/wfDiagnostic.php:1375
-#: lib/wfJavascriptBridge.php:1095
-#: lib/wfJavascriptBridge.php:2124
-msgid "Use only IPv4 to start scans"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1376
-#: lib/wfJavascriptBridge.php:685
-#: lib/wfJavascriptBridge.php:2125
-msgid "Maximum number of attempts to resume each scan stage"
 msgstr ""
 
 #: lib/wfDiagnostic.php:1379
@@ -5103,54 +5618,6 @@ msgstr ""
 msgid "Brute Force Protection"
 msgstr ""
 
-#: lib/wfDiagnostic.php:1386
-#: lib/wfJavascriptBridge.php:401
-#: lib/wfJavascriptBridge.php:2058
-msgid "Enable brute force protection"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1387
-#: lib/wfJavascriptBridge.php:645
-#: lib/wfJavascriptBridge.php:2059
-msgid "Lock out after how many login failures"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1388
-#: lib/wfJavascriptBridge.php:644
-#: lib/wfJavascriptBridge.php:2060
-msgid "Lock out after how many forgot password attempts"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1389
-#: lib/wfJavascriptBridge.php:303
-#: lib/wfJavascriptBridge.php:2061
-msgid "Count failures over what time period"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1390
-#: lib/wfJavascriptBridge.php:148
-#: lib/wfJavascriptBridge.php:2062
-msgid "Amount of time a user is locked out"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1391
-#: lib/wfJavascriptBridge.php:564
-#: lib/wfJavascriptBridge.php:2063
-msgid "Immediately lock out invalid usernames"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1392
-#: lib/wfJavascriptBridge.php:562
-#: lib/wfJavascriptBridge.php:2064
-msgid "Immediately block the IP of users who try to sign in as these usernames"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1393
-#: lib/wfJavascriptBridge.php:789
-#: lib/wfJavascriptBridge.php:2066
-msgid "Prevent the use of passwords leaked in data breaches"
-msgstr ""
-
 #: lib/wfDiagnostic.php:1393
 #: lib/wfJavascriptBridge.php:475
 msgid "For admins only"
@@ -5179,12 +5646,6 @@ msgid "(unknown)"
 msgstr ""
 
 #: lib/wfDiagnostic.php:1394
-#: lib/wfJavascriptBridge.php:413
-#: lib/wfJavascriptBridge.php:2065
-msgid "Enforce strong passwords"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1394
 #: lib/wfJavascriptBridge.php:480
 msgid "Force admins and publishers to use strong passwords (recommended)"
 msgstr ""
@@ -5192,12 +5653,6 @@ msgstr ""
 #: lib/wfDiagnostic.php:1394
 #: lib/wfJavascriptBridge.php:481
 msgid "Force all members to use strong passwords"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1395
-#: lib/wfJavascriptBridge.php:371
-#: lib/wfJavascriptBridge.php:2067
-msgid "Don't let WordPress reveal valid users in login errors"
 msgstr ""
 
 #: lib/wfDiagnostic.php:1396
@@ -5208,48 +5663,6 @@ msgstr ""
 #: lib/wfDiagnostic.php:1397
 #: lib/wfJavascriptBridge.php:788
 msgid "Prevent discovery of usernames through '/?author=N' scans, the oEmbed API, the WordPress REST API, and WordPress XML Sitemaps"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1398
-#: lib/wfJavascriptBridge.php:358
-#: lib/wfJavascriptBridge.php:2070
-msgid "Disable WordPress application passwords"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1399
-#: lib/wfJavascriptBridge.php:221
-#: lib/wfJavascriptBridge.php:2071
-msgid "Block IPs who send POST requests with blank User-Agent and Referer"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1400
-#: lib/wfJavascriptBridge.php:2072
-msgid "Custom text shown on block pages"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1401
-#: lib/wfJavascriptBridge.php:271
-#: lib/wfJavascriptBridge.php:2073
-msgid "Check password strength on profile update"
-msgstr ""
-
-#. translators: 1. PHP ini setting. 2. Support URL.
-#: lib/wfDiagnostic.php:1402
-#: lib/wfJavascriptBridge.php:779
-#: lib/wfJavascriptBridge.php:2074
-msgid "Participate in the Real-Time Wordfence Security Network"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1405
-#: lib/wfJavascriptBridge.php:408
-#: lib/wfJavascriptBridge.php:2075
-msgid "Enable Rate Limiting and Advanced Blocking"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1406
-#: lib/wfJavascriptBridge.php:522
-#: lib/wfJavascriptBridge.php:2076
-msgid "How should we treat Google's crawlers"
 msgstr ""
 
 #: lib/wfDiagnostic.php:1407
@@ -5265,48 +5678,6 @@ msgstr ""
 #: lib/wfDiagnostic.php:1407
 #: lib/wfJavascriptBridge.php:1055
 msgid "Treat Google like any other Crawler"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1408
-#: lib/wfJavascriptBridge.php:529
-#: lib/wfJavascriptBridge.php:2077
-msgid "If anyone's requests exceed"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1411
-#: lib/wfJavascriptBridge.php:530
-#: lib/wfJavascriptBridge.php:2078
-msgid "If a crawler's page views exceed"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1414
-#: lib/wfJavascriptBridge.php:531
-#: lib/wfJavascriptBridge.php:2079
-msgid "If a crawler's pages not found (404s) exceed"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1417
-#: lib/wfJavascriptBridge.php:532
-#: lib/wfJavascriptBridge.php:2080
-msgid "If a human's page views exceed"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1420
-#: lib/wfJavascriptBridge.php:533
-#: lib/wfJavascriptBridge.php:2081
-msgid "If a human's pages not found (404s) exceed"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1423
-#: lib/wfJavascriptBridge.php:520
-#: lib/wfJavascriptBridge.php:2082
-msgid "How long is an IP address blocked when it breaks a rule"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1424
-#: lib/wfJavascriptBridge.php:132
-#: lib/wfJavascriptBridge.php:2083
-msgid "Allowlisted 404 URLs"
 msgstr ""
 
 #: lib/wfDiagnostic.php:1426
@@ -5332,12 +5703,6 @@ msgstr ""
 #: lib/wfDiagnostic.php:1429
 #: lib/wfJavascriptBridge.php:1089
 msgid "URL to redirect blocked users to"
-msgstr ""
-
-#: lib/wfDiagnostic.php:1430
-#: lib/wfJavascriptBridge.php:226
-#: lib/wfJavascriptBridge.php:2089
-msgid "Block countries even if they are logged in"
 msgstr ""
 
 #: lib/wfDiagnostic.php:1431
@@ -5431,26 +5796,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:24
 msgid "Compact"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:25
-#: lib/wfJavascriptBridge.php:2044
-msgid "Enable security news on the WordPress dashboard"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:26
-#: lib/wfJavascriptBridge.php:2046
-msgid "Enable security news on the Wordfence dashboard"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:27
-#: lib/wfJavascriptBridge.php:2045
-msgid "WordPress security news layout"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:28
-#: lib/wfJavascriptBridge.php:2047
-msgid "Wordfence security news layout"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:30
@@ -5849,42 +6194,12 @@ msgstr ""
 msgid "Advanced Scan Options"
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:114
-#: lib/wfJavascriptBridge.php:2035
-msgid "Alert me when a non-admin user signs in"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:115
-#: lib/wfJavascriptBridge.php:2033
-msgid "Alert me when someone with administrator access signs in"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:116
-#: lib/wfJavascriptBridge.php:2037
-msgid "Alert me when there's a large increase in attacks detected on my site"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:117
 msgid "Alert me with scan results of this severity level or greater:"
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:118
-#: lib/wfJavascriptBridge.php:2030
-msgid "Alert when an IP address is blocked"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:119
 msgid "Alert when someone is blocked from logging in for using a password found in a breach"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:120
-#: lib/wfJavascriptBridge.php:2031
-msgid "Alert when someone is locked out from login"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:121
-#: lib/wfJavascriptBridge.php:2032
-msgid "Alert when the \"lost password\" form is used for a valid user"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:122
@@ -5930,18 +6245,8 @@ msgstr ""
 msgid "Allowlist Entry Exists"
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:133
-#: lib/wfJavascriptBridge.php:2053
-msgid "Allowlisted IP addresses that bypass all rules"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:134
 msgid "Allowlisted IPs must be separated by commas or placed on separate lines. You can specify ranges using the following formats: 127.0.0.1/24, 127.0.0.[1-100], or 127.0.0.1-127.0.1.100."
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:135
-#: lib/wfJavascriptBridge.php:2054
-msgid "Allowlisted services"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:136
@@ -5989,11 +6294,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:146
 msgid "Automatically updates Wordfence to the newest version within 24 hours of a new release."
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:147
-#: lib/wfJavascriptBridge.php:2131
-msgid "Amount of Live Traffic data to store (number of rows)"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:149
@@ -6252,11 +6552,6 @@ msgstr ""
 msgid "Audit Log Options"
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:202
-#: lib/wfJavascriptBridge.php:2133
-msgid "Audit Log logging mode"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:203
 msgid "Authentication Code"
 msgstr ""
@@ -6401,11 +6696,6 @@ msgstr ""
 msgid "Blocks requests from known malicious IPs"
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:247
-#: lib/wfJavascriptBridge.php:2023
-msgid "Blog Highlights"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:248
 msgid "Bot"
 msgstr ""
@@ -6414,22 +6704,12 @@ msgstr ""
 msgid "Browser User Agent"
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:250
-#: lib/wfJavascriptBridge.php:2130
-msgid "Browser user-agent to ignore"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:252
 msgid "Brute Force Protection Status"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:253
 msgid "By default, Wordfence will scan your site daily. Start your first scan now to see if your site has any security issues that need to be addressed. From here you can run manual scans any time you like."
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:256
-#: lib/wfJavascriptBridge.php:2018
-msgid "Bypass the LiteSpeed \"noabort\" check"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:257
@@ -6729,11 +7009,6 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:331
-#: lib/wfJavascriptBridge.php:2052
-msgid "Delay IP and Country blocking until after WordPress and plugins have loaded (only process firewall rules early)"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:332
 msgid "Delete All Deletable Files"
 msgstr ""
@@ -6752,11 +7027,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:336
 msgid "Delete User"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:337
-#: lib/wfJavascriptBridge.php:2019
-msgid "Delete Wordfence tables and data on deactivation"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:338
@@ -6858,11 +7128,6 @@ msgstr ""
 msgid "Display Blocking menu option"
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:355
-#: lib/wfJavascriptBridge.php:2015
-msgid "Disable Code Execution for Uploads directory"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:356
 #: modules/login-security/classes/controller/javascript.php:91
 msgid "Disable"
@@ -6908,11 +7173,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:370
 msgid "Don't ask again"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:372
-#: lib/wfJavascriptBridge.php:2127
-msgid "Don't log signed-in users with publishing access"
 msgstr ""
 
 #. translators: file name
@@ -7007,26 +7267,6 @@ msgstr ""
 msgid "Email Wordfence Activity Log"
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:396
-#: lib/wfJavascriptBridge.php:2028
-msgid "Email me if the Wordfence Web Application Firewall is turned off"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:397
-#: lib/wfJavascriptBridge.php:2027
-msgid "Email me if Wordfence is deactivated"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:398
-#: lib/wfJavascriptBridge.php:2026
-msgid "Email me when Wordfence is automatically updated"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:399
-#: lib/wfJavascriptBridge.php:2043
-msgid "Enable activity report widget on the WordPress dashboard"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:400
 msgid "Enable Automatic Scans"
 msgstr ""
@@ -7037,11 +7277,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:404
 msgid "Enable"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:405
-#: lib/wfJavascriptBridge.php:2041
-msgid "Enable email summary"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:406
@@ -7185,11 +7420,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:443
 msgid "Export Successful"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:444
-#: lib/wfJavascriptBridge.php:2134
-msgid "Export this site's Wordfence options for import on another site"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:445
@@ -7428,11 +7658,6 @@ msgstr ""
 msgid "Hide log"
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:508
-#: lib/wfJavascriptBridge.php:2014
-msgid "Hide WordPress version"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:509
 #: lib/wfUpdateCheck.php:114
 #: views/dashboard/security-news.php:3
@@ -7459,7 +7684,7 @@ msgid "host setting"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:514
-#: lib/wordfenceClass.php:4294
+#: lib/wordfenceClass.php:4300
 msgid "Hostname"
 msgstr ""
 
@@ -7482,11 +7707,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:518
 msgid "How does Wordfence determine this?"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:519
-#: lib/wfJavascriptBridge.php:2011
-msgid "How does Wordfence get IPs"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:523
@@ -7542,7 +7762,7 @@ msgid "If you are using a web server not listed in the dropdown or if file permi
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:541
-#: lib/wordfenceClass.php:9079
+#: lib/wordfenceClass.php:9229
 msgid "Get help completing the setup process."
 msgstr ""
 
@@ -7600,21 +7820,6 @@ msgstr ""
 msgid "Include"
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:554
-#: lib/wfJavascriptBridge.php:2056
-msgid "Ignored IP addresses for Wordfence Web Application Firewall alerting"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:555
-#: lib/wfJavascriptBridge.php:2038
-msgid "Number of attacks before sending an alert"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:556
-#: lib/wfJavascriptBridge.php:2039
-msgid "Attack counting window (minutes)"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:557
 msgid "Increasing this threshold reduces alert sensitivity."
 msgstr ""
@@ -7635,13 +7840,8 @@ msgstr ""
 msgid "Ignored IPs must be separated by commas or placed on separate lines. These addresses will be ignored from any alerts about increased attacks and can be used to ignore things like standalone website security scanners."
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:563
-#: lib/wfJavascriptBridge.php:2055
-msgid "Immediately block IPs that access these URLs"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:565
-#: lib/wordfenceClass.php:6766
+#: lib/wordfenceClass.php:6877
 msgid "Install"
 msgstr ""
 
@@ -7657,11 +7857,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:568
 msgid "Install your license to finish activating Wordfence."
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:569
-#: lib/wfJavascriptBridge.php:2004
-msgid "License Key"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:571
@@ -7683,11 +7878,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:575
 msgid "Import Wordfence Options"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:576
-#: lib/wfJavascriptBridge.php:2135
-msgid "Import Wordfence options from another site using a token"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:578
@@ -7787,7 +7977,7 @@ msgid "IP Address to Block"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:602
-#: lib/wordfenceClass.php:4291
+#: lib/wordfenceClass.php:4297
 msgid "IP Range"
 msgstr ""
 
@@ -7898,11 +8088,6 @@ msgstr ""
 msgid "Let Wordfence use the most secure method to get visitor IP addresses. Prevents spoofing and works with most sites."
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:629
-#: lib/wfJavascriptBridge.php:2042
-msgid "List of directories to exclude from recently modified file list"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:630
 msgid "License already in use"
 msgstr ""
@@ -7930,16 +8115,6 @@ msgstr ""
 msgid "License Status"
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:636
-#: lib/wfJavascriptBridge.php:2129
-msgid "List of comma separated IP addresses to ignore"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:637
-#: lib/wfJavascriptBridge.php:2128
-msgid "List of comma separated usernames to ignore"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:639
 msgid "Live traffic defaults to a summary view of all security-related traffic. Details are viewable by clicking anywhere within the summary record. To switch to the expanded view, click the Expand All Records switch."
 msgstr ""
@@ -7963,7 +8138,7 @@ msgstr ""
 #: lib/wfJavascriptBridge.php:646
 #: modules/login-security/classes/controller/wordfencels.php:1038
 #: modules/login-security/classes/controller/wordfencels.php:1082
-#: modules/login-security/classes/controller/wordfencels.php:1728
+#: modules/login-security/classes/controller/wordfencels.php:1729
 #: modules/login-security/views/manage/grace-period.php:25
 msgid "Locked Out"
 msgstr ""
@@ -8009,11 +8184,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:656
 msgid "Look up IP or Domain"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:657
-#: lib/wfJavascriptBridge.php:2013
-msgid "Look up visitor IP locations via Wordfence servers"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:658
@@ -8122,16 +8292,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:682
 msgid "Maximum days to keep Live Traffic data (1-30 days)"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:683
-#: lib/wfJavascriptBridge.php:2040
-msgid "Maximum email alerts to send per hour"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:684
-#: lib/wfJavascriptBridge.php:2121
-msgid "Maximum execution time for each scan stage"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:686
@@ -8245,7 +8405,7 @@ msgstr ""
 
 #. translators: Localized date.
 #: lib/wfJavascriptBridge.php:709
-#: lib/wordfenceClass.php:9085
+#: lib/wordfenceClass.php:9235
 msgid "Nice work! The firewall is now optimized."
 msgstr ""
 
@@ -8362,7 +8522,7 @@ msgid "Notice Dismissed"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:742
-#: lib/wordfenceClass.php:6849
+#: lib/wordfenceClass.php:6960
 msgid "Notifications"
 msgstr ""
 
@@ -8372,16 +8532,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:744
 msgid "Odd Days & Weekends"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:747
-#: lib/wfJavascriptBridge.php:2034
-msgid "Only alert me when that administrator signs in from a new device"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:748
-#: lib/wfJavascriptBridge.php:2036
-msgid "Only alert me when that user signs in from a new device"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:749
@@ -8425,7 +8575,7 @@ msgid "Optimize the Wordfence Firewall"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:759
-#: lib/wordfenceClass.php:6405
+#: lib/wordfenceClass.php:6516
 #: modules/login-security/classes/controller/javascript.php:30
 msgid "or"
 msgstr ""
@@ -8507,17 +8657,12 @@ msgstr ""
 msgid "Part of the Firewall configuration procedure for NGINX depends on creating a <code>%1$s</code> file in the root of your WordPress installation. This file can contain sensitive information and public access to it should be restricted. We have <a href=\"%2$s\" target=\"_blank\" rel=\"noreferrer noopener\">instructions on our documentation site<span class=\"screen-reader-text\"> (opens in new tab)</span></a> on what directives to put in your nginx.conf to fix this."
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:780
-#: lib/wfJavascriptBridge.php:2016
-msgid "Pause live updates when window loses focus"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:781
 msgid "Performance Options"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:782
-#: lib/wordfenceClass.php:4310
+#: lib/wordfenceClass.php:4316
 msgid "Permanent"
 msgstr ""
 
@@ -8687,18 +8832,8 @@ msgstr ""
 msgid "Previous"
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:823
-#: lib/wfJavascriptBridge.php:2024
-msgid "Product Updates"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:824
-#: lib/wfJavascriptBridge.php:2022
-msgid "Promotions"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:825
-#: lib/wordfenceClass.php:6785
+#: lib/wordfenceClass.php:6896
 msgid "Protect More Sites"
 msgstr ""
 
@@ -8729,11 +8864,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:833
 msgid "Rate limiting based on type of request (human vs crawler) may be less accurate because this prevents loading the extra JavaScript used for that identification."
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:834
-#: lib/wfJavascriptBridge.php:2051
-msgid "Real-Time IP Blocklist"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:835
@@ -8804,7 +8934,7 @@ msgid "Referer"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:852
-#: lib/wordfenceClass.php:4293
+#: lib/wordfenceClass.php:4299
 msgid "Referrer"
 msgstr ""
 
@@ -8968,11 +9098,6 @@ msgstr ""
 msgid "Scan Stage Failed"
 msgstr ""
 
-#: lib/wfJavascriptBridge.php:910
-#: lib/wfJavascriptBridge.php:2025
-msgid "Scan Status"
-msgstr ""
-
 #: lib/wfJavascriptBridge.php:911
 msgid "Scan Stopping"
 msgstr ""
@@ -8984,11 +9109,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:914
 msgid "Scans are not functional because SSL is unavailable."
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:915
-#: lib/wfJavascriptBridge.php:2092
-msgid "Schedule Wordfence Scans"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:916
@@ -9027,11 +9147,6 @@ msgstr ""
 #. translators: row index
 #: lib/wfJavascriptBridge.php:923
 msgid "Selected automatically when General Options have been customized for this website."
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:924
-#: lib/wfJavascriptBridge.php:2021
-msgid "Security Alerts"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:925
@@ -9290,8 +9405,8 @@ msgstr ""
 
 #. translators: WordPress username.
 #: lib/wfJavascriptBridge.php:987
-#: lib/wordfenceClass.php:9087
-#: lib/wordfenceClass.php:9103
+#: lib/wordfenceClass.php:9237
+#: lib/wordfenceClass.php:9253
 msgid "The changes have not yet taken effect. If you are using LiteSpeed or IIS as your web server or CGI/FastCGI interface, you may need to wait a few minutes for the changes to take effect since the configuration files are sometimes cached. You also may need to select a different server configuration in order to complete this step, but wait for a few minutes before trying. You can try refreshing this page."
 msgstr ""
 
@@ -9640,12 +9755,12 @@ msgid "Uninstall Wordfence Firewall"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:1074
-#: lib/wordfenceClass.php:9100
+#: lib/wordfenceClass.php:9250
 msgid "Uninstallation from this site was successful! The Wordfence Firewall is still active because it is installed in another WordPress installation."
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:1075
-#: lib/wordfenceClass.php:9097
+#: lib/wordfenceClass.php:9247
 msgid "Uninstallation was successful!"
 msgstr ""
 
@@ -9669,21 +9784,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:1081
 msgid "U.S. Blocked"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:1083
-#: lib/wfJavascriptBridge.php:2020
-msgid "Updates Needed (Plugin, Theme, or Core)"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:1084
-#: lib/wfJavascriptBridge.php:2017
-msgid "Update interval in seconds"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:1085
-#: lib/wfJavascriptBridge.php:2009
-msgid "Update Wordfence automatically when a new version is released?"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:1086
@@ -9750,12 +9850,12 @@ msgid "Use the X-Real-IP HTTP header. Only use if you have a front-end proxy or 
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:1102
-#: modules/login-security/classes/controller/wordfencels.php:1785
+#: modules/login-security/classes/controller/wordfencels.php:1786
 msgid "User"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:1103
-#: lib/wordfenceClass.php:4292
+#: lib/wordfenceClass.php:4298
 msgid "User Agent"
 msgstr ""
 
@@ -9930,16 +10030,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:1148
 msgid "Web Application Firewall (WAF)"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:1150
-#: lib/wfJavascriptBridge.php:2049
-msgid "Web Application Firewall Status"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:1151
-#: lib/wfJavascriptBridge.php:2010
-msgid "Where to email alerts"
 msgstr ""
 
 #: lib/wfJavascriptBridge.php:1153
@@ -10228,16 +10318,16 @@ msgstr ""
 
 #. translators: WordPress admin panel URL.
 #: lib/wfJavascriptBridge.php:1320
-#: lib/wordfenceClass.php:6972
-#: lib/wordfenceClass.php:7027
+#: lib/wordfenceClass.php:7083
+#: lib/wordfenceClass.php:7138
 #, php-format
 msgid "<a href=\"%s\">Click here</a> to rebuild the configuration file."
 msgstr ""
 
 #. translators: File path.
 #: lib/wfJavascriptBridge.php:1324
-#: lib/wordfenceClass.php:6983
-#: lib/wordfenceClass.php:7038
+#: lib/wordfenceClass.php:7094
+#: lib/wordfenceClass.php:7149
 #, php-format
 msgid "We were unable to write to %s which the WAF uses for storage. Please update permissions on the parent directory so the web server can write to it."
 msgstr ""
@@ -10286,90 +10376,6 @@ msgstr ""
 
 #: lib/wfJavascriptBridge.php:1782
 msgid "Manual Configuration"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2005
-msgid "Display All Options menu item"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2006
-msgid "Display Blocking menu item"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2007
-msgid "Display Live Traffic menu item"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2008
-msgid "Display Audit Log menu item"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2029
-msgid "Alert me with scan results of this severity level or greater"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2050
-msgid "Web Application Firewall Protection Level"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2057
-msgid "Web Application Firewall Rules"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2068
-msgid "Prevent users registering \"admin\" username if it doesn't exist"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2069
-msgid "Prevent discovery of usernames through \"/?author=N\" scans, the oEmbed API, the WordPress REST API, and WordPress XML Sitemaps"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2084
-msgid "Web Application Firewall Allowlisted URLs"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2085
-msgid "Monitor background requests from an administrator's web browser for false positives (Front-end Website)"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2086
-msgid "Monitor background requests from an administrator's web browser for false positives (Admin Panel)"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2087
-msgid "What to do when we block someone visiting from a blocked country"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2088
-msgid "URL to redirect blocked countries to"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2090
-msgid "If user from a blocked country hits the relative URL ____ then redirect that user to ____ and set a cookie that will bypass all country blocking"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2091
-msgid "If user who is allowed to access the site views the relative URL ____ then set a cookie that will bypass country blocking in future in case that user hits the site from a blocked country"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2095
-msgid "Check if this website is being &quot;Spamvertised&quot;"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2122
-msgid "Exclude files from scan that match these wildcard patterns"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2123
-msgid "Additional scan signatures"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2126
-msgid "Traffic logging mode (Live Traffic)"
-msgstr ""
-
-#: lib/wfJavascriptBridge.php:2132
-msgid "Maximum days to keep Live Traffic data"
 msgstr ""
 
 #: lib/wfLicense.php:238
@@ -10782,22 +10788,22 @@ msgid "Wordfence was unable to validate a test request to your website. This can
 msgstr ""
 
 #: lib/wfScanEngine.php:716
-#: lib/wordfenceClass.php:6389
+#: lib/wordfenceClass.php:6500
 msgid "For maximum security use PHP's built in REMOTE_ADDR."
 msgstr ""
 
 #: lib/wfScanEngine.php:718
-#: lib/wordfenceClass.php:6392
+#: lib/wordfenceClass.php:6503
 msgid "This site appears to be behind a front-end proxy, so using the X-Forwarded-For HTTP header will resolve to the correct IPs."
 msgstr ""
 
 #: lib/wfScanEngine.php:720
-#: lib/wordfenceClass.php:6395
+#: lib/wordfenceClass.php:6506
 msgid "This site appears to be behind a front-end proxy, so using the X-Real-IP HTTP header will resolve to the correct IPs."
 msgstr ""
 
 #: lib/wfScanEngine.php:722
-#: lib/wordfenceClass.php:6398
+#: lib/wordfenceClass.php:6509
 msgid "This site appears to be behind Cloudflare, so using the Cloudflare \"CF-Connecting-IP\" HTTP header will resolve to the correct IPs."
 msgstr ""
 
@@ -11849,7 +11855,7 @@ msgid "Passwords containing a space followed by \"wf\" without quotes are not al
 msgstr ""
 
 #: lib/wordfenceClass.php:1980
-#: lib/wordfenceClass.php:2905
+#: lib/wordfenceClass.php:2911
 msgid "<strong>NOTICE: </strong>This site is using Wordfence's legacy 2FA feature, which was replaced with an improved version in 2019. The legacy 2FA feature will be discontinued around July 1, 2026."
 msgstr ""
 
@@ -11929,856 +11935,856 @@ msgstr ""
 msgid "Rescheduled missing hourly cron"
 msgstr ""
 
-#: lib/wordfenceClass.php:2684
+#: lib/wordfenceClass.php:2690
 msgid "<strong>ERROR</strong>: You can't register using that username"
 msgstr ""
 
-#: lib/wordfenceClass.php:2724
+#: lib/wordfenceClass.php:2730
 msgid "Sorry, you are not allowed to list users."
 msgstr ""
 
-#: lib/wordfenceClass.php:2732
+#: lib/wordfenceClass.php:2738
 msgid "Invalid user ID."
 msgstr ""
 
-#: lib/wordfenceClass.php:2888
+#: lib/wordfenceClass.php:2894
 msgid "<strong>VERIFICATION FAILED</strong>: Two-factor authentication verification failed. Please try again."
 msgstr ""
 
 #. translators: 1. WordPress username. 2. Password reset URL.
-#: lib/wordfenceClass.php:2895
-#: lib/wordfenceClass.php:3456
+#: lib/wordfenceClass.php:2901
+#: lib/wordfenceClass.php:3462
 #, php-format
 msgid "<strong>ERROR</strong>: The username or password you entered is incorrect. <a href=\"%2$s\" title=\"Password Lost and Found\">Lost your password</a>?"
 msgstr ""
 
-#: lib/wordfenceClass.php:2906
+#: lib/wordfenceClass.php:2912
 msgid "Please contact the site administrators if they are not already aware of this change."
 msgstr ""
 
 #. translators: 1. WordPress admin panel URL. 2. Support URL.
-#: lib/wordfenceClass.php:2914
-#: lib/wordfenceClass.php:3050
+#: lib/wordfenceClass.php:2920
+#: lib/wordfenceClass.php:3056
 #, php-format
 msgid "<strong>WARNING: </strong>The password you are using exists on lists of passwords leaked in data breaches. Attackers use such lists to break into sites and install malicious code. Please <a href=\"%1$s\">change your password</a>. <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">Learn More<span class=\"screen-reader-text\"> (opens in new tab)</span></a>"
 msgstr ""
 
-#: lib/wordfenceClass.php:2938
+#: lib/wordfenceClass.php:2944
 msgid "<strong>INVALID CODE</strong>: Please sign in again and add a space, the letters <code>wf</code>, and the code from your authenticator app to the end of your password (e.g., <code>wf123456</code>)."
 msgstr ""
 
-#: lib/wordfenceClass.php:2942
+#: lib/wordfenceClass.php:2948
 msgid "<strong>INVALID CODE</strong>: Please sign in again and add a space, the letters <code>wf</code>, and the code sent to your phone to the end of your password (e.g., <code>wf123456</code>)."
 msgstr ""
 
-#: lib/wordfenceClass.php:2949
-#: lib/wordfenceClass.php:3000
-#: lib/wordfenceClass.php:3023
+#: lib/wordfenceClass.php:2955
+#: lib/wordfenceClass.php:3006
+#: lib/wordfenceClass.php:3029
 msgid "<strong>AUTHENTICATION FAILURE</strong>: A temporary failure was encountered while trying to log in. Please try again."
 msgstr ""
 
-#: lib/wordfenceClass.php:2959
+#: lib/wordfenceClass.php:2965
 msgid "<strong>INVALID CODE</strong>: You need to enter the code generated by your authenticator app. The code should be a six digit number (e.g., 123456)."
 msgstr ""
 
-#: lib/wordfenceClass.php:2963
+#: lib/wordfenceClass.php:2969
 msgid "<strong>INVALID CODE</strong>: You need to enter the code generated sent to your phone. The code should be a six digit number (e.g., 123456)."
 msgstr ""
 
-#: lib/wordfenceClass.php:3009
+#: lib/wordfenceClass.php:3015
 msgid "<strong>CODE EXPIRED. CHECK YOUR PHONE:</strong> The code you entered has expired. Codes are only valid for 30 minutes for security reasons. We have sent you a new code. Please sign in using your username, password, and the new code we sent you."
 msgstr ""
 
-#: lib/wordfenceClass.php:3032
+#: lib/wordfenceClass.php:3038
 msgid "<strong>INVALID CODE</strong>: You need to enter your password and the code we sent to your phone. The code should start with 'wf' and should be four characters (e.g., wfAB12)."
 msgstr ""
 
-#: lib/wordfenceClass.php:3083
+#: lib/wordfenceClass.php:3089
 msgid "<strong>CODE REQUIRED</strong>: Please check your authenticator app for the current code. Enter it below to sign in."
 msgstr ""
 
-#: lib/wordfenceClass.php:3088
+#: lib/wordfenceClass.php:3094
 msgid "<strong>CODE REQUIRED</strong>: Please check your authenticator app for the current code. Please sign in again and add a space, the letters <code>wf</code>, and the code to the end of your password (e.g., <code>wf123456</code>)."
 msgstr ""
 
-#: lib/wordfenceClass.php:3122
-#: lib/wordfenceClass.php:3179
+#: lib/wordfenceClass.php:3128
+#: lib/wordfenceClass.php:3185
 msgid "<strong>CHECK YOUR PHONE</strong>: A code has been sent to your phone and will arrive within 30 seconds. Enter it below to sign in."
 msgstr ""
 
-#: lib/wordfenceClass.php:3127
+#: lib/wordfenceClass.php:3133
 msgid "<strong>CHECK YOUR PHONE</strong>: A code has been sent to your phone and will arrive within 30 seconds. Please sign in again and add a space, the letters <code>wf</code>, and the code to the end of your password (e.g., <code>wf123456</code>)."
 msgstr ""
 
-#: lib/wordfenceClass.php:3184
+#: lib/wordfenceClass.php:3190
 msgid "<strong>CHECK YOUR PHONE</strong>: A code has been sent to your phone and will arrive within 30 seconds. Please sign in again and add a space and the code to the end of your password (e.g., <code>wfABCD</code>)."
 msgstr ""
 
 #. translators: 1. Reset password URL. 2. Support URL.
-#: lib/wordfenceClass.php:3205
-#: lib/wordfenceClass.php:3241
+#: lib/wordfenceClass.php:3211
+#: lib/wordfenceClass.php:3247
 #, php-format
 msgid "<strong>WARNING: </strong>Your login has been allowed because you have previously logged in from the same IP, but you will be blocked if your IP changes. The password you are using exists on lists of passwords leaked in data breaches. Attackers use such lists to break into sites and install malicious code. Please <a href=\"%1$s\">change your password</a>. <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">Learn More<span class=\"screen-reader-text\"> (opens in new tab)</span></a>"
 msgstr ""
 
 #. translators: 1. Reset password URL. 2. Support URL.
-#: lib/wordfenceClass.php:3222
-#: lib/wordfenceClass.php:3258
+#: lib/wordfenceClass.php:3228
+#: lib/wordfenceClass.php:3264
 #, php-format
 msgid "<strong>INSECURE PASSWORD:</strong> Your login attempt has been blocked because the password you are using exists on lists of passwords leaked in data breaches. Attackers use such lists to break into sites and install malicious code. Please <a href=\"%1$s\">reset your password</a> to reactivate your account. <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">Learn More<span style=\"font-size:0;\"> (opens in new tab)</span></a>"
 msgstr ""
 
-#: lib/wordfenceClass.php:3230
+#: lib/wordfenceClass.php:3236
 msgid "Admin Login Blocked"
 msgstr ""
 
 #. translators: WordPress username.
-#: lib/wordfenceClass.php:3230
+#: lib/wordfenceClass.php:3236
 #, php-format
 msgid "A user with username \"%s\" who has administrator access tried to sign in to your WordPress site. Access was denied because all administrator accounts are required to have Cellphone Sign-in enabled but this account does not."
 msgstr ""
 
 #. translators: WordPress username.
-#: lib/wordfenceClass.php:3231
+#: lib/wordfenceClass.php:3237
 msgid "<strong>Cellphone Sign-in Required</strong>: Cellphone Sign-in is required for all administrator accounts. Please contact the site administrator to enable it for your account."
 msgstr ""
 
 #. translators: 1. WordPress username. 2. Password reset URL. 3. Passkey recovery help URL.
-#: lib/wordfenceClass.php:3450
+#: lib/wordfenceClass.php:3456
 #, php-format
 msgid "<strong>ERROR</strong>: The username or password you entered is incorrect, or the account you were trying to authenticate as requires logging in using a passkey. <a href=\"%2$s\" title=\"Password Lost and Found\">Lost your password</a> or <a href=\"%3$s\" title=\"Passkey recovery help\">need help with a lost passkey</a>?"
 msgstr ""
 
-#: lib/wordfenceClass.php:3834
+#: lib/wordfenceClass.php:3840
 msgid "An invalid type was specified to get file."
 msgstr ""
 
-#: lib/wordfenceClass.php:3850
+#: lib/wordfenceClass.php:3856
 msgid "We could not fetch a core WordPress file from the Wordfence API."
 msgstr ""
 
-#: lib/wordfenceClass.php:3909
+#: lib/wordfenceClass.php:3915
 msgid "Wordfence Test Email"
 msgstr ""
 
 #. translators: 1. Site URL. 2. IP address.
-#: lib/wordfenceClass.php:3909
+#: lib/wordfenceClass.php:3915
 #, php-format
 msgid ""
 "This is a test email from %1$s.\n"
 "The IP address that requested this was: %2$s"
 msgstr ""
 
-#: lib/wordfenceClass.php:3920
+#: lib/wordfenceClass.php:3926
 msgid "No scan is scheduled"
 msgstr ""
 
-#: lib/wordfenceClass.php:3925
+#: lib/wordfenceClass.php:3931
 msgid "Next scan is starting now"
 msgstr ""
 
 #. translators: 1. Time until. 2. Localized date.
-#: lib/wordfenceClass.php:3928
+#: lib/wordfenceClass.php:3934
 #, php-format
 msgid "Next scan in %1$s (%2$s)"
 msgstr ""
 
 #. translators: Localized date.
-#: lib/wordfenceClass.php:3945
+#: lib/wordfenceClass.php:3951
 #, php-format
 msgid "Scheduled Wordfence scan starting at %s"
 msgstr ""
 
 #. translators: Site URL.
-#: lib/wordfenceClass.php:3967
+#: lib/wordfenceClass.php:3973
 #, php-format
 msgid "SITE: %s"
 msgstr ""
 
 #. translators: Plugin version.
-#: lib/wordfenceClass.php:3968
+#: lib/wordfenceClass.php:3974
 #, php-format
 msgid "PLUGIN VERSION: %s"
 msgstr ""
 
 #. translators: WordPress version.
-#: lib/wordfenceClass.php:3969
+#: lib/wordfenceClass.php:3975
 #, php-format
 msgid "WORDPRESS VERSION: %s"
 msgstr ""
 
 #. translators: Wordfence license key.
-#: lib/wordfenceClass.php:3970
+#: lib/wordfenceClass.php:3976
 #, php-format
 msgid "LICENSE KEY: %s"
 msgstr ""
 
 #. translators: Email address.
-#: lib/wordfenceClass.php:3971
+#: lib/wordfenceClass.php:3977
 #, php-format
 msgid "ADMIN EMAIL: %s"
 msgstr ""
 
 #. translators: Email address.
-#: lib/wordfenceClass.php:3972
+#: lib/wordfenceClass.php:3978
 msgid "LOG:"
 msgstr ""
 
-#: lib/wordfenceClass.php:3988
+#: lib/wordfenceClass.php:3994
 msgid "# Scan Issues"
 msgstr ""
 
 #. translators: Number of scan results.
-#: lib/wordfenceClass.php:3993
+#: lib/wordfenceClass.php:3999
 #, php-format
 msgid "## New Issues (%d total)"
 msgstr ""
 
 #. translators: Number of scan results.
-#: lib/wordfenceClass.php:4020
+#: lib/wordfenceClass.php:4026
 #, php-format
 msgid "## Ignored Issues (%d total)"
 msgstr ""
 
-#: lib/wordfenceClass.php:4041
+#: lib/wordfenceClass.php:4047
 msgid "No Ignored Issues"
 msgstr ""
 
-#: lib/wordfenceClass.php:4063
+#: lib/wordfenceClass.php:4069
 msgid "Wordfence Activity Log"
 msgstr ""
 
-#: lib/wordfenceClass.php:4087
+#: lib/wordfenceClass.php:4093
 msgid "Could not understand the response we received from the Wordfence servers when applying for a free license key."
 msgstr ""
 
 #. translators: Error message.
-#: lib/wordfenceClass.php:4092
+#: lib/wordfenceClass.php:4098
 #, php-format
 msgid "A free license key could not be fetched from Wordfence: %s"
 msgstr ""
 
-#: lib/wordfenceClass.php:4182
+#: lib/wordfenceClass.php:4188
 msgid "We could not find your .htaccess file to modify it."
 msgstr ""
 
 #. translators: Error message.
-#: lib/wordfenceClass.php:4187
+#: lib/wordfenceClass.php:4193
 #, php-format
 msgid "We found your .htaccess file but could not open it for writing: %s"
 msgstr ""
 
-#: lib/wordfenceClass.php:4267
+#: lib/wordfenceClass.php:4273
 msgid "All Countries"
 msgstr ""
 
-#: lib/wordfenceClass.php:4270
+#: lib/wordfenceClass.php:4276
 msgid "1 Country"
 msgstr ""
 
 #. translators: Number of countries.
-#: lib/wordfenceClass.php:4273
+#: lib/wordfenceClass.php:4279
 #, php-format
 msgid "%d Countries"
 msgstr ""
 
-#: lib/wordfenceClass.php:4277
+#: lib/wordfenceClass.php:4283
 msgid "Entire Site"
 msgstr ""
 
-#: lib/wordfenceClass.php:4280
+#: lib/wordfenceClass.php:4286
 msgid "Login Only"
 msgstr ""
 
-#: lib/wordfenceClass.php:4283
+#: lib/wordfenceClass.php:4289
 msgid "Site Except Login"
 msgstr ""
 
-#: lib/wordfenceClass.php:4383
+#: lib/wordfenceClass.php:4389
 msgid "An error occurred while creating the block."
 msgstr ""
 
-#: lib/wordfenceClass.php:4389
+#: lib/wordfenceClass.php:4395
 msgid "No block parameters were provided."
 msgstr ""
 
-#: lib/wordfenceClass.php:4428
-#: lib/wordfenceClass.php:4460
+#: lib/wordfenceClass.php:4434
+#: lib/wordfenceClass.php:4466
 msgid "No blocks were provided."
 msgstr ""
 
-#: lib/wordfenceClass.php:4501
+#: lib/wordfenceClass.php:4507
 msgid "The license provided is already in use on another site."
 msgstr ""
 
-#: lib/wordfenceClass.php:4506
+#: lib/wordfenceClass.php:4512
 msgid "The Wordfence activation server returned an unexpected response. Please try again."
 msgstr ""
 
-#: lib/wordfenceClass.php:4512
+#: lib/wordfenceClass.php:4518
 msgid "We received an error while trying to activate the license with the Wordfence servers: "
 msgstr ""
 
-#: lib/wordfenceClass.php:4529
+#: lib/wordfenceClass.php:4535
 msgid "No license was provided to install."
 msgstr ""
 
-#: lib/wordfenceClass.php:4580
+#: lib/wordfenceClass.php:4586
 msgid "An unknown configuration section was provided."
 msgstr ""
 
-#: lib/wordfenceClass.php:4586
+#: lib/wordfenceClass.php:4592
 msgid "No configuration section was provided."
 msgstr ""
 
-#: lib/wordfenceClass.php:4633
-#: lib/wordfenceClass.php:4638
+#: lib/wordfenceClass.php:4639
+#: lib/wordfenceClass.php:4644
 msgid "An error occurred while saving the configuration."
 msgstr ""
 
-#: lib/wordfenceClass.php:4649
+#: lib/wordfenceClass.php:4655
 #: modules/login-security/classes/controller/ajax.php:721
 msgid "No configuration changes were provided to save."
 msgstr ""
 
-#: lib/wordfenceClass.php:4658
+#: lib/wordfenceClass.php:4664
 msgid "Invalid option specified"
 msgstr ""
 
-#: lib/wordfenceClass.php:4708
-#: lib/wordfenceClass.php:5244
-#: lib/wordfenceClass.php:5275
-#: lib/wordfenceClass.php:7462
-#: lib/wordfenceClass.php:7497
-#: lib/wordfenceClass.php:7558
+#: lib/wordfenceClass.php:4714
+#: lib/wordfenceClass.php:5250
+#: lib/wordfenceClass.php:5281
+#: lib/wordfenceClass.php:7573
+#: lib/wordfenceClass.php:7608
+#: lib/wordfenceClass.php:7669
 msgid "We could not find that issue in our database."
 msgstr ""
 
-#: lib/wordfenceClass.php:4718
+#: lib/wordfenceClass.php:4724
 msgid "An error occurred while trying to hide the file."
 msgstr ""
 
-#: lib/wordfenceClass.php:4731
+#: lib/wordfenceClass.php:4737
 msgid "An invalid file was requested for hiding."
 msgstr ""
 
-#: lib/wordfenceClass.php:4758
-#: lib/wordfenceClass.php:5255
+#: lib/wordfenceClass.php:4764
+#: lib/wordfenceClass.php:5261
 msgid "You don't have permission to repair .htaccess. You need to either fix the file manually using FTP or change the file permissions and ownership so that your web server has write access to repair the file."
 msgstr ""
 
-#: lib/wordfenceClass.php:4782
+#: lib/wordfenceClass.php:4788
 msgid "Manual permanent block by admin"
 msgstr ""
 
-#: lib/wordfenceClass.php:4821
+#: lib/wordfenceClass.php:4827
 msgid "Please enter a valid IP address to block."
 msgstr ""
 
-#: lib/wordfenceClass.php:4824
+#: lib/wordfenceClass.php:4830
 msgid "You can't block your own IP address."
 msgstr ""
 
 #. translators: IP address.
-#: lib/wordfenceClass.php:4828
+#: lib/wordfenceClass.php:4834
 #, php-format
 msgid "The IP address %s is allowlisted and can't be blocked. You can remove this IP from the allowlist on the Wordfence options page."
 msgstr ""
 
 #. translators: IP address.
-#: lib/wordfenceClass.php:4830
+#: lib/wordfenceClass.php:4836
 #, php-format
 msgid "The IP address %s is in a range of IP addresses that Wordfence does not block. The IP range may be internal or belong to a service safe to allow access for."
 msgstr ""
 
-#: lib/wordfenceClass.php:4836
+#: lib/wordfenceClass.php:4842
 msgid "The IP address you're trying to block belongs to Google. Your options are currently set to not block these crawlers. Change this in Wordfence options if you want to manually block Google."
 msgstr ""
 
-#: lib/wordfenceClass.php:4880
+#: lib/wordfenceClass.php:4886
 msgid "An invalid operation was called."
 msgstr ""
 
-#: lib/wordfenceClass.php:4890
+#: lib/wordfenceClass.php:4896
 msgid "An invalid status was specified when trying to update that issue."
 msgstr ""
 
-#: lib/wordfenceClass.php:4902
+#: lib/wordfenceClass.php:4908
 msgid "Scan stop request received."
 msgstr ""
 
-#: lib/wordfenceClass.php:4903
+#: lib/wordfenceClass.php:4909
 msgid "A request was received to stop the previous scan."
 msgstr ""
 
-#: lib/wordfenceClass.php:4952
+#: lib/wordfenceClass.php:4958
 msgid "Idle"
 msgstr ""
 
 #. translators: Localized date.
-#: lib/wordfenceClass.php:4961
+#: lib/wordfenceClass.php:4967
 #, php-format
 msgid "Scan completed on %s"
 msgstr ""
 
-#: lib/wordfenceClass.php:4968
+#: lib/wordfenceClass.php:4974
 msgid "Last scan failed"
 msgstr ""
 
-#: lib/wordfenceClass.php:5008
+#: lib/wordfenceClass.php:5014
 msgid "Invalid email address given."
 msgstr ""
 
-#: lib/wordfenceClass.php:5045
-#: lib/wordfenceClass.php:5166
+#: lib/wordfenceClass.php:5051
+#: lib/wordfenceClass.php:5172
 msgid "Deleting an infected wp-config.php file must be done outside of Wordfence. The wp-config.php file contains your database credentials, which you will need to restore normal site operations. Your site will NOT function once the wp-config.php file has been deleted."
 msgstr ""
 
 #. translators: 1. File path. 2. Error message.
-#: lib/wordfenceClass.php:5054
+#: lib/wordfenceClass.php:5060
 #, php-format
 msgid "Could not delete file %1$s. Error was: %2$s"
 msgstr ""
 
 #. translators: File path.
-#: lib/wordfenceClass.php:5075
+#: lib/wordfenceClass.php:5081
 #, php-format
 msgid "We could not retrieve the original file of %s to do a repair."
 msgstr ""
 
 #. translators: File path.
-#: lib/wordfenceClass.php:5080
+#: lib/wordfenceClass.php:5086
 #, php-format
 msgid "An invalid file %s was specified for repair."
 msgstr ""
 
 #. translators: File path.
-#: lib/wordfenceClass.php:5088
+#: lib/wordfenceClass.php:5094
 #, php-format
 msgid "You don't have permission to repair %s. You need to either fix the file manually using FTP or change the file permissions and ownership so that your web server has write access to repair the file."
 msgstr ""
 
 #. translators: 1. File path. 2. Error message.
-#: lib/wordfenceClass.php:5091
+#: lib/wordfenceClass.php:5097
 #, php-format
 msgid "We could not write to %1$s. The error was: %2$s"
 msgstr ""
 
 #. translators: 1. File path. 2. Number of bytes.
-#: lib/wordfenceClass.php:5102
+#: lib/wordfenceClass.php:5108
 #, php-format
 msgid "We could not write to %1$s. (%2$d bytes written) You may not have permission to modify files on your WordPress server."
 msgstr ""
 
-#: lib/wordfenceClass.php:5114
+#: lib/wordfenceClass.php:5120
 msgid "Deleted some files with errors"
 msgstr ""
 
-#: lib/wordfenceClass.php:5114
+#: lib/wordfenceClass.php:5120
 msgid "Repaired some files with errors"
 msgstr ""
 
 #. translators: 1. Number of files. 2. Error message.
-#: lib/wordfenceClass.php:5117
+#: lib/wordfenceClass.php:5123
 #, php-format
 msgid "Deleted %1$d files but we encountered the following errors with other files: %2$s"
 msgstr ""
 
 #. translators: 1. Number of files. 2. Error message.
-#: lib/wordfenceClass.php:5119
+#: lib/wordfenceClass.php:5125
 #, php-format
 msgid "Repaired %1$d files but we encountered the following errors with other files: %2$s"
 msgstr ""
 
 #. translators: Number of files.
-#: lib/wordfenceClass.php:5123
+#: lib/wordfenceClass.php:5129
 #, php-format
 msgid "Deleted %d files successfully"
 msgstr ""
 
 #. translators: Number of files.
-#: lib/wordfenceClass.php:5123
+#: lib/wordfenceClass.php:5129
 #, php-format
 msgid "Repaired %d files successfully"
 msgstr ""
 
 #. translators: Number of files.
-#: lib/wordfenceClass.php:5124
+#: lib/wordfenceClass.php:5130
 #, php-format
 msgid "Deleted %d files successfully. No errors were encountered."
 msgstr ""
 
 #. translators: Number of files.
-#: lib/wordfenceClass.php:5124
+#: lib/wordfenceClass.php:5130
 #, php-format
 msgid "Repaired %d files successfully. No errors were encountered."
 msgstr ""
 
-#: lib/wordfenceClass.php:5127
+#: lib/wordfenceClass.php:5133
 msgid "Could not delete files"
 msgstr ""
 
-#: lib/wordfenceClass.php:5127
+#: lib/wordfenceClass.php:5133
 msgid "Could not repair files"
 msgstr ""
 
 #. translators: Error message.
-#: lib/wordfenceClass.php:5130
+#: lib/wordfenceClass.php:5136
 #, php-format
 msgid "We could not delete any of the files you selected. We encountered the following errors: %s"
 msgstr ""
 
 #. translators: Error message.
-#: lib/wordfenceClass.php:5132
+#: lib/wordfenceClass.php:5138
 #, php-format
 msgid "We could not repair any of the files you selected. We encountered the following errors: %s"
 msgstr ""
 
-#: lib/wordfenceClass.php:5135
+#: lib/wordfenceClass.php:5141
 msgid "Nothing done"
 msgstr ""
 
-#: lib/wordfenceClass.php:5136
+#: lib/wordfenceClass.php:5142
 msgid "We didn't delete anything and no errors were found."
 msgstr ""
 
-#: lib/wordfenceClass.php:5136
+#: lib/wordfenceClass.php:5142
 msgid "We didn't repair anything and no errors were found."
 msgstr ""
 
-#: lib/wordfenceClass.php:5144
+#: lib/wordfenceClass.php:5150
 msgid "Invalid bulk operation selected"
 msgstr ""
 
-#: lib/wordfenceClass.php:5154
+#: lib/wordfenceClass.php:5160
 msgid "Could not delete file because we could not find that issue."
 msgstr ""
 
-#: lib/wordfenceClass.php:5157
+#: lib/wordfenceClass.php:5163
 msgid "Could not delete file because that issue does not appear to be a file related issue."
 msgstr ""
 
-#: lib/wordfenceClass.php:5162
+#: lib/wordfenceClass.php:5168
 msgid "An invalid file was requested for deletion."
 msgstr ""
 
 #. translators: 1. File path. 2. Error message.
-#: lib/wordfenceClass.php:5205
+#: lib/wordfenceClass.php:5211
 #, php-format
 msgid "Could not delete file %1$s. The error was: %2$s"
 msgstr ""
 
-#: lib/wordfenceClass.php:5218
+#: lib/wordfenceClass.php:5224
 msgid "Could not remove the option because we could not find that issue."
 msgstr ""
 
-#: lib/wordfenceClass.php:5221
+#: lib/wordfenceClass.php:5227
 msgid "Could not remove the option because that issue does not appear to be a database related issue."
 msgstr ""
 
 #. translators: 1. WordPress option. 2. Error message.
-#: lib/wordfenceClass.php:5234
+#: lib/wordfenceClass.php:5240
 #, php-format
 msgid "Could not remove the option %1$s. The error was: %2$s"
 msgstr ""
 
-#: lib/wordfenceClass.php:5261
+#: lib/wordfenceClass.php:5267
 msgid "Modifying the .htaccess file did not resolve the issue, so the original .htaccess file was restored. You can fix this manually by setting <code>display_errors</code> to <code>Off</code> in your php.ini if your site is on a VPS or dedicated server that you control."
 msgstr ""
 
-#: lib/wordfenceClass.php:5303
+#: lib/wordfenceClass.php:5309
 msgid "We could not get the original file to do a repair."
 msgstr ""
 
-#: lib/wordfenceClass.php:5307
+#: lib/wordfenceClass.php:5313
 msgid "An invalid file was specified for repair."
 msgstr ""
 
-#: lib/wordfenceClass.php:5327
+#: lib/wordfenceClass.php:5333
 msgid "We could not write to that file. You may not have permission to modify files on your WordPress server."
 msgstr ""
 
-#: lib/wordfenceClass.php:5331
+#: lib/wordfenceClass.php:5337
 msgid "Ajax request received to start scan."
 msgstr ""
 
 #. translators: Number of URLs.
-#: lib/wordfenceClass.php:5386
+#: lib/wordfenceClass.php:5392
 #, php-format
 msgid "Page contains %d malware URL: "
 msgid_plural "Page contains %d malware URLs: "
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/wordfenceClass.php:5389
+#: lib/wordfenceClass.php:5395
 msgid "Run a Scan"
 msgstr ""
 
-#: lib/wordfenceClass.php:5421
+#: lib/wordfenceClass.php:5427
 msgid "Unknown dashboard data set."
 msgstr ""
 
-#: lib/wordfenceClass.php:5449
+#: lib/wordfenceClass.php:5455
 msgid "Bad security token. It may have been more than 12 hours since you reloaded the page you came from. Try reloading the page you came from. If that doesn't work, please sign out and sign-in again."
 msgstr ""
 
-#: lib/wordfenceClass.php:5630
+#: lib/wordfenceClass.php:5636
 msgid "An invalid IP address was specified."
 msgstr ""
 
-#: lib/wordfenceClass.php:5672
+#: lib/wordfenceClass.php:5678
 msgid "This link has expired. Refresh the scan results page and try again."
 msgstr ""
 
-#: lib/wordfenceClass.php:5696
-#: lib/wordfenceClass.php:5739
-#: lib/wordfenceClass.php:5788
+#: lib/wordfenceClass.php:5702
+#: lib/wordfenceClass.php:5745
+#: lib/wordfenceClass.php:5794
 msgid "File access blocked. (WORDFENCE_DISABLE_FILE_VIEWER is true)"
 msgstr ""
 
-#: lib/wordfenceClass.php:5703
-#: lib/wordfenceClass.php:5795
+#: lib/wordfenceClass.php:5709
+#: lib/wordfenceClass.php:5801
 msgid "Invalid file requested. (Relative paths not allowed)"
 msgstr ""
 
-#: lib/wordfenceClass.php:5707
-#: lib/wordfenceClass.php:5743
-#: lib/wordfenceClass.php:5799
+#: lib/wordfenceClass.php:5713
+#: lib/wordfenceClass.php:5749
+#: lib/wordfenceClass.php:5805
 msgid "File contains illegal characters."
 msgstr ""
 
 #. translators: Error message.
-#: lib/wordfenceClass.php:5717
+#: lib/wordfenceClass.php:5723
 #, php-format
 msgid "We could not open the requested file for reading. The error was: %s"
 msgstr ""
 
-#: lib/wordfenceClass.php:5725
+#: lib/wordfenceClass.php:5731
 msgid "Greater than 2 Gigs"
 msgstr ""
 
-#: lib/wordfenceClass.php:5730
+#: lib/wordfenceClass.php:5736
 msgid "Unknown file size."
 msgstr ""
 
-#: lib/wordfenceClass.php:5752
+#: lib/wordfenceClass.php:5758
 msgid "We could not get the contents of the original file to do a comparison."
 msgstr ""
 
-#: lib/wordfenceClass.php:5761
+#: lib/wordfenceClass.php:5767
 msgid "Empty file path provided"
 msgstr ""
 
-#: lib/wordfenceClass.php:5766
+#: lib/wordfenceClass.php:5772
 msgid "Unable to read file contents"
 msgstr ""
 
-#: lib/wordfenceClass.php:5803
+#: lib/wordfenceClass.php:5809
 msgid "File does not exist."
 msgstr ""
 
-#: lib/wordfenceClass.php:6285
+#: lib/wordfenceClass.php:6396
 msgid "Wordfence generated an error on activation. The output we received during activation was:"
 msgstr ""
 
-#: lib/wordfenceClass.php:6292
+#: lib/wordfenceClass.php:6403
 msgid "Wordfence's license key is missing."
 msgstr ""
 
 #. translators: support URL
-#: lib/wordfenceClass.php:6293
+#: lib/wordfenceClass.php:6404
 #, php-format
 msgid "This could be caused by a database problem. You may need to repair your \"wfconfig\" database table or fix your database user's privileges if they have changed recently, or you may need to reinstall Wordfence. Please <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">contact Wordfence support<span class=\"screen-reader-text\"> (opens in new tab)</span></a> if you need help."
 msgstr ""
 
-#: lib/wordfenceClass.php:6307
+#: lib/wordfenceClass.php:6418
 msgid "The Wordfence Web Application Firewall cannot run."
 msgstr ""
 
 #. translators: 1. WordPress admin panel URL. 2. Support URL.
-#: lib/wordfenceClass.php:6310
+#: lib/wordfenceClass.php:6421
 #, php-format
 msgid "The configuration files are corrupt or inaccessible by the web server, which is preventing the WAF from functioning. Please verify the web server has permission to access the configuration files. You may also try to rebuild the configuration file by <a href=\"%1$s\">clicking here</a>. It will automatically resume normal operation when it is fixed. <a class=\"wfhelp\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"%2$s\"><span class=\"screen-reader-text\"> (opens in new tab)</span></a>"
 msgstr ""
 
-#: lib/wordfenceClass.php:6321
+#: lib/wordfenceClass.php:6432
 msgid "Wordfence is not designed to run in a web browser using an environment that simulates a web server stack. Doing this will lead to unpredictable results."
 msgstr ""
 
-#: lib/wordfenceClass.php:6325
+#: lib/wordfenceClass.php:6436
 msgid "The WAF storage engine is currently set to mysqli, but Wordfence is unable to use the database. The WAF will fall back to using local file system storage instead."
 msgstr ""
 
-#: lib/wordfenceClass.php:6338
-#: lib/wordfenceClass.php:6357
+#: lib/wordfenceClass.php:6449
+#: lib/wordfenceClass.php:6468
 msgid "The Wordfence Web Application Firewall needs a configuration update."
 msgstr ""
 
 #. translators: 1. WordPress admin panel URL. 2. Support URL.
-#: lib/wordfenceClass.php:6341
+#: lib/wordfenceClass.php:6452
 #, php-format
 msgid "It is currently configured to use an older version of PHP and may become deactivated if PHP is updated. You may perform the configuration update automatically by <a href=\"%1$s\">clicking here</a>. <a class=\"wfhelp\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"%2$s\"><span class=\"screen-reader-text\"> (opens in new tab)</span></a>"
 msgstr ""
 
 #. translators: 1. WordPress admin panel URL. 2. Support URL.
-#: lib/wordfenceClass.php:6360
+#: lib/wordfenceClass.php:6471
 #, php-format
 msgid "It is not currently in extended protection mode but was configured to use an older version of PHP and may have become deactivated when PHP was updated. You may perform the configuration update automatically by <a href=\"%1$s\">clicking here</a> or use the \"Optimize the Wordfence Firewall\" button on the Firewall Options page. <a class=\"wfhelp\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"%2$s\"><span class=\"screen-reader-text\"> (opens in new tab)</span></a>"
 msgstr ""
 
-#: lib/wordfenceClass.php:6366
+#: lib/wordfenceClass.php:6477
 msgid "The Wordfence Web Application Firewall is in read-only mode."
 msgstr ""
 
-#: lib/wordfenceClass.php:6375
+#: lib/wordfenceClass.php:6486
 msgid "This site is currently using PHP's built in REMOTE_ADDR."
 msgstr ""
 
-#: lib/wordfenceClass.php:6378
+#: lib/wordfenceClass.php:6489
 msgid "This site is currently using the X-Forwarded-For HTTP header, which should only be used when the site is behind a front-end proxy that outputs this header."
 msgstr ""
 
-#: lib/wordfenceClass.php:6381
+#: lib/wordfenceClass.php:6492
 msgid "This site is currently using the X-Real-IP HTTP header, which should only be used when the site is behind a front-end proxy that outputs this header."
 msgstr ""
 
-#: lib/wordfenceClass.php:6384
+#: lib/wordfenceClass.php:6495
 msgid "This site is currently using the Cloudflare \"CF-Connecting-IP\" HTTP header, which should only be used when the site is behind Cloudflare."
 msgstr ""
 
-#: lib/wordfenceClass.php:6401
+#: lib/wordfenceClass.php:6512
 msgid "Your 'How does Wordfence get IPs' setting is misconfigured."
 msgstr ""
 
-#: lib/wordfenceClass.php:6403
+#: lib/wordfenceClass.php:6514
 msgid "Click here to use the recommended setting"
 msgstr ""
 
-#: lib/wordfenceClass.php:6407
+#: lib/wordfenceClass.php:6518
 msgid "visit the options page"
 msgstr ""
 
-#: lib/wordfenceClass.php:6409
+#: lib/wordfenceClass.php:6520
 msgid "to manually update it."
 msgstr ""
 
-#: lib/wordfenceClass.php:6417
+#: lib/wordfenceClass.php:6528
 msgid "Do you want Wordfence to stay up-to-date automatically?"
 msgstr ""
 
-#: lib/wordfenceClass.php:6419
+#: lib/wordfenceClass.php:6530
 msgid "Yes, enable auto-update."
 msgstr ""
 
-#: lib/wordfenceClass.php:6421
+#: lib/wordfenceClass.php:6532
 msgid "No thanks."
 msgstr ""
 
-#: lib/wordfenceClass.php:6446
+#: lib/wordfenceClass.php:6557
 msgid "Wordfence country blocking is currently set to block the United States. We recommend allowing access from the United States for Google and other benign crawlers, unless you choose to only block the login page."
 msgstr ""
 
 #. translators: Localized date.
-#: lib/wordfenceClass.php:6575
+#: lib/wordfenceClass.php:6686
 #, php-format
 msgid "The last rules update for the Wordfence Web Application Firewall was unsuccessful. The last successful update check was %s, so this site may be missing new rules added since then."
 msgstr ""
 
 #. translators: 1. Localized date. 2. WordPress admin panel URL.
-#: lib/wordfenceClass.php:6583
+#: lib/wordfenceClass.php:6694
 #, php-format
 msgid "You may wait for the next automatic attempt at %1$s or try to <a href=\"%2$s\">Manually Update</a> by clicking the \"Manually Refresh Rules\" button below the Rules list."
 msgstr ""
 
 #. translators: WordPress admin panel URL.
-#: lib/wordfenceClass.php:6589
+#: lib/wordfenceClass.php:6700
 #, php-format
 msgid "You may wait for the next automatic attempt or try to <a href=\"%s\">Manually Update</a> by clicking the \"Manually Refresh Rules\" button below the Rules list."
 msgstr ""
 
 #. translators: WordPress admin panel URL.
-#: lib/wordfenceClass.php:6594
+#: lib/wordfenceClass.php:6705
 #, php-format
 msgid "You may wait for the next automatic attempt at %s or log into the parent site to manually update by clicking the \"Manually Refresh Rules\" button below the Rules list."
 msgstr ""
 
-#: lib/wordfenceClass.php:6597
+#: lib/wordfenceClass.php:6708
 msgid "You may wait for the next automatic attempt or log into the parent site to manually update by clicking the \"Manually Refresh Rules\" button below the Rules list."
 msgstr ""
 
-#: lib/wordfenceClass.php:6724
+#: lib/wordfenceClass.php:6835
 #: models/page/wfPage.php:101
 msgid "Dashboard"
 msgstr ""
 
-#: lib/wordfenceClass.php:6777
+#: lib/wordfenceClass.php:6888
 msgid "Upgrade to Care"
 msgstr ""
 
-#: lib/wordfenceClass.php:6781
+#: lib/wordfenceClass.php:6892
 msgid "Upgrade to Response"
 msgstr ""
 
 #. translators: Number of notifications.
-#: lib/wordfenceClass.php:6831
+#: lib/wordfenceClass.php:6942
 #, php-format
 msgid "You have %d new Wordfence notification."
 msgid_plural "You have %d new Wordfence notifications."
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/wordfenceClass.php:6855
+#: lib/wordfenceClass.php:6966
 msgid "JavaScript Errors"
 msgstr ""
 
-#: lib/wordfenceClass.php:6861
+#: lib/wordfenceClass.php:6972
 msgid "Malware URLs"
 msgstr ""
 
-#: lib/wordfenceClass.php:6993
-#: lib/wordfenceClass.php:7048
+#: lib/wordfenceClass.php:7104
+#: lib/wordfenceClass.php:7159
 msgid "An error occured when fetching the WAF configuration from the database."
 msgstr ""
 
 #. translators: Plugin name.
-#: lib/wordfenceClass.php:7070
+#: lib/wordfenceClass.php:7181
 #, php-format
 msgid "The Wordfence Live Traffic feature has been disabled because you have %s active which is not compatible with Wordfence Live Traffic."
 msgstr ""
 
 #. translators: 1. Plugin name.
-#: lib/wordfenceClass.php:7072
+#: lib/wordfenceClass.php:7183
 #, php-format
 msgid "If you want to reenable Wordfence Live Traffic, you need to deactivate %1$s and then go to the Wordfence options page and reenable Live Traffic there. Wordfence does work with %1$s, however Live Traffic will be disabled and the Wordfence firewall will also count less hits per visitor because of the %1$s caching function. All other functions should work correctly."
 msgstr ""
 
 #. translators: File path.
-#: lib/wordfenceClass.php:7154
+#: lib/wordfenceClass.php:7265
 #, php-format
 msgid "The file <code>%s</code> was restored successfully."
 msgstr ""
 
-#: lib/wordfenceClass.php:7159
+#: lib/wordfenceClass.php:7270
 msgid "There was an error restoring the file."
 msgstr ""
 
-#: lib/wordfenceClass.php:7169
-#: lib/wordfenceClass.php:7192
+#: lib/wordfenceClass.php:7280
+#: lib/wordfenceClass.php:7303
 msgid "Return to scan results"
 msgstr ""
 
 #. translators: File path.
-#: lib/wordfenceClass.php:7178
+#: lib/wordfenceClass.php:7289
 #, php-format
 msgid "The file <code>%s</code> was deleted successfully."
 msgstr ""
 
-#: lib/wordfenceClass.php:7182
+#: lib/wordfenceClass.php:7293
 msgid "There was an error deleting the file."
 msgstr ""
 
 #. translators: IP address.
-#: lib/wordfenceClass.php:7287
+#: lib/wordfenceClass.php:7398
 #, php-format
 msgid ""
 "User IP: %s\n"
@@ -12786,219 +12792,219 @@ msgid ""
 msgstr ""
 
 #. translators: Domain name.
-#: lib/wordfenceClass.php:7290
+#: lib/wordfenceClass.php:7401
 #, php-format
 msgid ""
 "User hostname: %s\n"
 ""
 msgstr ""
 
-#: lib/wordfenceClass.php:7294
+#: lib/wordfenceClass.php:7405
 msgid "User location: "
 msgstr ""
 
-#: lib/wordfenceClass.php:7321
+#: lib/wordfenceClass.php:7432
 msgid "Wordfence Alert"
 msgstr ""
 
-#: lib/wordfenceClass.php:7323
+#: lib/wordfenceClass.php:7434
 msgid "Email Limit Reached"
 msgstr ""
 
 #. translators: %d: maximum alerts per hour
-#: lib/wordfenceClass.php:7324
+#: lib/wordfenceClass.php:7435
 #, php-format
 msgid "Wordfence is configured to send no more than %d alert(s) each hour. That limit has been reached and no further emails will be sent this hour."
 msgstr ""
 
 #. translators: URL to the WordPress admin panel.
-#: lib/wordfenceClass.php:7341
+#: lib/wordfenceClass.php:7452
 #, php-format
 msgid "No longer an administrator for this site? Click here to stop receiving security alerts: %s"
 msgstr ""
 
-#: lib/wordfenceClass.php:7382
+#: lib/wordfenceClass.php:7493
 msgid "The IP you provided must be in dotted quad notation or use ranges with square brackets. e.g. 10.11.12.13 or 10.11.12.[1-50]"
 msgstr ""
 
-#: lib/wordfenceClass.php:7401
+#: lib/wordfenceClass.php:7512
 msgid "Invalid email address provided"
 msgstr ""
 
-#: lib/wordfenceClass.php:7406
+#: lib/wordfenceClass.php:7517
 msgid "Test email sent successfully"
 msgstr ""
 
-#: lib/wordfenceClass.php:7407
+#: lib/wordfenceClass.php:7518
 msgid "Test email failed to send"
 msgstr ""
 
 #. translators: Localized date range.
-#: lib/wordfenceClass.php:7426
+#: lib/wordfenceClass.php:7537
 #, php-format
 msgid "Wordfence activity in the past %s"
 msgstr ""
 
-#: lib/wordfenceClass.php:7466
-#: lib/wordfenceClass.php:7470
-#: lib/wordfenceClass.php:7501
-#: lib/wordfenceClass.php:7528
-#: lib/wordfenceClass.php:7532
+#: lib/wordfenceClass.php:7577
+#: lib/wordfenceClass.php:7581
+#: lib/wordfenceClass.php:7612
+#: lib/wordfenceClass.php:7639
+#: lib/wordfenceClass.php:7643
 msgid "We could not find that user in the database."
 msgstr ""
 
-#: lib/wordfenceClass.php:7474
+#: lib/wordfenceClass.php:7585
 msgid "This user's email is the network admin email. It will need to be changed before deleting this user."
 msgstr ""
 
-#: lib/wordfenceClass.php:7524
+#: lib/wordfenceClass.php:7635
 msgid "We could not find that issue in the database."
 msgstr ""
 
-#: lib/wordfenceClass.php:7567
+#: lib/wordfenceClass.php:7678
 msgid "Wordfence could not find your .htaccess file."
 msgstr ""
 
-#: lib/wordfenceClass.php:7583
+#: lib/wordfenceClass.php:7694
 msgid "Updating the .htaccess did not fix the issue. You may need to add <code>Options -Indexes</code> to your httpd.conf if using Apache, or find documentation on how to disable directory listing for your web server."
 msgstr ""
 
-#: lib/wordfenceClass.php:7589
+#: lib/wordfenceClass.php:7700
 msgid "There was an error writing to your .htaccess file."
 msgstr ""
 
-#: lib/wordfenceClass.php:7668
+#: lib/wordfenceClass.php:7779
 msgid "Required parameters not sent."
 msgstr ""
 
-#: lib/wordfenceClass.php:7873
+#: lib/wordfenceClass.php:7984
 msgid "Allowlisted via Live Traffic"
 msgstr ""
 
-#: lib/wordfenceClass.php:7980
-#: lib/wordfenceClass.php:8061
+#: lib/wordfenceClass.php:8091
+#: lib/wordfenceClass.php:8172
 msgid "A valid server configuration was not provided."
 msgstr ""
 
-#: lib/wordfenceClass.php:8147
+#: lib/wordfenceClass.php:8258
 msgid "Extended Protection Mode has not been disabled. This may be because <code>auto_prepend_file</code> is configured somewhere else or the value is still cached by PHP."
 msgstr ""
 
 #. translators: 1. Number of attacks/blocks. 2. Time since.
-#: lib/wordfenceClass.php:8384
+#: lib/wordfenceClass.php:8511
 #, php-format
 msgid "The Wordfence Web Application Firewall has blocked %1$d attacks over the last %2$s."
 msgstr ""
 
-#: lib/wordfenceClass.php:8389
+#: lib/wordfenceClass.php:8516
 msgid "Wordfence is blocking these attacks, and we're sending this notice to make you aware that there is a higher volume of the attacks than usual. Additionally, the Wordfence Real-Time IP Blocklist can block known attackers' IP addresses automatically for Premium users, including any probing requests that may not be malicious on their own. All Wordfence users can also opt to block the attacking IPs manually if desired. As always, be sure to watch your scan results and keep your plugins, themes and WordPress core version updated."
 msgstr ""
 
-#: lib/wordfenceClass.php:8391
+#: lib/wordfenceClass.php:8518
 msgid "Learn more about Wordfence settings here:"
 msgstr ""
 
-#: lib/wordfenceClass.php:8393
+#: lib/wordfenceClass.php:8520
 msgid "Below is a sample of these recent attacks:"
 msgstr ""
 
 #. translators: Dashboard URL
-#: lib/wordfenceClass.php:9054
+#: lib/wordfenceClass.php:9204
 #, php-format
 msgid "An error was detected with this site's configuration that is preventing a successful connection to Wordfence Central. Disconnecting from Central <a href=\"%s\">on the Wordfence Dashboard</a> and reconnecting may resolve it. If the issue persists, please contact Wordfence support."
 msgstr ""
 
 #. translators: %d maximum alerts per hour
-#: lib/wordfenceClass.php:9065
+#: lib/wordfenceClass.php:9215
 #, php-format
 msgid "The rate limit for alert emails of %d alert(s) per hour from Wordfence has been reached. No alerts will be sent for the remainder of the hour."
 msgstr ""
 
-#: lib/wordfenceClass.php:9071
+#: lib/wordfenceClass.php:9221
 msgid "To make your site as secure as possible, take a moment to optimize the Wordfence Web Application Firewall:"
 msgstr ""
 
-#: lib/wordfenceClass.php:9074
+#: lib/wordfenceClass.php:9224
 msgid "Optimizing the Wordfence Web Application Firewall may not be possible in the current environment. Some firewall rules cannot offer full protection on your hosting platform, but many will still work. You can attempt to configure the firewall if you believe the platform has been misidentified."
 msgstr ""
 
-#: lib/wordfenceClass.php:9076
+#: lib/wordfenceClass.php:9226
 msgid "Click here to configure"
 msgstr ""
 
 #. translators: Help URL.
-#: lib/wordfenceClass.php:9092
+#: lib/wordfenceClass.php:9242
 #, php-format
 msgid "The Wordfence Assistant plugin is currently installed. It should only be retained during use and should be removed once it's no longer needed. <a href=\"%s\" target=\"_blank\">Click here to learn more.</a>"
 msgstr ""
 
-#: lib/wordfenceClass.php:9108
+#: lib/wordfenceClass.php:9258
 msgid "The update was successful!"
 msgstr ""
 
-#: lib/wordfenceClass.php:9255
+#: lib/wordfenceClass.php:9405
 msgid "Auth grant is invalid."
 msgstr ""
 
-#: lib/wordfenceClass.php:9273
-#: lib/wordfenceClass.php:9362
+#: lib/wordfenceClass.php:9423
+#: lib/wordfenceClass.php:9512
 msgid "Internal error when connecting to Wordfence Central (see server error log)"
 msgstr ""
 
 #. translators: Error message.
-#: lib/wordfenceClass.php:9284
+#: lib/wordfenceClass.php:9434
 #, php-format
 msgid "Invalid response from Wordfence Central: %s"
 msgstr ""
 
 #. translators: JSON property.
-#: lib/wordfenceClass.php:9290
-#: lib/wordfenceClass.php:9303
+#: lib/wordfenceClass.php:9440
+#: lib/wordfenceClass.php:9453
 #, php-format
 msgid "Invalid response from Wordfence Central. Parameter %s not found in response."
 msgstr ""
 
-#: lib/wordfenceClass.php:9332
-#: lib/wordfenceClass.php:9513
+#: lib/wordfenceClass.php:9482
+#: lib/wordfenceClass.php:9663
 msgid "Access token not found."
 msgstr ""
 
-#: lib/wordfenceClass.php:9391
-#: lib/wordfenceClass.php:9473
+#: lib/wordfenceClass.php:9541
+#: lib/wordfenceClass.php:9623
 msgid "Invalid response from Wordfence Central."
 msgstr ""
 
-#: lib/wordfenceClass.php:9449
+#: lib/wordfenceClass.php:9599
 msgid "Auth grant not found."
 msgstr ""
 
 #. translators: site URL
-#: lib/wordfenceClass.php:9555
+#: lib/wordfenceClass.php:9705
 #, php-format
 msgid "The current site URL does not match the Wordfence Central connection information. Local connection information has been removed, but %s is still registered in Wordfence Central."
 msgstr ""
 
-#: lib/wordfenceClass.php:9561
+#: lib/wordfenceClass.php:9711
 msgid "Unable to communicate with Wordfence Central"
 msgstr ""
 
-#: lib/wordfenceClass.php:9779
+#: lib/wordfenceClass.php:9929
 msgid "We were unable to create the <code>wordfence-waf.php</code> file in the root of the WordPress installation. It's possible WordPress cannot write to the <code>wordfence-waf.php</code> file because of file permissions. Please verify the permissions are correct and retry the installation."
 msgstr ""
 
-#: lib/wordfenceClass.php:9871
-#: lib/wordfenceClass.php:9942
+#: lib/wordfenceClass.php:10021
+#: lib/wordfenceClass.php:10092
 msgid "We were unable to make changes to the .htaccess file. It's possible WordPress cannot write to the .htaccess file because of file permissions, which may have been set by another security plugin, or you may have set them manually. Please verify the permissions allow the web server to write to the file, and retry the installation."
 msgstr ""
 
 #. translators: File path.
-#: lib/wordfenceClass.php:9912
-#: lib/wordfenceClass.php:9960
+#: lib/wordfenceClass.php:10062
+#: lib/wordfenceClass.php:10110
 #, php-format
 msgid "We were unable to make changes to the %1$s file. It's possible WordPress cannot write to the %1$s file because of file permissions. Please verify the permissions are correct and retry the installation."
 msgstr ""
 
-#: lib/wordfenceClass.php:9976
+#: lib/wordfenceClass.php:10126
 msgid "We were unable to remove the <code>wordfence-waf.php</code> file in the root of the WordPress installation. It's possible WordPress cannot remove the <code>wordfence-waf.php</code> file because of file permissions. Please verify the permissions are correct and retry the removal."
 msgstr ""
 
@@ -13930,28 +13936,28 @@ msgid "<html><body><p>You do not currently have a passkey active on your account
 msgstr ""
 
 #. translators: site url
-#: modules/login-security/classes/controller/ajax.php:807
+#: modules/login-security/classes/controller/ajax.php:810
 #, php-format
 msgid "2FA will soon be required on %s"
 msgstr ""
 
 #. translators: 1. Date; 2. Configuration URL
-#: modules/login-security/classes/controller/ajax.php:811
+#: modules/login-security/classes/controller/ajax.php:814
 #, php-format
 msgid "<html><body><p>You do not currently have two-factor authentication active on your account, which will be required beginning %1$s.</p><p><a href=\"%2$s\">Configure 2FA</a></p></body></html>"
 msgstr ""
 
-#: modules/login-security/classes/controller/ajax.php:826
+#: modules/login-security/classes/controller/ajax.php:829
 msgid "No users currently exist with the selected role."
 msgstr ""
 
-#: modules/login-security/classes/controller/ajax.php:829
+#: modules/login-security/classes/controller/ajax.php:832
 msgid "All users with the selected role already have additional authentication activated or have been locked out."
 msgstr ""
 
 #. translators: number of users
-#: modules/login-security/classes/controller/ajax.php:833
-#: modules/login-security/classes/controller/ajax.php:839
+#: modules/login-security/classes/controller/ajax.php:836
+#: modules/login-security/classes/controller/ajax.php:842
 #, php-format
 msgid "A reminder to activate additional authentication was sent to %d user."
 msgid_plural "A reminder to activate additional authentication was sent to %d users."
@@ -13959,7 +13965,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: number of users
-#: modules/login-security/classes/controller/ajax.php:835
+#: modules/login-security/classes/controller/ajax.php:838
 #, php-format
 msgid "It failed sending to %d user. Failures typically occur because of a missing or invalid email address."
 msgid_plural "It failed sending to %d users. Failures typically occur because of a missing or invalid email address."
@@ -13967,28 +13973,28 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: number of users
-#: modules/login-security/classes/controller/ajax.php:841
+#: modules/login-security/classes/controller/ajax.php:844
 #, php-format
 msgid "A reminder to activate additional authentication failed sending to %d user."
 msgid_plural "A reminder to activate additional authentication failed sending to %d users."
 msgstr[0] ""
 msgstr[1] ""
 
-#: modules/login-security/classes/controller/ajax.php:886
-#: modules/login-security/classes/controller/ajax.php:900
+#: modules/login-security/classes/controller/ajax.php:889
+#: modules/login-security/classes/controller/ajax.php:903
 msgid "Invalid user specified"
 msgstr ""
 
-#: modules/login-security/classes/controller/ajax.php:888
+#: modules/login-security/classes/controller/ajax.php:891
 msgid "Invalid grace period override"
 msgstr ""
 
-#: modules/login-security/classes/controller/ajax.php:893
+#: modules/login-security/classes/controller/ajax.php:896
 msgid "Failed to reset grace period"
 msgstr ""
 
-#: modules/login-security/classes/controller/ajax.php:919
-#: modules/login-security/classes/controller/ajax.php:928
+#: modules/login-security/classes/controller/ajax.php:922
+#: modules/login-security/classes/controller/ajax.php:931
 msgid "Unable to dismiss notice"
 msgstr ""
 
@@ -14006,8 +14012,8 @@ msgid "(probably a human)"
 msgstr ""
 
 #: modules/login-security/classes/controller/javascript.php:31
-#: modules/login-security/classes/controller/wordfencels.php:1763
-#: modules/login-security/classes/controller/wordfencels.php:1823
+#: modules/login-security/classes/controller/wordfencels.php:1764
+#: modules/login-security/classes/controller/wordfencels.php:1824
 msgid "2FA"
 msgstr ""
 
@@ -14365,7 +14371,7 @@ msgid "<strong>Before requiring passkeys:</strong> Make sure users have a backup
 msgstr ""
 
 #: modules/login-security/classes/controller/javascript.php:127
-#: modules/login-security/classes/controller/wordfencels.php:1724
+#: modules/login-security/classes/controller/wordfencels.php:1725
 #: modules/login-security/views/manage/grace-period.php:25
 msgid "Grace Period"
 msgstr ""
@@ -14638,7 +14644,7 @@ msgid "Passkey settings will be added here."
 msgstr ""
 
 #: modules/login-security/classes/controller/javascript.php:193
-#: modules/login-security/classes/controller/wordfencels.php:1795
+#: modules/login-security/classes/controller/wordfencels.php:1796
 msgid "Passkeys"
 msgstr ""
 
@@ -14885,7 +14891,7 @@ msgstr ""
 #: modules/login-security/classes/controller/javascript.php:351
 #: modules/login-security/classes/controller/javascript.php:360
 #: modules/login-security/classes/controller/javascript.php:398
-#: modules/login-security/classes/controller/wordfencels.php:1720
+#: modules/login-security/classes/controller/wordfencels.php:1721
 msgid "Super Administrator"
 msgstr ""
 
@@ -15306,10 +15312,10 @@ msgstr ""
 
 #. translators: Username
 #: modules/login-security/classes/controller/users.php:1154
-#: modules/login-security/classes/controller/wordfencels.php:1670
-#: modules/login-security/classes/controller/wordfencels.php:1673
-#: modules/login-security/classes/controller/wordfencels.php:1707
+#: modules/login-security/classes/controller/wordfencels.php:1671
+#: modules/login-security/classes/controller/wordfencels.php:1674
 #: modules/login-security/classes/controller/wordfencels.php:1708
+#: modules/login-security/classes/controller/wordfencels.php:1709
 msgid "Login Security"
 msgstr ""
 
@@ -15640,132 +15646,132 @@ msgid "<strong>LOGIN BLOCKED</strong>: Additional authentication is required to 
 msgstr ""
 
 #. translators: 1. Date; 2. Configuration URL
-#: modules/login-security/classes/controller/wordfencels.php:1542
+#: modules/login-security/classes/controller/wordfencels.php:1543
 #, php-format
 msgid "You do not currently have two-factor authentication active on your account, which will be required beginning %1$s. <a href=\"%2$s\">Configure 2FA</a>"
 msgstr ""
 
 #. translators: 1. Date; 2. Configuration URL
-#: modules/login-security/classes/controller/wordfencels.php:1550
+#: modules/login-security/classes/controller/wordfencels.php:1551
 #, php-format
 msgid "You do not currently have a passkey active on your account, which will be required beginning %1$s. <a href=\"%2$s\">Add a Passkey</a>"
 msgstr ""
 
 #. translators: 1. Date; 2. Configuration URL
-#: modules/login-security/classes/controller/wordfencels.php:1558
+#: modules/login-security/classes/controller/wordfencels.php:1559
 #, php-format
 msgid "You do not currently have additional authentication active on your account, which will be required beginning %1$s. <a href=\"%2$s\">Configure Authentication</a>"
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1607
+#: modules/login-security/classes/controller/wordfencels.php:1608
 msgid "Email verification succeeded. Please continue logging in."
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1610
+#: modules/login-security/classes/controller/wordfencels.php:1611
 msgid "Email verification invalid or expired. Please try again."
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1710
-#: modules/login-security/classes/controller/wordfencels.php:1766
+#: modules/login-security/classes/controller/wordfencels.php:1711
+#: modules/login-security/classes/controller/wordfencels.php:1767
 #: modules/login-security/views/page/manage.php:35
 #: modules/login-security/views/page/passkey.php:46
 #: modules/login-security/views/page/permission-denied.php:6
 msgid "Permission Denied"
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1711
+#: modules/login-security/classes/controller/wordfencels.php:1712
 #: modules/login-security/views/page/manage.php:36
 #: modules/login-security/views/page/passkey.php:47
 msgid "You are not allowed to view or edit that user."
 msgstr ""
 
 #. translators: User count
-#: modules/login-security/classes/controller/wordfencels.php:1745
+#: modules/login-security/classes/controller/wordfencels.php:1746
 #, php-format
 msgid "Users without 2FA active (%s)"
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1764
-#: modules/login-security/classes/controller/wordfencels.php:1827
+#: modules/login-security/classes/controller/wordfencels.php:1765
+#: modules/login-security/classes/controller/wordfencels.php:1828
 msgid "Learn more<span class=\"wfls-hidden-xs\"> about Two-Factor Authentication</span>"
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1767
+#: modules/login-security/classes/controller/wordfencels.php:1768
 msgid "You are not allowed to view or edit users for this role."
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1785
+#: modules/login-security/classes/controller/wordfencels.php:1786
 msgid "(you)"
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1795
+#: modules/login-security/classes/controller/wordfencels.php:1796
 msgid "My Passkeys"
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1799
+#: modules/login-security/classes/controller/wordfencels.php:1800
 msgid "Learn more<span class=\"wfls-hidden-xs\"> about passkeys</span>"
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1800
+#: modules/login-security/classes/controller/wordfencels.php:1801
 #: modules/login-security/views/passkey/manage.php:43
 msgid "Passkeys let you sign in securely using your fingerprint, face, device PIN, or password."
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1823
 #: modules/login-security/classes/controller/wordfencels.php:1824
+#: modules/login-security/classes/controller/wordfencels.php:1825
 msgid "My 2FA"
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1828
+#: modules/login-security/classes/controller/wordfencels.php:1829
 msgid "Protect password sign-in with two-factor authentication."
 msgstr ""
 
 #. translators: Support URL
-#: modules/login-security/classes/controller/wordfencels.php:1829
+#: modules/login-security/classes/controller/wordfencels.php:1830
 #, php-format
 msgid "Works with Google Authenticator, FreeOTP, Authy, and other TOTP-compatible apps. <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">View tested apps</a>"
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1847
+#: modules/login-security/classes/controller/wordfencels.php:1848
 #: views/common/section-title.php:38
 msgid "Settings"
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1848
+#: modules/login-security/classes/controller/wordfencels.php:1849
 msgid "Login Security Settings"
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1848
+#: modules/login-security/classes/controller/wordfencels.php:1849
 msgid "Learn more<span class=\"wfls-hidden-xs\"> about Login Security</span>"
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1849
+#: modules/login-security/classes/controller/wordfencels.php:1850
 msgid "Control how users sign in and which authentication methods are required."
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1881
+#: modules/login-security/classes/controller/wordfencels.php:1882
 msgid "<strong>REGISTRATION ATTEMPT BLOCKED</strong>: This site requires a security token created when the page loads for all registration attempts. Please ensure JavaScript is enabled and try again."
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1888
+#: modules/login-security/classes/controller/wordfencels.php:1889
 msgid "<strong>REGISTRATION ATTEMPT BLOCKED</strong>: The security token for the login attempt was invalid or expired. Please reload the page and try again."
 msgstr ""
 
 #. translators: Security token
-#: modules/login-security/classes/controller/wordfencels.php:1904
+#: modules/login-security/classes/controller/wordfencels.php:1905
 #, php-format
 msgid "<strong>REGISTRATION BLOCKED</strong>: The registration request was blocked because it was flagged as spam. Please try again or <a href=\"#\" class=\"wfls-registration-captcha-contact\" data-token=\"%s\">contact the site owner</a> for help."
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1907
+#: modules/login-security/classes/controller/wordfencels.php:1908
 msgid "<strong>REGISTRATION BLOCKED</strong>: The registration request was blocked because it was flagged as spam. Please try again or contact the site owner for help."
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1978
+#: modules/login-security/classes/controller/wordfencels.php:1979
 msgid "Wordfence Passkeys"
 msgstr ""
 
-#: modules/login-security/classes/controller/wordfencels.php:1981
+#: modules/login-security/classes/controller/wordfencels.php:1982
 msgid "Wordfence 2FA"
 msgstr ""
 

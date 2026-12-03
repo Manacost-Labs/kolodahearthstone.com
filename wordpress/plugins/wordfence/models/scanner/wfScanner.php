@@ -1322,7 +1322,7 @@ class wfScanner {
 						$scanTime = $periodStart + $dayNumber * 86400 + $hourNumber * 3600 + wfWAFUtils::random_int(0, 3600);
 						wordfence::status(4, 'info', sprintf(
 							/* translators: 1. Day of week. 2. Hour of day. 3. Localized date. */
-							__('Scheduled time for day %1$s hour %2$s is: %3$s', 'wordfence'),
+							wfI18n::__('Scheduled time for day %1$s hour %2$s is: %3$s', 'wordfence'),
 							$dayNumber,
 							$hourNumber,
 							wfUtils::formatLocalTime('l jS \of F Y h:i:s A P', $scanTime)

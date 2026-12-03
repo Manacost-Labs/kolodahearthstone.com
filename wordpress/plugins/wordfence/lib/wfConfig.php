@@ -511,7 +511,9 @@ class wfConfig {
 			wordfence::status(1, 'error', $msg);
 			return;
 		}
-		
+		if ($key === 'blockCustomText') {
+			$val = wp_strip_all_tags($val);
+		}
 		
 		self::_handleActionHooks($key, $val);
 
@@ -1403,6 +1405,174 @@ Options -ExecCGI
 	}
 
 	/**
+	 * Resolve a core option's localized label, using its parent control for subordinate selections.
+	 *
+	 * @param string $key Configuration option key.
+	 * @return string Localized label, or the original key when no label is known.
+	 */
+	public static function getOptionLabel($key) {
+		$aliases = array(
+			'alertOn_severityLevel' => 'alertOn_scanIssues',
+			'email_summary_interval' => 'email_summary_enabled',
+			'loginSec_breachPasswds' => 'loginSec_breachPasswds_enabled',
+			'loginSec_strongPasswds' => 'loginSec_strongPasswds_enabled',
+			'max404Crawlers_action' => 'max404Crawlers',
+			'max404Humans_action' => 'max404Humans',
+			'maxGlobalRequests_action' => 'maxGlobalRequests',
+			'maxRequestsCrawlers_action' => 'maxRequestsCrawlers',
+			'maxRequestsHumans_action' => 'maxRequestsHumans'
+		);
+		if (isset($aliases[$key])) {
+			$key = $aliases[$key];
+		}
+		$labels = self::getOptionLabels();
+		return isset($labels[$key]) ? $labels[$key] : $key;
+	}
+
+	/**
+	 * Return core option labels shared by option search and dropdown validation after init.
+	 * Module search entries are merged by the JavaScript bridge; aliases stay out of search results.
+	 *
+	 * @return array Configuration option keys mapped to labels in the current WordPress locale.
+	 */
+	public static function getOptionLabels() {
+		return array(
+			'apiKey' => __('License Key', 'wordfence'),
+			'displayTopLevelOptions' => __('Display All Options menu item', 'wordfence'),
+			'displayTopLevelBlocking' => __('Display Blocking menu item', 'wordfence'),
+			'displayTopLevelLiveTraffic' => __('Display Live Traffic menu item', 'wordfence'),
+			'displayTopLevelAuditLog' => __('Display Audit Log menu item', 'wordfence'),
+			'autoUpdate' => __('Update Wordfence automatically when a new version is released?', 'wordfence'),
+			'alertEmails' => __('Where to email alerts', 'wordfence'),
+			'howGetIPs' => __('How does Wordfence get IPs', 'wordfence'),
+			'howGetIPs_trusted_proxies' => __('Trusted Proxies', 'wordfence'),
+			'enableRemoteIpLookup' => __('Look up visitor IP locations via Wordfence servers', 'wordfence'),
+			'other_hideWPVersion' => __('Hide WordPress version', 'wordfence'),
+			'disableCodeExecutionUploads' => __('Disable Code Execution for Uploads directory', 'wordfence'),
+			'liveActivityPauseEnabled' => __('Pause live updates when window loses focus', 'wordfence'),
+			'actUpdateInterval' => __('Update interval in seconds', 'wordfence'),
+			'other_bypassLitespeedNoabort' => __('Bypass the LiteSpeed "noabort" check', 'wordfence'),
+			'deleteTablesOnDeact' => __('Delete Wordfence tables and data on deactivation', 'wordfence'),
+			'notification_updatesNeeded' => __('Updates Needed (Plugin, Theme, or Core)', 'wordfence'),
+			'notification_securityAlerts' => __('Security Alerts', 'wordfence'),
+			'notification_promotions' => __('Promotions', 'wordfence'),
+			'notification_blogHighlights' => __('Blog Highlights', 'wordfence'),
+			'notification_productUpdates' => __('Product Updates', 'wordfence'),
+			'notification_scanStatus' => __('Scan Status', 'wordfence'),
+			'alertOn_update' => __('Email me when Wordfence is automatically updated', 'wordfence'),
+			'alertOn_wordfenceDeactivated' => __('Email me if Wordfence is deactivated', 'wordfence'),
+			'alertOn_wafDeactivated' => __('Email me if the Wordfence Web Application Firewall is turned off', 'wordfence'),
+			'alertOn_scanIssues' => __('Alert me with scan results of this severity level or greater', 'wordfence'),
+			'alertOn_block' => __('Alert when an IP address is blocked', 'wordfence'),
+			'alertOn_loginLockout' => __('Alert when someone is locked out from login', 'wordfence'),
+			'alertOn_lostPasswdForm' => __('Alert when the "lost password" form is used for a valid user', 'wordfence'),
+			'alertOn_adminLogin' => __('Alert me when someone with administrator access signs in', 'wordfence'),
+			'alertOn_firstAdminLoginOnly' => __('Only alert me when that administrator signs in from a new device', 'wordfence'),
+			'alertOn_nonAdminLogin' => __('Alert me when a non-admin user signs in', 'wordfence'),
+			'alertOn_firstNonAdminLoginOnly' => __('Only alert me when that user signs in from a new device', 'wordfence'),
+			'wafAlertOnAttacks' => __('Alert me when there\'s a large increase in attacks detected on my site', 'wordfence'),
+			'wafAlertThreshold' => __('Number of attacks before sending an alert', 'wordfence'),
+			'wafAlertInterval' => __('Attack counting window (minutes)', 'wordfence'),
+			'alert_maxHourly' => __('Maximum email alerts to send per hour', 'wordfence'),
+			'email_summary_enabled' => __('Enable email summary', 'wordfence'),
+			'email_summary_excluded_directories' => __('List of directories to exclude from recently modified file list', 'wordfence'),
+			'email_summary_dashboard_widget_enabled' => __('Enable activity report widget on the WordPress dashboard', 'wordfence'),
+			'security_news_wp_enabled' => __('Enable security news on the WordPress dashboard', 'wordfence'),
+			'security_news_wp_layout' => __('WordPress security news layout', 'wordfence'),
+			'security_news_wf_enabled' => __('Enable security news on the Wordfence dashboard', 'wordfence'),
+			'security_news_wf_layout' => __('Wordfence security news layout', 'wordfence'),
+
+			'wafStatus' => __('Web Application Firewall Status', 'wordfence'),
+			'protectionMode' => __('Web Application Firewall Protection Level', 'wordfence'),
+			'disableWAFBlacklistBlocking' => __('Real-Time IP Blocklist', 'wordfence'),
+			'disableWAFIPBlocking' => __('Delay IP and Country blocking until after WordPress and plugins have loaded (only process firewall rules early)', 'wordfence'),
+			'whitelisted' => __('Allowlisted IP addresses that bypass all rules', 'wordfence'),
+			'whitelistedServices' => __('Allowlisted services', 'wordfence'),
+			'bannedURLs' => __('Immediately block IPs that access these URLs', 'wordfence'),
+			'wafAlertWhitelist' => __('Ignored IP addresses for Wordfence Web Application Firewall alerting', 'wordfence'),
+			'wafRules' => __('Web Application Firewall Rules', 'wordfence'),
+			'loginSecurityEnabled' => __('Enable brute force protection', 'wordfence'),
+			'loginSec_maxFailures' => __('Lock out after how many login failures', 'wordfence'),
+			'loginSec_maxForgotPasswd' => __('Lock out after how many forgot password attempts', 'wordfence'),
+			'loginSec_countFailMins' => __('Count failures over what time period', 'wordfence'),
+			'loginSec_lockoutMins' => __('Amount of time a user is locked out', 'wordfence'),
+			'loginSec_lockInvalidUsers' => __('Immediately lock out invalid usernames', 'wordfence'),
+			'loginSec_userBlacklist' => __('Immediately block the IP of users who try to sign in as these usernames', 'wordfence'),
+			'loginSec_strongPasswds_enabled' => __('Enforce strong passwords', 'wordfence'),
+			'loginSec_breachPasswds_enabled' => __('Prevent the use of passwords leaked in data breaches', 'wordfence'),
+			'loginSec_maskLoginErrors' => __('Don\'t let WordPress reveal valid users in login errors', 'wordfence'),
+			'loginSec_blockAdminReg' => __('Prevent users registering "admin" username if it doesn\'t exist', 'wordfence'),
+			'loginSec_disableAuthorScan' => __('Prevent discovery of usernames through "/?author=N" scans, the oEmbed API, the WordPress REST API, and WordPress XML Sitemaps', 'wordfence'),
+			'loginSec_disableApplicationPasswords' => __('Disable WordPress application passwords', 'wordfence'),
+			'other_blockBadPOST' => __('Block IPs who send POST requests with blank User-Agent and Referer', 'wordfence'),
+			'blockCustomText' => __('Custom text shown on block pages', 'wordfence'),
+			'other_pwStrengthOnUpdate' => __('Check password strength on profile update', 'wordfence'),
+			'other_WFNet' => __('Participate in the Real-Time Wordfence Security Network', 'wordfence'),
+			'firewallEnabled' => __('Enable Rate Limiting and Advanced Blocking', 'wordfence'),
+			'neverBlockBG' => __('How should we treat Google\'s crawlers', 'wordfence'),
+			'maxGlobalRequests' => __('If anyone\'s requests exceed', 'wordfence'),
+			'maxRequestsCrawlers' => __('If a crawler\'s page views exceed', 'wordfence'),
+			'max404Crawlers' => __('If a crawler\'s pages not found (404s) exceed', 'wordfence'),
+			'maxRequestsHumans' => __('If a human\'s page views exceed', 'wordfence'),
+			'max404Humans' => __('If a human\'s pages not found (404s) exceed', 'wordfence'),
+			'blockedTime' => __('How long is an IP address blocked when it breaks a rule', 'wordfence'),
+			'allowed404s' => __('Allowlisted 404 URLs', 'wordfence'),
+			'wafWhitelist' => __('Web Application Firewall Allowlisted URLs', 'wordfence'),
+			'ajaxWatcherDisabled_front' => __('Monitor background requests from an administrator\'s web browser for false positives (Front-end Website)', 'wordfence'),
+			'ajaxWatcherDisabled_admin' => __('Monitor background requests from an administrator\'s web browser for false positives (Admin Panel)', 'wordfence'),
+			'cbl_action' => __('What to do when we block someone visiting from a blocked country', 'wordfence'),
+			'cbl_redirURL' => __('URL to redirect blocked countries to', 'wordfence'),
+			'cbl_loggedInBlocked' => __('Block countries even if they are logged in', 'wordfence'),
+			'cbl_bypassRedirURL' => __('If user from a blocked country hits the relative URL ____ then redirect that user to ____ and set a cookie that will bypass all country blocking', 'wordfence'),
+			'cbl_bypassViewURL' => __('If user who is allowed to access the site views the relative URL ____ then set a cookie that will bypass country blocking in future in case that user hits the site from a blocked country', 'wordfence'),
+			'scheduledScansEnabled' => __('Schedule Wordfence Scans', 'wordfence'),
+			'scanType' => __('Scan Type', 'wordfence'),
+			'scansEnabled_checkGSB' => __('Check if this website is on a domain blocklist', 'wordfence'),
+			'spamvertizeCheck' => __('Check if this website is being &quot;Spamvertised&quot;', 'wordfence'),
+			'checkSpamIP' => __('Check if this website IP is generating spam', 'wordfence'),
+			'scansEnabled_checkHowGetIPs' => __('Scan for misconfigured How does Wordfence get IPs', 'wordfence'),
+			'scansEnabled_checkReadableConfig' => __('Scan for publicly accessible configuration, backup, or log files', 'wordfence'),
+			'scansEnabled_suspectedFiles' => __('Scan for publicly accessible quarantined files', 'wordfence'),
+			'scansEnabled_core' => __('Scan core files against repository versions for changes', 'wordfence'),
+			'scansEnabled_themes' => __('Scan theme files against repository versions for changes', 'wordfence'),
+			'scansEnabled_plugins' => __('Scan plugin files against repository versions for changes', 'wordfence'),
+			'scansEnabled_coreUnknown' => __('Scan wp-admin and wp-includes for files not bundled with WordPress', 'wordfence'),
+			'scansEnabled_malware' => __('Scan for signatures of known malicious files', 'wordfence'),
+			'scansEnabled_fileContents' => __('Scan file contents for backdoors, trojans and suspicious code', 'wordfence'),
+			'scansEnabled_fileContentsGSB' => __('Scan file contents for malicious URLs', 'wordfence'),
+			'scansEnabled_posts' => __('Scan posts for known dangerous URLs and suspicious content', 'wordfence'),
+			'scansEnabled_comments' => __('Scan comments for known dangerous URLs and suspicious content', 'wordfence'),
+			'scansEnabled_suspiciousOptions' => __('Scan WordPress core, plugin, and theme options for known dangerous URLs and suspicious content', 'wordfence'),
+			'scansEnabled_oldVersions' => __('Scan for out of date, abandoned, and vulnerable plugins, themes, and WordPress versions', 'wordfence'),
+			'scansEnabled_suspiciousAdminUsers' => __('Scan for suspicious admin users created outside of WordPress', 'wordfence'),
+			'scansEnabled_passwds' => __('Check the strength of passwords', 'wordfence'),
+			'scansEnabled_diskSpace' => __('Monitor disk space', 'wordfence'),
+			'scansEnabled_wafStatus' => __('Monitor Web Application Firewall status', 'wordfence'),
+			'other_scanOutside' => __('Scan files outside your WordPress installation', 'wordfence'),
+			'scansEnabled_scanImages' => __('Scan images, binary, and other files as if they were executable', 'wordfence'),
+			'lowResourceScansEnabled' => __('Use low resource scanning (reduces server load by lengthening the scan duration)', 'wordfence'),
+			'scan_maxIssues' => __('Limit the number of issues sent in the scan results email', 'wordfence'),
+			'scan_maxDuration' => __('Time limit that a scan can run in seconds', 'wordfence'),
+			'maxMem' => __('How much memory should Wordfence request when scanning', 'wordfence'),
+			'maxExecutionTime' => __('Maximum execution time for each scan stage', 'wordfence'),
+			'scan_exclude' => __('Exclude files from scan that match these wildcard patterns', 'wordfence'),
+			'scan_include_extra' => __('Additional scan signatures', 'wordfence'),
+			'scan_force_ipv4_start' => __('Use only IPv4 to start scans', 'wordfence'),
+			'scan_max_resume_attempts' => __('Maximum number of attempts to resume each scan stage', 'wordfence'),
+			'liveTrafficEnabled' => __('Traffic logging mode (Live Traffic)', 'wordfence'),
+			'liveTraf_ignorePublishers' => __('Don\'t log signed-in users with publishing access', 'wordfence'),
+			'liveTraf_ignoreUsers' => __('List of comma separated usernames to ignore', 'wordfence'),
+			'liveTraf_ignoreIPs' => __('List of comma separated IP addresses to ignore', 'wordfence'),
+			'liveTraf_ignoreUA' => __('Browser user-agent to ignore', 'wordfence'),
+			'liveTraf_maxRows' => __('Amount of Live Traffic data to store (number of rows)', 'wordfence'),
+			'liveTraf_maxAge' => __('Maximum days to keep Live Traffic data', 'wordfence'),
+			'auditLogMode' => __('Audit Log logging mode', 'wordfence'),
+			'exportOptions' => __('Export this site\'s Wordfence options for import on another site', 'wordfence'),
+			'importOptions' => __('Import Wordfence options from another site using a token', 'wordfence'),
+		);
+	}
+
+	/**
 	 * Validates the array of configuration changes without applying any. All bounds checks must be performed here.
 	 *
 	 * @param array $changes
@@ -1414,7 +1584,54 @@ Options -ExecCGI
 		$waf = wfWAF::getInstance();
 		$wafConfig = $waf->getStorageEngine();
 		
+		// Backing options for required single-choice controls that use `Multiselect`.
+		$requiredSelections = array(
+			'alertOn_severityLevel',
+			'blockedTime',
+			'cbl_action',
+			'email_summary_interval',
+			'loginSec_breachPasswds',
+			'loginSec_countFailMins',
+			'loginSec_lockoutMins',
+			'loginSec_maxFailures',
+			'loginSec_maxForgotPasswd',
+			'loginSec_strongPasswds',
+			'max404Crawlers',
+			'max404Crawlers_action',
+			'max404Humans',
+			'max404Humans_action',
+			'maxGlobalRequests',
+			'maxGlobalRequests_action',
+			'maxRequestsCrawlers',
+			'maxRequestsCrawlers_action',
+			'maxRequestsHumans',
+			'maxRequestsHumans_action',
+			'neverBlockBG',
+			'scan_max_resume_attempts',
+			'security_news_wf_layout',
+			'security_news_wp_layout',
+			'wafStatus'
+		);
+
 		foreach ($changes as $key => $value) {
+			if (
+				in_array($key, $requiredSelections, true)
+				&& (
+					(!is_string($value) && !is_int($value) && !is_float($value))
+					|| (is_string($value) && trim($value) === '')
+				)
+			) {
+				$errors[] = array(
+					'option' => $key,
+					'error' => sprintf(
+						/* translators: Configuration option name. */
+						__('Please select a value for "%s".', 'wordfence'),
+						self::getOptionLabel($key)
+					)
+				);
+				continue;
+			}
+
 			$checked = false;
 			switch ($key) {
 				case 'security_news_wp_layout':

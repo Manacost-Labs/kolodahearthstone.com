@@ -1537,6 +1537,7 @@ END
 		$pendingMethods = Controller_Users::shared()->required_auth_methods_in_grace_period($user);
 		$configureURL = esc_url((is_multisite() && is_super_admin($user->ID)) ? network_admin_url('admin.php?page=WFLS') : admin_url('admin.php?page=WFLS'));
 		if ($pendingMethods === array(Controller_Users::AUTH_METHOD_2FA)) {
+			$configureURL .= '#top#manage';
 			$message = sprintf(
 				/* translators: 1. Date; 2. Configuration URL */
 				__('You do not currently have two-factor authentication active on your account, which will be required beginning %1$s. <a href="%2$s">Configure 2FA</a>', 'wordfence'),

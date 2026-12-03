@@ -51,7 +51,7 @@
     {
       "slug": "hs-tooltip",
       "status": "active",
-      "version": "1.1.15",
+      "version": "1.1.16",
       "origin": "shared-custom",
       "source": "config/shared-plugin-lock.json"
     },

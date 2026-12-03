@@ -1,5 +1,7 @@
 <?php
 if (!defined('WFWAF_VIEW_RENDERING')) { exit; }
+
+$unlockURL = wfWAFUtils::escapeBlockPageURL(isset($siteURL) && is_string($siteURL) ? rtrim($siteURL, '/') . '/?_wfsf=unlockEmail' : '');
 ?>
 <!DOCTYPE html>
 <html>
@@ -327,15 +329,15 @@ if (!defined('WFWAF_VIEW_RENDERING')) { exit; }
 	<p><?php wfWAFI18n::esc_html_e('If you think you have been blocked in error, contact the owner of this site for assistance.') ?></p>
 <?php if (!empty($customText)): ?>
 	<hr>
-	<div class="medium"><?php echo $customText; ?></div>
+	<div class="medium"><?php echo wfWAFUtils::escapeBlockCustomText($customText); ?></div>
 <?php endif; ?>
 <?php
 $nonce = $waf->createNonce('wf-form');
-if (!empty($siteURL) && !empty($nonce)) : ?>
+if (!empty($unlockURL) && !empty($nonce)) : ?>
 	<hr>
 	<p class="medium"><?php wfWAFI18n::esc_html_e('If you are a WordPress user with administrative privileges on this site, please enter your email address in the box below and click "Send". You will then receive an email that helps you regain access.') ?></p>
 
-	<form method="POST" id="unlock-form" action="#">
+	<form method="POST" id="unlock-form" action="#" data-unlock-url="<?php echo $unlockURL; ?>">
 		<input type="hidden" name="nonce" value="<?php echo $nonce; ?>">
 		<input type="text" size="50" name="email" id="unlock-email" value="" maxlength="255" placeholder="email@example.com">&nbsp;&nbsp;<input type="submit" class="wf-btn wf-btn-default" id="unlock-submit" name="s" value="<?php echo htmlentities(wfWAFI18n::esc_html__('Send Unlock Email'), ENT_QUOTES, 'utf-8') ?>" disabled>
 	</form>
@@ -343,7 +345,7 @@ if (!empty($siteURL) && !empty($nonce)) : ?>
 		(function() {
 			var textfield = document.getElementById('unlock-email');
 			textfield.addEventListener('focus', function() {
-				document.getElementById('unlock-form').action = "<?php echo rtrim($siteURL, '/') . '/'; ?>" + "?_wfsf=unlockEmail";
+				document.getElementById('unlock-form').action = document.getElementById('unlock-form').getAttribute('data-unlock-url');
 				document.getElementById('unlock-submit').disabled = false;
 			});
 		})();

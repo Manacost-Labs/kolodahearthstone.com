@@ -2395,7 +2395,6 @@ END
 			
 			try {
 				$configDefaults = array(
-					'apiKey'         => wfConfig::get('apiKey'),
 					'isPaid'         => !!wfConfig::get('isPaid'),
 					'siteURL'        => $siteurl,
 					'homeURL'        => $homeurl,
@@ -2414,6 +2413,13 @@ END
 					'wordpressThemeVersions' => wfConfig::get_ser('wordpressThemeVersions'),
 					'WPLANG' => get_site_option('WPLANG'),
 				);
+				
+				$apiKeyIsDefault = false;
+				$apiKey = wfConfig::get('apiKey', false, true, $apiKeyIsDefault);
+				if (!$apiKeyIsDefault) {
+					$configDefaults['apiKey'] = $apiKey;
+				}
+
 				if (wfUtils::isAdmin()) {
 					$errorNonceKey = 'errorNonce_' . get_current_user_id();
 					$configDefaults[$errorNonceKey] = wp_create_nonce('wf-waf-error-page'); //Used by the AJAX watcher script
@@ -5868,22 +5874,127 @@ HTML;
 		);
 	}
 
+	/**
+	 * Describe a throwable without exposing paths, messages, or trace arguments.
+	 *
+	 * @param Exception|Throwable $throwable Failure to describe.
+	 * @return string Bounded class and source location.
+	 */
+	private static function summarizeWafThrowable($throwable) {
+		$kind = get_class($throwable);
+		if (strpos($kind, '@anonymous') !== false || strpos($kind, "\0") !== false) {
+			$kind = 'AnonymousThrowable';
+		}
+		$kind = substr(preg_replace('/[^a-zA-Z0-9_\\\\]/', '', $kind), 0, 128);
+		$file = $throwable->getFile();
+		if (strpos($file, "eval()'d code") !== false) {
+			$file = 'evaluated-code';
+		}
+		else {
+			$file = basename(str_replace('\\', '/', $file));
+			$file = substr(preg_replace('/[^a-zA-Z0-9_.-]/', '_', $file), 0, 128);
+		}
+		return '(' . $kind . ') at ' . $file . ':' . (int) $throwable->getLine();
+	}
+
+	/**
+	 * Format a bounded cause chain using only fixed diagnostic reasons.
+	 *
+	 * @param Exception|Throwable $throwable Captured failure.
+	 * @param mixed $context Optional internal capture context.
+	 * @return string Safe diagnostic for persistence and transmission.
+	 */
+	private static function formatWafFailure($throwable, $context) {
+		$contexts = array(
+			'rule-evaluation' => 'rule-evaluation-failed',
+			'storage' => 'storage-unavailable',
+			'rules' => 'rules-load-failed',
+			'execution' => 'execution-failed',
+			'initialization' => 'initialization-failed'
+		);
+		if (!is_string($context) || !isset($contexts[$context])) {
+			$context = 'execution';
+		}
+		$reason = $contexts[$context];
+		$operation = null;
+		$cause = $throwable;
+		for ($depth = 0; $depth < 8; $depth++) {
+			if ($cause instanceof wfWAFStorageFileConfigException) {
+				$reason = $cause->getMessage() === 'Invalid WAF configuration container.' ? 'configuration-invalid' : 'configuration-unreadable';
+			}
+			elseif ($cause instanceof wfWAFStorageFileException) {
+				$reason = 'file-storage-failed';
+			}
+			elseif ($cause instanceof wfWAFStorageEngineMySQLiException) {
+				$reason = 'database-storage-failed';
+			}
+			elseif ($cause instanceof wfWAFBuildRulesException) {
+				$reason = 'rules-load-failed';
+			}
+			elseif ($cause instanceof Error) {
+				$reason = 'php-error';
+			}
+			if ($cause instanceof wfWAFFileReadWarning) {
+				$operations = array(
+					'fopen' => 'file-open-failed',
+					'fseek' => 'file-seek-failed',
+					'stream_get_contents' => 'file-read-failed',
+					'unserialize' => 'configuration-decode-failed',
+					'include' => 'rules-load-failed'
+				);
+				$nativeOperation = $cause->getOperation();
+				if (is_string($nativeOperation) && isset($operations[$nativeOperation])) {
+					$operation = $nativeOperation;
+					$reason = $operations[$operation];
+					if ($operation !== 'unserialize' && preg_match('/(?:Permission denied|Operation not permitted)\s*$/i', $cause->getMessage())) {
+						$reason = 'file-permission-denied';
+					}
+				}
+			}
+			$previous = $cause->getPrevious();
+			if ($previous === null || $depth === 7) {
+				break;
+			}
+			$cause = $previous;
+		}
+		$report = 'WAF failure ' . self::summarizeWafThrowable($cause) . '; context=' . $context . '; reason=' . $reason;
+		if ($cause !== $throwable) {
+			$report .= '; outer=' . self::summarizeWafThrowable($throwable);
+		}
+		if ($operation !== null) {
+			$report .= '; operation=' . $operation;
+		}
+		if ($previous !== null) {
+			$report .= '; chain-truncated';
+		}
+		return substr($report, 0, 1024);
+	}
+
+	/**
+	 * Persist a sanitized WAF failure subject to reporting and deduplication controls.
+	 *
+	 * @return void
+	 */
 	public static function logWafFailure() {
 		global $wf_waf_failure, $wpdb;
-		if (!self::isWafFailureLoggingEnabled())
+		if (!self::isWafFailureLoggingEnabled()) {
 			return;
+		}
 		if (is_array($wf_waf_failure) && array_key_exists('throwable', $wf_waf_failure)) {
 			$throwable = $wf_waf_failure['throwable'];
-			if (!($throwable instanceof Throwable || $throwable instanceof Exception))
+			if (!($throwable instanceof Throwable || $throwable instanceof Exception)) {
 				return;
+			}
 			$table = wfDB::networkTable('wfWafFailures');
+			$context = isset($wf_waf_failure['context']) ? $wf_waf_failure['context'] : (isset($wf_waf_failure['rule_id']) ? 'rule-evaluation' : 'execution');
 			$data = [
-				'throwable' => 'WAF failure (' . get_class($throwable) . ') at ' . basename($throwable->getFile()) . ':' . $throwable->getLine()
+				'throwable' => self::formatWafFailure($throwable, $context)
 			];
 			if (array_key_exists('rule_id', $wf_waf_failure)) {
 				$ruleId = $wf_waf_failure['rule_id'];
-				if (is_numeric($ruleId) && $ruleId >= 0)
+				if (is_numeric($ruleId) && $ruleId >= 0) {
 					$data['rule_id'] = (int) $ruleId;
+				}
 			}
 			$fingerprint = hash('sha256', serialize($data));
 			$recent = wfConfig::get_ser('wafRuntimeTelemetry', array());
@@ -8292,7 +8403,7 @@ SQL
 					FROM
 						{$table}
 					GROUP BY
-						rule_id
+						rule_id, BINARY throwable
 				) aggregate ON failures.id = aggregate.max_id
 SQL;
 		$results = $wpdb->get_results($query);
@@ -8322,17 +8433,33 @@ SQL;
 	}
 
 	/**
+	 * Read optional WAF reporting settings without requiring healthy WAF storage.
 	 *
+	 * @param string $key Setting name.
+	 * @param mixed $default Fallback from WordPress settings or an empty value.
+	 * @param string $category WAF configuration category.
+	 * @return mixed Setting or fallback when WAF storage is unavailable.
+	 */
+	private static function getWafReportingConfig($key, $default, $category = '') {
+		try {
+			return wfWAF::getInstance()->getStorageEngine()->getConfig($key, $default, $category);
+		}
+		catch (Exception $e) {
+		}
+		catch (Throwable $e) {
+		}
+		return $default;
+	}
+
+	/**
+	 * Send database-backed reports independently of WAF configuration availability.
+	 *
+	 * @return void
 	 */
 	public static function processAttackData() {
 		global $wpdb;
 		$table_wfHits = wfDB::networkTable('wfHits');
 		if (!defined('DONOTCACHEDB')) { define('DONOTCACHEDB', true); }
-		
-		$waf = wfWAF::getInstance();
-		if ($waf->getStorageEngine()->getConfig('attackDataKey', false) === false) {
-			$waf->getStorageEngine()->setConfig('attackDataKey', mt_rand(0, 0xfff));
-		}
 		
 		//Send alert email if needed
 		if (wfConfig::get('wafAlertOnAttacks')) {
@@ -8463,10 +8590,31 @@ SQL;
 		}
 
 		if (wfConfig::get('other_WFNet', true)) {
-			$response = wp_remote_get(sprintf(WFWAF_API_URL_SEC . "waf-rules/%d.txt", $waf->getStorageEngine()->getConfig('attackDataKey')), array('headers' => array('Referer' => false)));
+			$attackDataKey = self::getWafReportingConfig('attackDataKey', wfConfig::get('attackDataKey', false));
+			if ($attackDataKey === false) {
+				$attackDataKey = mt_rand(0, 0xfff);
+				wfConfig::set('attackDataKey', $attackDataKey, wfConfig::DONT_AUTOLOAD);
+				try {
+					wfWAF::getInstance()->getStorageEngine()->setConfig('attackDataKey', $attackDataKey);
+				}
+				catch (Exception $e) {
+				}
+				catch (Throwable $e) {
+				}
+			}
+			$response = wp_remote_get(sprintf(WFWAF_API_URL_SEC . "waf-rules/%d.txt", $attackDataKey), array('headers' => array('Referer' => false)));
 			if (!is_wp_error($response)) {
 				$okToSendBody = wp_remote_retrieve_body($response);
 				if ($okToSendBody === 'ok') {
+					$apiKey = self::getWafReportingConfig('apiKey', wfConfig::get('apiKey'), 'synced');
+					$installType = 'unknown';
+					try {
+						$installType = wfUtils::wafInstallationType();
+					}
+					catch (Exception $e) {
+					}
+					catch (Throwable $e) {
+					}
 					//Send attack data
 					$limit = 500;
 					$lastSendTime = wfConfig::get('lastAttackDataSendTime');
@@ -8543,10 +8691,9 @@ SQL;
 							
 							$homeurl = wfUtils::wpHomeURL();
 							$siteurl = wfUtils::wpSiteURL();
-							$installType = wfUtils::wafInstallationType();
 							$response = wp_remote_post(WFWAF_API_URL_SEC . "?" . http_build_query(array(
 									'action' => 'send_waf_attack_data',
-									'k'      => $waf->getStorageEngine()->getConfig('apiKey', null, 'synced'),
+									'k'      => $apiKey,
 									's'      => $siteurl,
 									'h'		 => $homeurl,
 									't'		 => microtime(true),
@@ -8594,12 +8741,15 @@ SQL;
 					
 					//Send false positives and WAF failures
 					$lastSendTime = wfConfig::get('lastFalsePositiveSendTime');
-					$whitelistedURLParams = wfWAF::getInstance()->getStorageEngine()->getConfig('whitelistedURLParams', array(), 'livewaf');
+					$whitelistedURLParams = self::getWafReportingConfig('whitelistedURLParams', array(), 'livewaf');
 					if (is_object($whitelistedURLParams)) {
 						$whitelistedURLParams = (array) $whitelistedURLParams;
 					}
+					elseif (!is_array($whitelistedURLParams)) {
+						$whitelistedURLParams = array();
+					}
 					$wafFailures = self::loadWafFailures($purgeWafFailures); /* @var callable $purgeWafFailures */
-					if (is_array($whitelistedURLParams) && count($whitelistedURLParams) || !empty($wafFailures)) {
+					if (!empty($whitelistedURLParams) || !empty($wafFailures)) {
 						$falsePositives = array();
 						$mostRecentWhitelisting = $lastSendTime;
 						$addedNeedsEvent = array();
@@ -8686,10 +8836,10 @@ SQL;
 						if (count($data)) {
 							$homeurl = wfUtils::wpHomeURL();
 							$siteurl = wfUtils::wpSiteURL();
-							$installType = wfUtils::wafInstallationType();
 							$response = wp_remote_post(WFWAF_API_URL_SEC . "?" . http_build_query(array(
 									'action' => 'send_waf_false_positives',
-									'k'      => $waf->getStorageEngine()->getConfig('apiKey', null, 'synced'),
+									'wf'     => defined('WORDFENCE_VERSION') && is_string(WORDFENCE_VERSION) ? WORDFENCE_VERSION : null,
+									'k'      => $apiKey,
 									's'      => $siteurl,
 									'h'		 => $homeurl,
 									't'		 => microtime(true),

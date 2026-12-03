@@ -703,6 +703,15 @@ class wfWAFStorageFile implements wfWAFStorageInterface {
 	 * @return resource|false Open handle or failure.
 	 */
 	protected function openConfigFile($path, $mode, &$failure) {
+		if ($mode === 'r+' && self::allowFileWriting()) {
+			try {
+				@chmod($path, self::permissions());
+			}
+			catch (Exception $e) {
+			}
+			catch (Throwable $e) {
+			}
+		}
 		try {
 			return wfWAFFileReadDiagnostics::capture('fopen', function () use ($path, $mode) {
 				return fopen($path, $mode);

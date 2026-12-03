@@ -4,7 +4,7 @@ Plugin Name: Wordfence Security
 Plugin URI: https://www.wordfence.com/
 Description: Wordfence Security - Anti-virus, Firewall and Malware Scan
 Author: Wordfence
-Version: 9.1.1
+Version: 9.2.0
 Author URI: https://www.wordfence.com/
 Text Domain: wordfence
 Domain Path: /languages
@@ -38,8 +38,8 @@ if(defined('WP_INSTALLING') && WP_INSTALLING){
 if (!defined('ABSPATH')) {
 	exit;
 }
-define('WORDFENCE_VERSION', '9.1.1');
-define('WORDFENCE_BUILD_NUMBER', '1794335325');
+define('WORDFENCE_VERSION', '9.2.0');
+define('WORDFENCE_BUILD_NUMBER', '1796228129');
 define('WORDFENCE_BASENAME', function_exists('plugin_basename') ? plugin_basename(__FILE__) :
 	basename(dirname(__FILE__)) . '/' . basename(__FILE__));
 
@@ -144,9 +144,11 @@ if(! defined('WORDFENCE_VERSIONONLY_MODE')){ //Used to get version from file.
 		}
 		catch (Exception $e) {
 			wfWAFRuntimeHealth::failure('bootstrap', 'initialization-failed', $e);
+			$GLOBALS['wf_waf_failure'] = array('throwable' => $e, 'context' => 'initialization');
 		}
 		catch (Throwable $e) {
 			wfWAFRuntimeHealth::failure('bootstrap', 'initialization-failed', $e);
+			$GLOBALS['wf_waf_failure'] = array('throwable' => $e, 'context' => 'initialization');
 		}
 		finally {
 			if ($wfWAFPluginDisplayErrors !== false) {

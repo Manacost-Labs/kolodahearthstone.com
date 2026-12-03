@@ -326,7 +326,7 @@ if (!defined('WFWAF_VIEW_RENDERING')) { exit; }
 	<p><?php wfWAFI18n::esc_html_e('If you think you have been blocked in error, contact the owner of this site for assistance.') ?></p>
 	<?php if (!empty($customText)): ?>
 		<hr>
-		<div class="medium"><?php echo $customText; ?></div>
+		<div class="medium"><?php echo wfWAFUtils::escapeBlockCustomText($customText); ?></div>
 	<?php endif; ?>
 
 	<h2 class="h3"><?php wfWAFI18n::esc_html_e('Block Technical Data') ?></h2>

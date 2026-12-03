@@ -557,10 +557,12 @@ class wfWAFWordPress extends wfWAF {
 		}
 		catch (Exception $e) {
 			wfWAFRuntimeHealth::failure('policy', 'policy-unavailable', $e);
+			$GLOBALS['wf_waf_failure'] = array('throwable' => $e, 'context' => $e instanceof wfWAFStorageFileException || $e instanceof wfWAFStorageEngineMySQLiException ? 'storage' : 'initialization');
 			return;
 		}
 		catch (Throwable $e) {
 			wfWAFRuntimeHealth::failure('policy', 'policy-unavailable', $e);
+			$GLOBALS['wf_waf_failure'] = array('throwable' => $e, 'context' => $e instanceof wfWAFStorageFileException || $e instanceof wfWAFStorageEngineMySQLiException ? 'storage' : 'initialization');
 			return;
 		}
 		parent::run();
@@ -1146,7 +1148,7 @@ class wfWAFWordPressI18n implements wfWAFI18nEngine {
 	/** @var wfWAFStorageInterface */
 	private $storageEngine;
 	/**
-	 * @var wfMO
+	 * @var wfMO|null Usable catalog for this request.
 	 */
 	private $mo;
 
@@ -1156,7 +1158,7 @@ class wfWAFWordPressI18n implements wfWAFI18nEngine {
 	public function __construct($storageEngine) {
 		$this->storageEngine = $storageEngine;
 		try {
-		$this->loadTranslations();
+			$this->loadTranslations();
 			wfWAFRuntimeHealth::complete('translations');
 		}
 		catch (Exception $e) {
@@ -1172,18 +1174,25 @@ class wfWAFWordPressI18n implements wfWAFI18nEngine {
 	 * @return string
 	 */
 	public function __($text) {
-		if (!$this->storageEngine->getConfig('wordfenceI18n', true, 'synced')) {
+		if ($this->mo === null) {
 			return $text;
 		}
 
-		if ($this->mo) {
-			$translated = $this->mo->translate($text);
-			if ($translated) {
-				return $translated;
-			}
+		try {
+			$enabled = $this->storageEngine->getConfig('wordfenceI18n', true, 'synced');
+		}
+		catch (Throwable $e) {
+			// Avoid repeating storage retries on every remaining string in this request.
+			$this->mo = null;
+			wfWAFRuntimeHealth::failure('translations', 'translation-failed', $e, false);
+			return $text;
+		}
+		if (!$enabled) {
+			return $text;
 		}
 
-		return $text;
+		$translated = $this->mo->translate($text);
+		return $translated ? $translated : $text;
 	}
 
 	private function getPotentialDirectories() {
@@ -1211,8 +1220,12 @@ class wfWAFWordPressI18n implements wfWAFI18nEngine {
 		foreach ($this->getPotentialDirectories() as $directory) {
 			$path = "{$directory}/{$filename}";
 			if (file_exists($path)) {
-				$this->mo = new wfMO();
-				return $this->mo->import_from_file($path);
+				$catalog = new wfMO();
+				if (!$catalog->import_from_file($path)) {
+					return false;
+				}
+				$this->mo = $catalog;
+				return true;
 			}
 		}
 		return false;
@@ -1404,28 +1417,36 @@ try {
 
 	try {
 		wfWAF::getInstance()->run();
-	} catch (wfWAFBuildRulesException $e) {
-			wfWAFRuntimeHealth::failure('rules', 'load-failed', $e);
+	}
+	catch (wfWAFBuildRulesException $e) {
+		wfWAFRuntimeHealth::failure('rules', 'load-failed', $e);
+		$GLOBALS['wf_waf_failure'] = array('throwable' => $e, 'context' => 'rules');
 	}
 
-} catch (wfWAFStorageFileConfigException $e) {
-		wfWAFRuntimeHealth::failure('bootstrap', 'storage-unavailable', $e);
+}
+catch (wfWAFStorageFileConfigException $e) {
+	wfWAFRuntimeHealth::failure('bootstrap', 'storage-unavailable', $e);
+	$GLOBALS['wf_waf_failure'] = array('throwable' => $e, 'context' => 'storage');
 
-} catch (wfWAFStorageEngineMySQLiException $e) {
-		wfWAFRuntimeHealth::failure('bootstrap', 'storage-unavailable', $e);
+}
+catch (wfWAFStorageEngineMySQLiException $e) {
+	wfWAFRuntimeHealth::failure('bootstrap', 'storage-unavailable', $e);
+	$GLOBALS['wf_waf_failure'] = array('throwable' => $e, 'context' => 'storage');
 
-} catch (wfWAFStorageFileException $e) {
-		wfWAFRuntimeHealth::failure('bootstrap', 'storage-unavailable', $e);
+}
+catch (wfWAFStorageFileException $e) {
+	wfWAFRuntimeHealth::failure('bootstrap', 'storage-unavailable', $e);
+	$GLOBALS['wf_waf_failure'] = array('throwable' => $e, 'context' => 'storage');
 }
 
 }
 catch (Exception $e) {
 	wfWAFRuntimeHealth::failure('bootstrap', 'execution-failed', $e);
-	$GLOBALS['wf_waf_failure'] = array('throwable' => new RuntimeException('WAF execution failed'));
+	$GLOBALS['wf_waf_failure'] = array('throwable' => new RuntimeException('WAF execution failed', 0, $e), 'context' => 'execution');
 }
 catch (Throwable $e) {
 	wfWAFRuntimeHealth::failure('bootstrap', 'execution-failed', $e);
-	$GLOBALS['wf_waf_failure'] = array('throwable' => new RuntimeException('WAF execution failed'));
+	$GLOBALS['wf_waf_failure'] = array('throwable' => new RuntimeException('WAF execution failed', 0, $e), 'context' => 'execution');
 }
 if (wfWAF::getInstance() === null) {
 	require_once __DIR__ . '/dummy.php';
@@ -1438,10 +1459,12 @@ wfWAFRuntimeHealth::flush();
 define('WFWAF_RUN_COMPLETE', true);
 }
 catch (Exception $e) {
-wfWAFRuntimeHealth::failure('bootstrap', 'initialization-failed', $e);
+	wfWAFRuntimeHealth::failure('bootstrap', 'initialization-failed', $e);
+	$GLOBALS['wf_waf_failure'] = array('throwable' => $e, 'context' => 'initialization');
 }
 catch (Throwable $e) {
-wfWAFRuntimeHealth::failure('bootstrap', 'initialization-failed', $e);
+	wfWAFRuntimeHealth::failure('bootstrap', 'initialization-failed', $e);
+	$GLOBALS['wf_waf_failure'] = array('throwable' => $e, 'context' => 'initialization');
 }
 finally {
 	// exit() intentionally leaves display disabled for the rest of a blocked request.

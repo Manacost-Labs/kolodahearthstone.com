@@ -3,8 +3,8 @@ Contributors: mmaunder, wfryan, wfmatt, wfmattr
 Tags: security, malware, 2fa, firewall, scanner
 Requires at least: 4.7
 Requires PHP: 7.0
-Tested up to: 7.1
-Stable tag: 9.1.1
+Tested up to: 7.2
+Stable tag: 9.2.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -207,6 +207,17 @@ Secure your website with Wordfence.
 9. Logging in is easy with Wordfence 2FA.
 
 == Changelog ==
+
+= 9.2.0 - December 2, 2026 =
+* Improvement: Better error context preservation in WAF failure logging
+* Improvement: Add some self-healing to WAF config read failures
+* Improvement: Actionable configure 2FA links in emails now directly open the appropriate tab
+* Change: Additional HTML sanitization on custom block messages
+* Change: Include Wordfence version in false positive reporting
+* Fix: Addressed an issue with drop-down option types that could unset options
+* Fix: Fixed early reading of some translations that occur prior to i18n initialization
+* Fix: Improved WAF config sync for MySQLi backing where failed reads could write bad values
+* Fix: Live Traffic "Group by IP" now correctly sorts by IP
 
 = 9.1.1 - November 10, 2026 =
 * Improvement: Updated bundled cacert.pem
